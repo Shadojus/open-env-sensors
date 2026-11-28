@@ -1,22 +1,10 @@
-import dns from 'node:dns';
 import { readFileSync } from 'node:fs';
 import https from 'node:https';
-import net from 'node:net';
 import { DatabaseSync } from 'node:sqlite';
 import { gunzipSync, inflateSync } from 'node:zlib';
 import { AQI_CATEGORIES, BREAKPOINTS, aqiCategory, subIndex, computeAqi } from './aqi.mjs';
 
 export { AQI_CATEGORIES, BREAKPOINTS, aqiCategory, subIndex, computeAqi };
-
-try {
-  dns.setDefaultResultOrder?.('ipv4first');
-  net.setDefaultAutoSelectFamily?.(false);
-  const srvs = dns.getServers?.() ?? [];
-  const v4 = srvs.filter((s) => !s.includes(':'));
-  if (v4.length && v4.length < srvs.length) {
-    dns.setServers([...v4, ...srvs.filter((s) => s.includes(':'))]);
-  }
-} catch {}
 
 const SOURCES_RAW = JSON.parse(readFileSync(new URL('../data/SOURCES.json', import.meta.url), 'utf8'));
 const SEED_RAW = JSON.parse(readFileSync(new URL('../data/seed.json', import.meta.url), 'utf8'));
@@ -91,115 +79,76 @@ export function isAllowedUrl(urlStr) {
   }
 }
 
-const httpsAgent = new https.Agent({ keepAlive: true, family: 4, maxSockets: 32 });
-const dnsCache = new Map([
-  ['data.sensor.community', ['85.214.116.164', '85.214.134.218']],
-  ['www.pegelonline.wsv.de', ['141.17.30.73']],
-  ['www.imis.bfs.de', ['193.174.230.104', '193.174.231.104', '194.94.69.104']],
-  ['waterservices.usgs.gov', ['137.227.235.121']],
-]);
-
-function resolveIps(hostname) {
-  if (dnsCache.has(hostname)) return Promise.resolve(dnsCache.get(hostname));
-  return new Promise((resolve) => {
-    let done = false;
-    const finish = (ips) => {
-      if (done) return;
-      done = true;
-      if (ips.length) dnsCache.set(hostname, ips);
-      resolve(ips.length ? ips : [hostname]);
-    };
-    const timer = setTimeout(() => finish([]), 2000);
-    dns.resolve4(hostname, (err, ips) => {
-      clearTimeout(timer);
-      if (!err && Array.isArray(ips) && ips.length) return finish(ips);
-      dns.lookup(hostname, { all: true, family: 4 }, (err2, addrs) => {
-        if (!err2 && Array.isArray(addrs) && addrs.length) return finish(addrs.map((a) => a.address));
-        finish([]);
-      });
-    });
-  });
-}
-
-async function httpsGetJsonOnce(urlStr, timeoutMs = 15_000) {
+function httpsGetJsonOnce(urlStr, timeoutMs = 15_000) {
   const u = new URL(urlStr);
-  const ips = await resolveIps(u.hostname);
   return new Promise((resolve, reject) => {
-    const reqs = [];
     let settled = false;
+    const req = https.get(
+      {
+        hostname: u.hostname,
+        port: u.port || 443,
+        servername: u.hostname,
+        path: u.pathname + u.search,
+        agent: false,
+        family: 4,
+        headers: {
+          Host: u.hostname,
+          Connection: 'close',
+          Accept: 'application/json',
+          'Accept-Encoding': 'gzip, deflate',
+          'User-Agent': 'open-env-sensors/1.0 (+https://github.com/shadojus/open-env-sensors)',
+        },
+      },
+      (res) => {
+        if (res.statusCode < 200 || res.statusCode >= 300) {
+          res.resume();
+          res.socket?.unref();
+          if (!settled) {
+            settled = true;
+            clearTimeout(timer);
+            reject(new Error(`Upstream HTTP ${res.statusCode} for ${urlStr}`));
+          }
+          return;
+        }
+        const chunks = [];
+        res.on('data', (c) => chunks.push(c));
+        res.on('end', () => {
+          if (settled) return;
+          try {
+            let buf = Buffer.concat(chunks);
+            const enc = String(res.headers['content-encoding'] ?? '').toLowerCase();
+            if (enc === 'gzip') buf = gunzipSync(buf);
+            else if (enc === 'deflate') buf = inflateSync(buf);
+            const parsed = JSON.parse(buf.toString('utf8'));
+            settled = true;
+            clearTimeout(timer);
+            res.socket?.unref();
+            req.destroy();
+            resolve(parsed);
+          } catch (e) {
+            settled = true;
+            clearTimeout(timer);
+            res.socket?.unref();
+            req.destroy();
+            reject(e);
+          }
+        });
+      },
+    );
     const timer = setTimeout(() => {
       if (settled) return;
       settled = true;
-      for (const r of reqs) r.destroy();
+      req.destroy();
       reject(new Error(`Upstream timeout after ${timeoutMs}ms for ${urlStr}`));
     }, timeoutMs);
-
-    let pending = ips.length;
-    let lastErr = new Error(`Upstream request failed for ${urlStr}`);
-
-    for (const ip of ips) {
-      const req = https.get(
-        {
-          host: ip,
-          port: u.port || 443,
-          servername: u.hostname,
-          path: u.pathname + u.search,
-          agent: httpsAgent,
-          family: 4,
-          headers: {
-            Host: u.hostname,
-            Accept: 'application/json',
-            'Accept-Encoding': 'gzip, deflate',
-            'User-Agent': 'open-env-sensors/1.0 (+https://github.com/shadojus/open-env-sensors)',
-          },
-        },
-        (res) => {
-          if (res.statusCode < 200 || res.statusCode >= 300) {
-            res.resume();
-            lastErr = new Error(`Upstream HTTP ${res.statusCode} for ${urlStr}`);
-            if (--pending === 0 && !settled) {
-              settled = true;
-              clearTimeout(timer);
-              reject(lastErr);
-            }
-            return;
-          }
-          const chunks = [];
-          res.on('data', (c) => chunks.push(c));
-          res.on('end', () => {
-            if (settled) return;
-            try {
-              let buf = Buffer.concat(chunks);
-              const enc = String(res.headers['content-encoding'] ?? '').toLowerCase();
-              if (enc === 'gzip') buf = gunzipSync(buf);
-              else if (enc === 'deflate') buf = inflateSync(buf);
-              const parsed = JSON.parse(buf.toString('utf8'));
-              settled = true;
-              clearTimeout(timer);
-              dnsCache.set(u.hostname, [ip]);
-              for (const r of reqs) if (r !== req) r.destroy();
-              resolve(parsed);
-            } catch (e) {
-              lastErr = e;
-              if (--pending === 0 && !settled) {
-                settled = true;
-                clearTimeout(timer);
-                reject(lastErr);
-              }
-            }
-          });
-        },
-      );
-      reqs.push(req);
-      req.on('error', (e) => {
-        lastErr = e;
-        if (--pending === 0 && !settled) {
-          settled = true;
-          clearTimeout(timer);
-          reject(lastErr);
-        }
-      });
-    }
+    timer.unref?.();
+    req.on('error', (e) => {
+      if (!settled) {
+        settled = true;
+        clearTimeout(timer);
+        reject(e);
+      }
+    });
   });
 }
 
@@ -533,7 +482,8 @@ export async function sensorsNear(
     matches = filterAndRank(pool);
   } else if (live) {
     const liveSources = selectLiveSources(la, ln, { domain, source, fetchImpl });
-    const res = await fetchLive(liveSources, { lat: la, lng: ln, radiusKm: rad, fetchImpl, timeoutMs });
+    const queryRad = Math.min(rad, 15);
+    const res = await fetchLive(liveSources, { lat: la, lng: ln, radiusKm: queryRad, fetchImpl, timeoutMs });
     errors = res.errors;
     matches = filterAndRank(res.sensors);
     if (matches.length > 0) {

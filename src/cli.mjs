@@ -53,7 +53,7 @@ export async function main(argv = process.argv.slice(2), out = (s) => process.st
   const { flags, pos } = parse(argv);
   if (flags.mcp || pos[0] === 'mcp') {
     (await import('./mcp.mjs')).runMcp();
-    return 0;
+    return null;
   }
   const cmd = pos[0];
   if (!cmd || flags.help || cmd === 'help') {
