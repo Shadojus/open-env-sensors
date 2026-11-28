@@ -220,7 +220,8 @@
     el.btnSyncLive.disabled = true;
     updateStatusBadge('seed', 'SYNCING PEGELONLINE...');
 
-    const PEGELONLINE_URL = 'https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations.json?includeTimeseries=true&includeCurrentMeasurement=true';
+    const { lat = 50.94, lng = 6.96 } = state.targetCoords || {};
+    const PEGELONLINE_URL = `https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations.json?latitude=${lat}&longitude=${lng}&radius=100&includeTimeseries=true&includeCurrentMeasurement=true`;
 
     try {
       const controller = new AbortController();

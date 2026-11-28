@@ -12,7 +12,6 @@ import urllib.request
 DOMAINS = ("air", "river", "radiation")
 ALLOWED_HOSTS = (
     "data.sensor.community",
-    "www.umweltbundesamt.de",
     "www.pegelonline.wsv.de",
     "waterservices.usgs.gov",
     "odlinfo.bfs.de",
@@ -114,6 +113,9 @@ def compute_aqi(
 
 
 def _data_dir() -> Path:
+    pkg_data = Path(__file__).resolve().parent / "data"
+    if (pkg_data / "seed.json").is_file():
+        return pkg_data
     return Path(__file__).resolve().parents[2] / "data"
 
 

@@ -1,8 +1,22 @@
+import dns from 'node:dns';
 import { readFileSync } from 'node:fs';
+import https from 'node:https';
+import net from 'node:net';
 import { DatabaseSync } from 'node:sqlite';
+import { gunzipSync, inflateSync } from 'node:zlib';
 import { AQI_CATEGORIES, BREAKPOINTS, aqiCategory, subIndex, computeAqi } from './aqi.mjs';
 
 export { AQI_CATEGORIES, BREAKPOINTS, aqiCategory, subIndex, computeAqi };
+
+try {
+  dns.setDefaultResultOrder?.('ipv4first');
+  net.setDefaultAutoSelectFamily?.(false);
+  const srvs = dns.getServers?.() ?? [];
+  const v4 = srvs.filter((s) => !s.includes(':'));
+  if (v4.length && v4.length < srvs.length) {
+    dns.setServers([...v4, ...srvs.filter((s) => s.includes(':'))]);
+  }
+} catch {}
 
 const SOURCES_RAW = JSON.parse(readFileSync(new URL('../data/SOURCES.json', import.meta.url), 'utf8'));
 const SEED_RAW = JSON.parse(readFileSync(new URL('../data/seed.json', import.meta.url), 'utf8'));
@@ -10,12 +24,56 @@ const SEED_RAW = JSON.parse(readFileSync(new URL('../data/seed.json', import.met
 export const SOURCES = SOURCES_RAW;
 export const DOMAINS = ['air', 'river', 'radiation'];
 export const ALLOWED_HOSTS = SOURCES_RAW.allowedHosts;
+export const DEFAULT_LIVE_SOURCES = ['sensor-community', 'pegelonline-wsv', 'usgs-water', 'bfs-odl'];
+
+/** Compute geographic bounding box (west, south, east, north) clamped to <= 4 deg span. */
+export function computeBbox(lat = 38.9, lng = -77.04, radiusKm = 50, maxHalfSpanDeg = 1.8) {
+  const la = Number.isFinite(Number(lat)) ? Number(lat) : 38.9;
+  const ln = Number.isFinite(Number(lng)) ? Number(lng) : -77.04;
+  const rKm = Math.max(5, Number(radiusKm) || 50);
+  const cap = Math.min(2, Math.max(0.1, Number(maxHalfSpanDeg) || 1.8));
+  const dLat = Math.min(cap, Math.max(0.05, rKm / 111.32));
+  const cosLat = Math.max(0.2, Math.cos((la * Math.PI) / 180));
+  const dLng = Math.min(cap, Math.max(0.05, rKm / (111.32 * cosLat)));
+  const west = Number(Math.max(-180, ln - dLng).toFixed(4));
+  const south = Number(Math.max(-90, la - dLat).toFixed(4));
+  const east = Number(Math.min(180, ln + dLng).toFixed(4));
+  const north = Number(Math.min(90, la + dLat).toFixed(4));
+  return { west, south, east, north };
+}
+
+/** Build spatially bounded live upstream URL for a source around (lat, lng, radiusKm). */
+export function buildLiveUrl(source, { lat = 50.94, lng = 6.96, radiusKm = 50 } = {}) {
+  const la = Number.isFinite(Number(lat)) ? Number(lat) : 50.94;
+  const ln = Number.isFinite(Number(lng)) ? Number(lng) : 6.96;
+  const rad = Number.isFinite(Number(radiusKm)) && Number(radiusKm) > 0 ? Number(radiusKm) : 50;
+  switch (source) {
+    case 'sensor-community': {
+      const r = Math.min(Math.max(rad, 5), 50);
+      return `https://data.sensor.community/airrohr/v1/filter/area=${la},${ln},${r}`;
+    }
+    case 'pegelonline-wsv': {
+      const r = Math.min(Math.max(rad, 10), 100);
+      return `https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations.json?latitude=${la}&longitude=${ln}&radius=${r}&includeTimeseries=true&includeCurrentMeasurement=true`;
+    }
+    case 'usgs-water': {
+      const { west, south, east, north } = computeBbox(la, ln, Math.min(rad, 20), 0.18);
+      return `https://waterservices.usgs.gov/nwis/iv/?format=json&bBox=${west},${south},${east},${north}&parameterCd=00065,00060&siteStatus=active`;
+    }
+    case 'bfs-odl': {
+      const { west, south, east, north } = computeBbox(la, ln, rad, 1.2);
+      return `https://www.imis.bfs.de/ogc/opendata/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=opendata:odlinfo_odl_1h_latest&outputFormat=application/json&maxFeatures=50&BBOX=${west},${south},${east},${north}`;
+    }
+    default:
+      return null;
+  }
+}
 
 export const LIVE_URLS = {
-  'sensor-community': 'https://data.sensor.community/static/v2/data.json',
-  'pegelonline-wsv': 'https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations.json?includeTimeseries=true&includeCurrentMeasurement=true',
-  'usgs-water': 'https://waterservices.usgs.gov/nwis/iv/?format=json&sites=01646500,07010000,05331000,07374000,03294500,14105700,11447650,09380000&parameterCd=00060,00065',
-  'bfs-odl': 'https://www.imis.bfs.de/ogc/opendata/ows?service=WFS&version=1.1.0&request=GetFeature&typeName=opendata:odlinfo_odl_1h_latest&outputFormat=application/json',
+  'sensor-community': buildLiveUrl('sensor-community', { lat: 50.94, lng: 6.96, radiusKm: 15 }),
+  'pegelonline-wsv': buildLiveUrl('pegelonline-wsv', { lat: 50.94, lng: 6.96, radiusKm: 50 }),
+  'usgs-water': buildLiveUrl('usgs-water', { lat: 38.9, lng: -77.04, radiusKm: 50 }),
+  'bfs-odl': buildLiveUrl('bfs-odl', { lat: 50.94, lng: 6.96, radiusKm: 50 }),
 };
 
 export function seedSensors() {
@@ -33,8 +91,132 @@ export function isAllowedUrl(urlStr) {
   }
 }
 
-export async function fetchAllowed(url, { fetchImpl = globalThis.fetch, timeoutMs = 10_000 } = {}) {
+const httpsAgent = new https.Agent({ keepAlive: true, family: 4, maxSockets: 32 });
+const dnsCache = new Map([
+  ['data.sensor.community', ['85.214.116.164', '85.214.134.218']],
+  ['www.pegelonline.wsv.de', ['141.17.30.73']],
+  ['www.imis.bfs.de', ['193.174.230.104', '193.174.231.104', '194.94.69.104']],
+  ['waterservices.usgs.gov', ['137.227.235.121']],
+]);
+
+function resolveIps(hostname) {
+  if (dnsCache.has(hostname)) return Promise.resolve(dnsCache.get(hostname));
+  return new Promise((resolve) => {
+    let done = false;
+    const finish = (ips) => {
+      if (done) return;
+      done = true;
+      if (ips.length) dnsCache.set(hostname, ips);
+      resolve(ips.length ? ips : [hostname]);
+    };
+    const timer = setTimeout(() => finish([]), 2000);
+    dns.resolve4(hostname, (err, ips) => {
+      clearTimeout(timer);
+      if (!err && Array.isArray(ips) && ips.length) return finish(ips);
+      dns.lookup(hostname, { all: true, family: 4 }, (err2, addrs) => {
+        if (!err2 && Array.isArray(addrs) && addrs.length) return finish(addrs.map((a) => a.address));
+        finish([]);
+      });
+    });
+  });
+}
+
+async function httpsGetJsonOnce(urlStr, timeoutMs = 15_000) {
+  const u = new URL(urlStr);
+  const ips = await resolveIps(u.hostname);
+  return new Promise((resolve, reject) => {
+    const reqs = [];
+    let settled = false;
+    const timer = setTimeout(() => {
+      if (settled) return;
+      settled = true;
+      for (const r of reqs) r.destroy();
+      reject(new Error(`Upstream timeout after ${timeoutMs}ms for ${urlStr}`));
+    }, timeoutMs);
+
+    let pending = ips.length;
+    let lastErr = new Error(`Upstream request failed for ${urlStr}`);
+
+    for (const ip of ips) {
+      const req = https.get(
+        {
+          host: ip,
+          port: u.port || 443,
+          servername: u.hostname,
+          path: u.pathname + u.search,
+          agent: httpsAgent,
+          family: 4,
+          headers: {
+            Host: u.hostname,
+            Accept: 'application/json',
+            'Accept-Encoding': 'gzip, deflate',
+            'User-Agent': 'open-env-sensors/1.0 (+https://github.com/shadojus/open-env-sensors)',
+          },
+        },
+        (res) => {
+          if (res.statusCode < 200 || res.statusCode >= 300) {
+            res.resume();
+            lastErr = new Error(`Upstream HTTP ${res.statusCode} for ${urlStr}`);
+            if (--pending === 0 && !settled) {
+              settled = true;
+              clearTimeout(timer);
+              reject(lastErr);
+            }
+            return;
+          }
+          const chunks = [];
+          res.on('data', (c) => chunks.push(c));
+          res.on('end', () => {
+            if (settled) return;
+            try {
+              let buf = Buffer.concat(chunks);
+              const enc = String(res.headers['content-encoding'] ?? '').toLowerCase();
+              if (enc === 'gzip') buf = gunzipSync(buf);
+              else if (enc === 'deflate') buf = inflateSync(buf);
+              const parsed = JSON.parse(buf.toString('utf8'));
+              settled = true;
+              clearTimeout(timer);
+              dnsCache.set(u.hostname, [ip]);
+              for (const r of reqs) if (r !== req) r.destroy();
+              resolve(parsed);
+            } catch (e) {
+              lastErr = e;
+              if (--pending === 0 && !settled) {
+                settled = true;
+                clearTimeout(timer);
+                reject(lastErr);
+              }
+            }
+          });
+        },
+      );
+      reqs.push(req);
+      req.on('error', (e) => {
+        lastErr = e;
+        if (--pending === 0 && !settled) {
+          settled = true;
+          clearTimeout(timer);
+          reject(lastErr);
+        }
+      });
+    }
+  });
+}
+
+async function httpsGetJson(urlStr, timeoutMs = 15_000) {
+  try {
+    return await httpsGetJsonOnce(urlStr, timeoutMs);
+  } catch (err) {
+    if (/HTTP 4\d\d/.test(err.message)) throw err;
+    return await httpsGetJsonOnce(urlStr, timeoutMs);
+  }
+}
+
+export async function fetchAllowed(url, { fetchImpl = globalThis.fetch, timeoutMs = 15_000 } = {}) {
   if (!isAllowedUrl(url)) throw new Error(`Blocked URL outside HTTPS allowlist: ${url}`);
+  if (!fetchImpl || fetchImpl === globalThis.fetch) {
+    return httpsGetJson(url, timeoutMs);
+  }
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
@@ -70,7 +252,7 @@ const round = (v, d = 1) => (Number.isFinite(v) ? Math.round(v * 10 ** d) / 10 *
 /** Normalize WSV Pegelonline stations.json payload (`includeTimeseries=true&includeCurrentMeasurement=true`). */
 export function parsePegelonline(payload) {
   if (!Array.isArray(payload)) return [];
-  const out = [];
+  const byId = new Map();
   for (const st of payload) {
     const lat = Number(st?.latitude);
     const lng = Number(st?.longitude);
@@ -90,8 +272,9 @@ export function parsePegelonline(payload) {
     if (levelCm === null && dischargeM3s === null) continue;
     const name = st.longname || st.shortname || st.number || st.uuid;
     const slug = slugify(st.shortname || st.longname || st.number || st.uuid);
-    out.push({
-      id: `pegelonline-wsv:${slug}`,
+    const id = `pegelonline-wsv:${slug}`;
+    byId.set(id, {
+      id,
       upstreamId: st.uuid || st.number || slug,
       domain: 'river',
       name: String(name),
@@ -107,10 +290,10 @@ export function parsePegelonline(payload) {
       readings: { levelCm, dischargeM3s },
     });
   }
-  return out;
+  return [...byId.values()];
 }
 
-/** Normalize Sensor.Community static v2 JSON array (`P1` = PM10, `P2` = PM2.5). Skips indoor sensors. */
+/** Normalize Sensor.Community JSON array (`P1` = PM10, `P2` = PM2.5). Skips indoor sensors. */
 export function parseSensorCommunity(payload) {
   if (!Array.isArray(payload)) return [];
   const byId = new Map();
@@ -148,7 +331,7 @@ export function parseSensorCommunity(payload) {
       name: `Sensor.Community #${sid}`,
       lat,
       lng,
-      country: loc.country ? String(loc.country).toUpperCase() : null,
+      country: loc.country ? String(loc.country).toUpperCase() : 'DE',
       source: 'sensor-community',
       license: 'ODbL/Open Data',
       officialUrl: 'https://sensor.community/en/',
@@ -211,17 +394,19 @@ export function parseUsgsWater(payload) {
 export function parseBfsOdl(payload) {
   const features = payload?.features;
   if (!Array.isArray(features)) return [];
-  const out = [];
+  const byId = new Map();
   for (const f of features) {
     const coords = f?.geometry?.coordinates;
     const lng = Number(coords?.[0]);
     const lat = Number(coords?.[1]);
     const p = f?.properties ?? {};
     const dose = Number(p.value ?? p.mw ?? p.odl);
-    if (!Number.isFinite(lat) || !Number.isFinite(lng) || !Number.isFinite(dose) || dose < 0) continue;
+    if (!Number.isFinite(lat) || !Number.isFinite(lng) || !Number.isFinite(dose) || dose <= 0) continue;
     const slug = slugify(p.name || p.id || p.ken || f.id);
-    out.push({
-      id: `bfs-odl:${slug}`,
+    const id = `bfs-odl:${slug}`;
+    byId.set(id, {
+      id,
+      upstreamId: String(p.id || p.ken || slug),
       domain: 'radiation',
       name: String(p.name || p.id || slug),
       lat,
@@ -234,30 +419,45 @@ export function parseBfsOdl(payload) {
       readings: { doseUsvH: round(dose, 3) },
     });
   }
-  return out;
+  return [...byId.values()];
 }
 
-export async function fetchLive(sources = ['pegelonline-wsv', 'usgs-water', 'sensor-community'], { fetchImpl = globalThis.fetch, timeoutMs = 10_000 } = {}) {
+export async function fetchLive(
+  sources = DEFAULT_LIVE_SOURCES,
+  { lat, lng, radiusKm = 50, fetchImpl = globalThis.fetch, timeoutMs = 15_000 } = {},
+) {
   const parsers = {
     'pegelonline-wsv': parsePegelonline,
     'sensor-community': parseSensorCommunity,
     'usgs-water': parseUsgsWater,
     'bfs-odl': parseBfsOdl,
   };
+  const hasCoords = Number.isFinite(Number(lat)) && Number.isFinite(Number(lng));
+  const results = await Promise.all(
+    sources.map(async (src) => {
+      const parse = parsers[src];
+      const url = hasCoords ? buildLiveUrl(src, { lat: Number(lat), lng: Number(lng), radiusKm }) : LIVE_URLS[src];
+      if (!url || !parse) return { sensors: [], error: null };
+      try {
+        const json = await fetchAllowed(url, { fetchImpl, timeoutMs });
+        return { sensors: parse(json), error: null };
+      } catch (e) {
+        return { sensors: [], error: { source: src, error: e.message } };
+      }
+    }),
+  );
   const sensors = [];
   const errors = [];
-  for (const src of sources) {
-    const url = LIVE_URLS[src];
-    const parse = parsers[src];
-    if (!url || !parse) continue;
-    try {
-      const json = await fetchAllowed(url, { fetchImpl, timeoutMs });
-      sensors.push(...parse(json));
-    } catch (e) {
-      errors.push({ source: src, error: e.message });
-    }
+  for (const r of results) {
+    if (r.sensors.length) sensors.push(...r.sensors);
+    if (r.error) errors.push(r.error);
   }
-  return { sensors, errors };
+  return {
+    sensors,
+    isLive: sensors.length > 0,
+    fallback: sensors.length === 0,
+    errors,
+  };
 }
 
 export function querySensors(pool = seedSensors(), { domain, source, country, limit = 100 } = {}) {
@@ -278,7 +478,32 @@ export function getSensor(id, pool = seedSensors()) {
   return pool.find((s) => s.id === id) ?? null;
 }
 
-export async function sensorsNear(lat, lng, { domain, source, radiusKm = 100, limit = 25, live = false, fetchImpl, pool } = {}) {
+function selectLiveSources(la, ln, { domain, source, fetchImpl } = {}) {
+  if (source) return [source];
+  let candidates =
+    domain === 'air'
+      ? ['sensor-community']
+      : domain === 'river'
+        ? ['pegelonline-wsv', 'usgs-water']
+        : domain === 'radiation'
+          ? ['bfs-odl']
+          : [...DEFAULT_LIVE_SOURCES];
+  const isCustomMock = fetchImpl && fetchImpl !== globalThis.fetch;
+  if (!isCustomMock && candidates.length > 1) {
+    if (ln > -30) {
+      candidates = candidates.filter((s) => s !== 'usgs-water');
+    } else {
+      candidates = candidates.filter((s) => s !== 'pegelonline-wsv' && s !== 'bfs-odl');
+    }
+  }
+  return candidates;
+}
+
+export async function sensorsNear(
+  lat,
+  lng,
+  { domain, source, radiusKm = 100, limit = 25, live = false, fetchImpl, timeoutMs = 15_000, pool } = {},
+) {
   const la = Number(lat);
   const ln = Number(lng);
   if (!Number.isFinite(la) || !Number.isFinite(ln) || la < -90 || la > 90 || ln < -180 || ln > 180) {
@@ -286,25 +511,44 @@ export async function sensorsNear(lat, lng, { domain, source, radiusKm = 100, li
   }
   const rad = Math.max(0, Number(radiusKm) || 100);
   const max = Math.max(1, Math.min(500, Number(limit) || 25));
-  let data = pool;
-  if (!data) {
-    if (live) {
-      const liveSources = domain === 'air' ? ['sensor-community'] : domain === 'river' ? ['pegelonline-wsv', 'usgs-water'] : domain === 'radiation' ? ['bfs-odl'] : undefined;
-      const res = await fetchLive(liveSources, { fetchImpl });
-      data = res.sensors.length ? res.sensors : seedSensors();
-    } else {
-      data = seedSensors();
+
+  const filterAndRank = (items) => {
+    const matches = [];
+    for (const s of items) {
+      if (domain && s.domain !== domain) continue;
+      if (source && s.source !== source) continue;
+      const distanceKm = round(haversineKm(la, ln, s.lat, s.lng), 3);
+      if (distanceKm <= rad) matches.push({ ...s, distanceKm });
     }
+    matches.sort((a, b) => a.distanceKm - b.distanceKm || a.id.localeCompare(b.id));
+    return matches.slice(0, max);
+  };
+
+  let isLive = false;
+  let fallback = false;
+  let errors = [];
+  let matches = [];
+
+  if (pool) {
+    matches = filterAndRank(pool);
+  } else if (live) {
+    const liveSources = selectLiveSources(la, ln, { domain, source, fetchImpl });
+    const res = await fetchLive(liveSources, { lat: la, lng: ln, radiusKm: rad, fetchImpl, timeoutMs });
+    errors = res.errors;
+    matches = filterAndRank(res.sensors);
+    if (matches.length > 0) {
+      isLive = true;
+      fallback = false;
+    } else {
+      isLive = false;
+      fallback = true;
+      matches = filterAndRank(seedSensors());
+    }
+  } else {
+    matches = filterAndRank(seedSensors());
   }
-  const matches = [];
-  for (const s of data) {
-    if (domain && s.domain !== domain) continue;
-    if (source && s.source !== source) continue;
-    const distanceKm = round(haversineKm(la, ln, s.lat, s.lng), 3);
-    if (distanceKm <= rad) matches.push({ ...s, distanceKm });
-  }
-  matches.sort((a, b) => a.distanceKm - b.distanceKm || a.id.localeCompare(b.id));
-  return matches.slice(0, max);
+
+  return Object.assign(matches, { isLive, fallback, errors });
 }
 
 /** SQLite-backed environmental sensors store using Node's built-in node:sqlite. */

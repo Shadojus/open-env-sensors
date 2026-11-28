@@ -8,13 +8,12 @@ Zero-dependency environmental telemetry normalizer, `node:sqlite` spatial engine
 
 ## Data Sources & Attribution
 
-| Source ID | Domain | Upstream Endpoint | License |
+| Source ID | Domain | Spatially Bounded Live Endpoint | License |
 | --- | --- | --- | --- |
-| `sensor-community` | `air` | `https://data.sensor.community/static/v2/data.json` | ODbL / Open Data |
-| `uba-air-de` | `air` | `https://www.umweltbundesamt.de/api/air_data/v3/` | DL-DE/CC BY |
-| `pegelonline-wsv` | `river` | `https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations.json?includeTimeseries=true&includeCurrentMeasurement=true` | DL-DE->Zero-2.0 |
-| `usgs-water` | `river` | `https://waterservices.usgs.gov/nwis/iv/` | Public Domain |
-| `bfs-odl` | `radiation` | `https://odlinfo.bfs.de` (`www.imis.bfs.de` WFS) | DL-DE->BY-2.0 |
+| `sensor-community` | `air` | `https://data.sensor.community/airrohr/v1/filter/area={lat},{lng},{radiusKm}` | ODbL / Open Data |
+| `pegelonline-wsv` | `river` | `https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations.json?latitude={lat}&longitude={lng}&radius={radiusKm}&includeTimeseries=true&includeCurrentMeasurement=true` | DL-DE->Zero-2.0 |
+| `usgs-water` | `river` | `https://waterservices.usgs.gov/nwis/iv/?format=json&bBox={west},{south},{east},{north}&parameterCd=00065,00060&siteStatus=active` | Public Domain |
+| `bfs-odl` | `radiation` | `https://www.imis.bfs.de/ogc/opendata/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=opendata:odlinfo_odl_1h_latest&outputFormat=application/json&maxFeatures=50&BBOX={west},{south},{east},{north}` | DL-DE->BY-2.0 |
 
 ## Quickstart
 
@@ -26,7 +25,7 @@ import { createEnvSensors, sensorsNear, getSensor, computeAqi } from '@shadojus/
 const aqi = computeAqi(12.4, 28.0, 19.0, 44.0);
 // -> { aqi: 57, category: 'Moderate', dominant: 'pm25', subIndices: { pm25: 57, pm10: 26, no2: 10, o3: 20 } }
 
-const nearBerlin = await sensorsNear(52.52, 13.405, { radiusKm: 50, limit: 10 });
+const nearCologne = await sensorsNear(50.94, 6.96, { radiusKm: 40, limit: 10, live: true });
 const store = createEnvSensors({ dbPath: ':memory:' });
 const rhine = store.getSensor('pegelonline-wsv:koeln');
 ```
@@ -34,7 +33,8 @@ const rhine = store.getSensor('pegelonline-wsv:koeln');
 ### CLI
 
 ```bash
-npx @shadojus/open-env-sensors near 52.52 13.405 --domain air
+npx @shadojus/open-env-sensors near 50.94 6.96 --domain air --live
+npx @shadojus/open-env-sensors near 50.94,6.96 --domain river --live
 npx @shadojus/open-env-sensors aqi --pm25 15.2 --pm10 34.0
 npx @shadojus/open-env-sensors serve --port 8787
 npx @shadojus/open-env-sensors --mcp
@@ -46,10 +46,10 @@ npx @shadojus/open-env-sensors --mcp
 - `GET /openapi.json` (OpenAPI 3.1.0)
 - `GET /v1/sources`
 - `GET /v1/sensors?domain=air&country=DE&limit=50`
-- `GET /v1/sensors/near?lat=52.52&lng=13.405&radiusKm=50`
-- `GET /v1/air/near?lat=52.52&lng=13.405&radiusKm=50`
+- `GET /v1/sensors/near?lat=50.94&lng=6.96&radiusKm=50&live=true`
+- `GET /v1/air/near?lat=50.94&lng=6.96&radiusKm=50`
 - `GET /v1/rivers/near?lat=50.937&lng=6.963&radiusKm=50`
-- `GET /v1/radiation/near?lat=52.52&lng=13.405&radiusKm=50`
+- `GET /v1/radiation/near?lat=50.94&lng=6.96&radiusKm=50`
 - `GET /v1/sensors/:id`
 
 Includes CORS, SHA-256 ETag (`304 Not Modified`), and IPv6 `/64`-aware rate limiting (`429 Too Many Requests`).

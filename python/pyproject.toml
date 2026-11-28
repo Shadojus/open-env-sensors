@@ -12,3 +12,10 @@ dependencies = []
 
 [project.scripts]
 open-env-sensors = "shadojus_env_sensors.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["shadojus_env_sensors*"]
+
+[tool.setuptools.package-data]
+shadojus_env_sensors = ["data/*.json"]

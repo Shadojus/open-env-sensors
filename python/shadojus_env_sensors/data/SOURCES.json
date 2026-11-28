@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "name": "open-env-sensors",
+  "description": "Upstream open-data sources normalized by open-env-sensors.",
+  "sources": [
+    {
+      "id": "sensor-community",
+      "name": "Sensor.Community (luftdaten.info)",
+      "domain": "air",
+      "host": "data.sensor.community",
+      "url": "https://data.sensor.community/airrohr/v1/filter/area={lat},{lng},{radiusKm}",
+      "liveUrl": "https://data.sensor.community/airrohr/v1/filter/area={lat},{lng},{radiusKm}",
+      "license": "ODbL / Open Data (database contents under DbCL)",
+      "attribution": "Sensor.Community contributors",
+      "units": { "pm25": "ug/m3", "pm10": "ug/m3" },
+      "notes": "Citizen-science optical PM sensors (P1 = PM10, P2 = PM2.5) queried via spatial area filter (5..50 km). Indoor sensors are skipped."
+    },
+    {
+      "id": "pegelonline-wsv",
+      "name": "PEGELONLINE (Wasserstraßen- und Schifffahrtsverwaltung des Bundes)",
+      "domain": "river",
+      "host": "www.pegelonline.wsv.de",
+      "url": "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations.json?latitude={lat}&longitude={lng}&radius={radiusKm}&includeTimeseries=true&includeCurrentMeasurement=true",
+      "liveUrl": "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations.json?latitude={lat}&longitude={lng}&radius={radiusKm}&includeTimeseries=true&includeCurrentMeasurement=true",
+      "license": "DL-DE->Zero-2.0",
+      "attribution": "Wasserstraßen- und Schifffahrtsverwaltung des Bundes (WSV), www.pegelonline.wsv.de",
+      "units": { "levelCm": "cm", "dischargeM3s": "m3/s" },
+      "notes": "Timeseries W (water level, cm) and Q (discharge, m3/s) queried via spatial radius filter (10..100 km)."
+    },
+    {
+      "id": "usgs-water",
+      "name": "USGS National Water Information System (instantaneous values)",
+      "domain": "river",
+      "host": "waterservices.usgs.gov",
+      "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&bBox={west},{south},{east},{north}&parameterCd=00065,00060&siteStatus=active",
+      "liveUrl": "https://waterservices.usgs.gov/nwis/iv/?format=json&bBox={west},{south},{east},{north}&parameterCd=00065,00060&siteStatus=active",
+      "license": "Public Domain (US Government work)",
+      "attribution": "U.S. Geological Survey",
+      "units": { "levelCm": "cm (from ft, 00065)", "dischargeM3s": "m3/s (from ft3/s, 00060)" },
+      "notes": "Parameter 00065 gage height (ft) and 00060 discharge (ft3/s) queried dynamically via bounding box (clamped to <= 4 deg span) and converted to SI."
+    },
+    {
+      "id": "bfs-odl",
+      "name": "BfS ODL-Info ambient gamma dose rate",
+      "domain": "radiation",
+      "host": "www.imis.bfs.de",
+      "url": "https://odlinfo.bfs.de",
+      "liveUrl": "https://www.imis.bfs.de/ogc/opendata/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=opendata:odlinfo_odl_1h_latest&outputFormat=application/json&maxFeatures=50&BBOX={west},{south},{east},{north}",
+      "license": "DL-DE->BY-2.0",
+      "attribution": "Bundesamt für Strahlenschutz (BfS), odlinfo.bfs.de",
+      "units": { "doseUsvH": "uSv/h" },
+      "notes": "Ambient dose rate (H*(10)), 1-hour values queried via WFS spatial BBOX with maxFeatures=50. Natural background is roughly 0.05-0.20 uSv/h."
+    }
+  ],
+  "allowedHosts": [
+    "data.sensor.community",
+    "www.pegelonline.wsv.de",
+    "waterservices.usgs.gov",
+    "odlinfo.bfs.de",
+    "www.imis.bfs.de"
+  ]
+}

@@ -1,11 +1,12 @@
 #!/usr/bin/env node
-import { fileURLToPath } from 'node:url';
+import { realpathSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import { SOURCES, seedSensors, querySensors, getSensor, sensorsNear, computeAqi } from './index.mjs';
 
 const HELP = `open-env-sensors - environmental telemetry normalizer (air, rivers, radiation)
 
 Usage:
-  open-env-sensors near <lat> <lng> [--domain air|river|radiation] [--radius KM] [--limit N] [--live] [--json]
+  open-env-sensors near <lat,lng | lat lng> [--domain air|river|radiation] [--radius KM] [--limit N] [--live] [--json]
   open-env-sensors sensors [--domain D] [--source S] [--country CC] [--limit N] [--json]
   open-env-sensors sensor <id> [--json]
   open-env-sensors aqi [--pm25 V] [--pm10 V] [--no2 V] [--o3 V]
@@ -23,11 +24,22 @@ function parse(argv) {
       const k = a.slice(2);
       if (['json', 'live', 'mcp', 'help'].includes(k)) flags[k] = true;
       else flags[k] = argv[++i];
+    } else if (a === '-h') {
+      flags.help = true;
     } else {
       pos.push(a);
     }
   }
   return { flags, pos };
+}
+
+function parseLatLng(pos, startIdx = 1) {
+  const first = String(pos[startIdx] ?? '').trim();
+  if (first.includes(',')) {
+    const [a, b] = first.split(',').map((s) => Number(s.trim()));
+    return [a, b];
+  }
+  return [Number(first), Number(String(pos[startIdx + 1] ?? '').trim())];
 }
 
 function formatLine(s) {
@@ -52,9 +64,9 @@ export async function main(argv = process.argv.slice(2), out = (s) => process.st
 
   switch (cmd) {
     case 'near': {
-      const [lat, lng] = pos[1]?.includes(',') ? pos[1].split(',').map(Number) : [Number(pos[1]), Number(pos[2])];
-      if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
-        process.stderr.write('usage: near <lat> <lng>\n');
+      const [lat, lng] = parseLatLng(pos, 1);
+      if (!Number.isFinite(lat) || !Number.isFinite(lng) || pos[1] === undefined || (!String(pos[1]).includes(',') && pos[2] === undefined)) {
+        process.stderr.write('usage: near <lat> <lng> | near <lat>,<lng>\n');
         return 1;
       }
       const list = await sensorsNear(lat, lng, {
@@ -112,7 +124,7 @@ export async function main(argv = process.argv.slice(2), out = (s) => process.st
   }
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
   const code = await main();
   if (code !== null) process.exitCode = code;
 }

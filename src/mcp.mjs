@@ -1,4 +1,6 @@
+import { realpathSync } from 'node:fs';
 import { createInterface } from 'node:readline';
+import { pathToFileURL } from 'node:url';
 import { SOURCES, DOMAINS, sensorsNear } from './index.mjs';
 
 const PROTOCOL = '2024-11-05';
@@ -24,7 +26,7 @@ export const TOOLS = [
   },
   {
     name: 'query_air_quality',
-    description: 'Query air quality stations (PM2.5, PM10, NO2, O3 and US EPA AQI) near coordinates from UBA and Sensor.Community.',
+    description: 'Query air quality stations (PM2.5, PM10 and US EPA AQI) near coordinates from Sensor.Community.',
     inputSchema: nearSchema(),
   },
   {
@@ -48,19 +50,19 @@ async function callTool(name, a = {}) {
   switch (name) {
     case 'find_env_sensors_near': {
       const list = await sensorsNear(a.lat, a.lng, a);
-      return { count: list.length, sensors: list };
+      return { count: list.length, isLive: Boolean(list.isLive), fallback: Boolean(list.fallback), errors: list.errors ?? [], sensors: list };
     }
     case 'query_air_quality': {
       const list = await sensorsNear(a.lat, a.lng, { ...a, domain: 'air' });
-      return { count: list.length, sensors: list };
+      return { count: list.length, isLive: Boolean(list.isLive), fallback: Boolean(list.fallback), errors: list.errors ?? [], sensors: list };
     }
     case 'query_river_levels': {
       const list = await sensorsNear(a.lat, a.lng, { ...a, domain: 'river' });
-      return { count: list.length, sensors: list };
+      return { count: list.length, isLive: Boolean(list.isLive), fallback: Boolean(list.fallback), errors: list.errors ?? [], sensors: list };
     }
     case 'query_ambient_radiation': {
       const list = await sensorsNear(a.lat, a.lng, { ...a, domain: 'radiation' });
-      return { count: list.length, sensors: list };
+      return { count: list.length, isLive: Boolean(list.isLive), fallback: Boolean(list.fallback), errors: list.errors ?? [], sensors: list };
     }
     case 'list_env_sources':
       return SOURCES;
@@ -120,4 +122,4 @@ export function runMcp(input = process.stdin, output = process.stdout) {
   return rl;
 }
 
-if (import.meta.url === new URL(process.argv[1] ?? '', 'file:///').href) runMcp();
+if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) runMcp();

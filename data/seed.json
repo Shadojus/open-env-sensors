@@ -1,1738 +1,1994 @@
 {
- "schema": 1,
- "generated": "2026-11-27T12:00:00Z",
- "note": "Representative BASELINE SNAPSHOT for offline use, not live measurements. Station ids are stable slugs; coordinates are approximate. Use live mode (Pegelonline, Sensor.Community, USGS, BfS ODL) for current values.",
- "count": 94,
- "sensors": [
-  {
-   "id": "uba-air-de:berlin-mitte",
-   "domain": "air",
-   "name": "Berlin Mitte",
-   "lat": 52.52,
-   "lng": 13.405,
-   "country": "DE",
-   "source": "uba-air-de",
-   "license": "DL-DE/CC BY",
-   "officialUrl": "https://www.umweltbundesamt.de/en/data/air/air-data",
-   "stationType": "urban background",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "pm25": 10.6,
-    "pm10": 17.7,
-    "no2": 18.3,
-    "o3": 45.9
-   },
-   "aqi": 53,
-   "aqiCategory": "Moderate",
-   "aqiDominant": "pm25"
-  },
-  {
-   "id": "uba-air-de:berlin-frankfurter-allee",
-   "domain": "air",
-   "name": "Berlin Frankfurter Allee",
-   "lat": 52.514,
-   "lng": 13.469,
-   "country": "DE",
-   "source": "uba-air-de",
-   "license": "DL-DE/CC BY",
-   "officialUrl": "https://www.umweltbundesamt.de/en/data/air/air-data",
-   "stationType": "traffic",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "pm25": 16.1,
-    "pm10": 29.9,
-    "no2": 44.5,
-    "o3": 40.5
-   },
-   "aqi": 63,
-   "aqiCategory": "Moderate",
-   "aqiDominant": "pm25"
-  },
-  {
-   "id": "uba-air-de:hamburg-sternschanze",
-   "domain": "air",
-   "name": "Hamburg Sternschanze",
-   "lat": 53.563,
-   "lng": 9.963,
-   "country": "DE",
-   "source": "uba-air-de",
-   "license": "DL-DE/CC BY",
-   "officialUrl": "https://www.umweltbundesamt.de/en/data/air/air-data",
-   "stationType": "urban background",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "pm25": 11.7,
-    "pm10": 21.9,
-    "no2": 23.3,
-    "o3": 54.8
-   },
-   "aqi": 55,
-   "aqiCategory": "Moderate",
-   "aqiDominant": "pm25"
-  },
-  {
-   "id": "uba-air-de:munich-landshuter-allee",
-   "domain": "air",
-   "name": "München Landshuter Allee",
-   "lat": 48.1495,
-   "lng": 11.537,
-   "country": "DE",
-   "source": "uba-air-de",
-   "license": "DL-DE/CC BY",
-   "officialUrl": "https://www.umweltbundesamt.de/en/data/air/air-data",
-   "stationType": "traffic",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "pm25": 12.8,
-    "pm10": 21.5,
-    "no2": 38.4,
-    "o3": 34.1
-   },
-   "aqi": 57,
-   "aqiCategory": "Moderate",
-   "aqiDominant": "pm25"
-  },
-  {
-   "id": "uba-air-de:cologne-turiner-strasse",
-   "domain": "air",
-   "name": "Köln Turiner Straße",
-   "lat": 50.95,
-   "lng": 6.958,
-   "country": "DE",
-   "source": "uba-air-de",
-   "license": "DL-DE/CC BY",
-   "officialUrl": "https://www.umweltbundesamt.de/en/data/air/air-data",
-   "stationType": "urban background",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "pm25": 12,
-    "pm10": 20.4,
-    "no2": 18.9,
-    "o3": 46.7
-   },
-   "aqi": 56,
-   "aqiCategory": "Moderate",
-   "aqiDominant": "pm25"
-  },
-  {
-   "id": "uba-air-de:frankfurt-ost",
-   "domain": "air",
-   "name": "Frankfurt Ost",
-   "lat": 50.125,
-   "lng": 8.736,
-   "country": "DE",
-   "source": "uba-air-de",
-   "license": "DL-DE/CC BY",
-   "officialUrl": "https://www.umweltbundesamt.de/en/data/air/air-data",
-   "stationType": "urban background",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "pm25": 11.9,
-    "pm10": 20.1,
-    "no2": 18.6,
-    "o3": 46.3
-   },
-   "aqi": 55,
-   "aqiCategory": "Moderate",
-   "aqiDominant": "pm25"
-  },
-  {
-   "id": "uba-air-de:stuttgart-neckartor",
-   "domain": "air",
-   "name": "Stuttgart Am Neckartor",
-   "lat": 48.792,
-   "lng": 9.199,
-   "country": "DE",
-   "source": "uba-air-de",
-   "license": "DL-DE/CC BY",
-   "officialUrl": "https://www.umweltbundesamt.de/en/data/air/air-data",
-   "stationType": "traffic",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "pm25": 16.8,
-    "pm10": 29.4,
-    "no2": 40.7,
-    "o3": 37.1
-   },
-   "aqi": 65,
-   "aqiCategory": "Moderate",
-   "aqiDominant": "pm25"
-  },
-  {
-   "id": "uba-air-de:dresden-nord",
-   "domain": "air",
-   "name": "Dresden Nord",
-   "lat": 51.065,
-   "lng": 13.742,
-   "country": "DE",
-   "source": "uba-air-de",
-   "license": "DL-DE/CC BY",
-   "officialUrl": "https://www.umweltbundesamt.de/en/data/air/air-data",
-   "stationType": "urban background",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "pm25": 10.2,
-    "pm10": 18.7,
-    "no2": 22.5,
-    "o3": 52.8
-   },
-   "aqi": 52,
-   "aqiCategory": "Moderate",
-   "aqiDominant": "pm25"
-  },
-  {
-   "id": "uba-air-de:leipzig-mitte",
-   "domain": "air",
-   "name": "Leipzig Mitte",
-   "lat": 51.344,
-   "lng": 12.379,
-   "country": "DE",
-   "source": "uba-air-de",
-   "license": "DL-DE/CC BY",
-   "officialUrl": "https://www.umweltbundesamt.de/en/data/air/air-data",
-   "stationType": "urban background",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "pm25": 11.7,
-    "pm10": 21.9,
-    "no2": 23.2,
-    "o3": 55.1
-   },
-   "aqi": 55,
-   "aqiCategory": "Moderate",
-   "aqiDominant": "pm25"
-  },
-  {
-   "id": "uba-air-de:hannover-nordstadt",
-   "domain": "air",
-   "name": "Hannover Nordstadt",
-   "lat": 52.391,
-   "lng": 9.727,
-   "country": "DE",
-   "source": "uba-air-de",
-   "license": "DL-DE/CC BY",
-   "officialUrl": "https://www.umweltbundesamt.de/en/data/air/air-data",
-   "stationType": "urban background",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "pm25": 8.1,
-    "pm10": 12.9,
-    "no2": 16.4,
-    "o3": 42.5
-   },
-   "aqi": 45,
-   "aqiCategory": "Good",
-   "aqiDominant": "pm25"
-  },
-  {
-   "id": "uba-air-de:nuremberg-bahnhof",
-   "domain": "air",
-   "name": "Nürnberg Bahnhof",
-   "lat": 49.447,
-   "lng": 11.083,
-   "country": "DE",
-   "source": "uba-air-de",
-   "license": "DL-DE/CC BY",
-   "officialUrl": "https://www.umweltbundesamt.de/en/data/air/air-data",
-   "stationType": "traffic",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "pm25": 10.3,
-    "pm10": 16,
-    "no2": 33.9,
-    "o3": 30.2
-   },
-   "aqi": 52,
-   "aqiCategory": "Moderate",
-   "aqiDominant": "pm25"
-  },
-  {
-   "id": "uba-air-de:dortmund-eving",
-   "domain": "air",
-   "name": "Dortmund Eving",
-   "lat": 51.537,
-   "lng": 7.48,
-   "country": "DE",
-   "source": "uba-air-de",
-   "license": "DL-DE/CC BY",
-   "officialUrl": "https://www.umweltbundesamt.de/en/data/air/air-data",
-   "stationType": "urban background",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "pm25": 10.2,
-    "pm10": 16.6,
-    "no2": 17.1,
-    "o3": 43.5
-   },
-   "aqi": 52,
-   "aqiCategory": "Moderate",
-   "aqiDominant": "pm25"
-  },
-  {
-   "id": "uba-air-de:essen-ost",
-   "domain": "air",
-   "name": "Essen-Ost",
-   "lat": 51.457,
-   "lng": 7.043,
-   "country": "DE",
-   "source": "uba-air-de",
-   "license": "DL-DE/CC BY",
-   "officialUrl": "https://www.umweltbundesamt.de/en/data/air/air-data",
-   "stationType": "urban background",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "pm25": 12.2,
-    "pm10": 22,
-    "no2": 21.6,
-    "o3": 52
-   },
-   "aqi": 56,
-   "aqiCategory": "Moderate",
-   "aqiDominant": "pm25"
-  },
-  {
-   "id": "uba-air-de:bremen-mitte",
-   "domain": "air",
-   "name": "Bremen Mitte",
-   "lat": 53.075,
-   "lng": 8.81,
-   "country": "DE",
-   "source": "uba-air-de",
-   "license": "DL-DE/CC BY",
-   "officialUrl": "https://www.umweltbundesamt.de/en/data/air/air-data",
-   "stationType": "urban background",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "pm25": 7.9,
-    "pm10": 12.5,
-    "no2": 16,
-    "o3": 41.7
-   },
-   "aqi": 44,
-   "aqiCategory": "Good",
-   "aqiDominant": "pm25"
-  },
-  {
-   "id": "uba-air-de:duesseldorf-corneliusstrasse",
-   "domain": "air",
-   "name": "Düsseldorf Corneliusstraße",
-   "lat": 51.214,
-   "lng": 6.771,
-   "country": "DE",
-   "source": "uba-air-de",
-   "license": "DL-DE/CC BY",
-   "officialUrl": "https://www.umweltbundesamt.de/en/data/air/air-data",
-   "stationType": "traffic",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "pm25": 11.7,
-    "pm10": 18.7,
-    "no2": 35.5,
-    "o3": 31.4
-   },
-   "aqi": 55,
-   "aqiCategory": "Moderate",
-   "aqiDominant": "pm25"
-  },
-  {
-   "id": "uba-air-de:freiburg-mitte",
-   "domain": "air",
-   "name": "Freiburg Mitte",
-   "lat": 47.997,
-   "lng": 7.853,
-   "country": "DE",
-   "source": "uba-air-de",
-   "license": "DL-DE/CC BY",
-   "officialUrl": "https://www.umweltbundesamt.de/en/data/air/air-data",
-   "stationType": "urban background",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "pm25": 10.1,
-    "pm10": 18.5,
-    "no2": 22.2,
-    "o3": 53.1
-   },
-   "aqi": 52,
-   "aqiCategory": "Moderate",
-   "aqiDominant": "pm25"
-  },
-  {
-   "id": "uba-air-de:kiel-theodor-heuss-ring",
-   "domain": "air",
-   "name": "Kiel Theodor-Heuss-Ring",
-   "lat": 54.328,
-   "lng": 10.126,
-   "country": "DE",
-   "source": "uba-air-de",
-   "license": "DL-DE/CC BY",
-   "officialUrl": "https://www.umweltbundesamt.de/en/data/air/air-data",
-   "stationType": "traffic",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "pm25": 7.6,
-    "pm10": 12.5,
-    "no2": 37.3,
-    "o3": 33.5
-   },
-   "aqi": 42,
-   "aqiCategory": "Good",
-   "aqiDominant": "pm25"
-  },
-  {
-   "id": "uba-air-de:zugspitze-schneefernerhaus",
-   "domain": "air",
-   "name": "Zugspitze Schneefernerhaus",
-   "lat": 47.416,
-   "lng": 10.979,
-   "country": "DE",
-   "source": "uba-air-de",
-   "license": "DL-DE/CC BY",
-   "officialUrl": "https://www.umweltbundesamt.de/en/data/air/air-data",
-   "stationType": "remote background",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "pm25": 3.6,
-    "pm10": 6.8,
-    "no2": 3.9,
-    "o3": 89.7
-   },
-   "aqi": 42,
-   "aqiCategory": "Good",
-   "aqiDominant": "o3"
-  },
-  {
-   "id": "sensor-community:berlin-prenzlauer-berg",
-   "domain": "air",
-   "name": "Berlin Prenzlauer Berg",
-   "lat": 52.539,
-   "lng": 13.424,
-   "country": "DE",
-   "source": "sensor-community",
-   "license": "ODbL/Open Data",
-   "officialUrl": "https://sensor.community/en/",
-   "stationType": "low-cost optical PM sensor",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "pm25": 9.3,
-    "pm10": 14.6,
-    "no2": null,
-    "o3": null
-   },
-   "aqi": 51,
-   "aqiCategory": "Moderate",
-   "aqiDominant": "pm25"
-  },
-  {
-   "id": "sensor-community:stuttgart-feinstaub",
-   "domain": "air",
-   "name": "Stuttgart Feinstaub-Kiez",
-   "lat": 48.778,
-   "lng": 9.18,
-   "country": "DE",
-   "source": "sensor-community",
-   "license": "ODbL/Open Data",
-   "officialUrl": "https://sensor.community/en/",
-   "stationType": "low-cost optical PM sensor",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "pm25": 12.3,
-    "pm10": 18.5,
-    "no2": null,
-    "o3": null
-   },
-   "aqi": 56,
-   "aqiCategory": "Moderate",
-   "aqiDominant": "pm25"
-  },
-  {
-   "id": "sensor-community:krakow-kazimierz",
-   "domain": "air",
-   "name": "Kraków Kazimierz",
-   "lat": 50.051,
-   "lng": 19.945,
-   "country": "PL",
-   "source": "sensor-community",
-   "license": "ODbL/Open Data",
-   "officialUrl": "https://sensor.community/en/",
-   "stationType": "low-cost optical PM sensor",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "pm25": 25.3,
-    "pm10": 43.7,
-    "no2": null,
-    "o3": null
-   },
-   "aqi": 81,
-   "aqiCategory": "Moderate",
-   "aqiDominant": "pm25"
-  },
-  {
-   "id": "sensor-community:warsaw-praga",
-   "domain": "air",
-   "name": "Warszawa Praga",
-   "lat": 52.254,
-   "lng": 21.043,
-   "country": "PL",
-   "source": "sensor-community",
-   "license": "ODbL/Open Data",
-   "officialUrl": "https://sensor.community/en/",
-   "stationType": "low-cost optical PM sensor",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "pm25": 22.1,
-    "pm10": 40.8,
-    "no2": null,
-    "o3": null
-   },
-   "aqi": 75,
-   "aqiCategory": "Moderate",
-   "aqiDominant": "pm25"
-  },
-  {
-   "id": "sensor-community:prague-vinohrady",
-   "domain": "air",
-   "name": "Praha Vinohrady",
-   "lat": 50.075,
-   "lng": 14.45,
-   "country": "CZ",
-   "source": "sensor-community",
-   "license": "ODbL/Open Data",
-   "officialUrl": "https://sensor.community/en/",
-   "stationType": "low-cost optical PM sensor",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "pm25": 13.5,
-    "pm10": 23,
-    "no2": null,
-    "o3": null
-   },
-   "aqi": 59,
-   "aqiCategory": "Moderate",
-   "aqiDominant": "pm25"
-  },
-  {
-   "id": "sensor-community:sofia-lozenets",
-   "domain": "air",
-   "name": "Sofia Lozenets",
-   "lat": 42.671,
-   "lng": 23.317,
-   "country": "BG",
-   "source": "sensor-community",
-   "license": "ODbL/Open Data",
-   "officialUrl": "https://sensor.community/en/",
-   "stationType": "low-cost optical PM sensor",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "pm25": 24,
-    "pm10": 35.4,
-    "no2": null,
-    "o3": null
-   },
-   "aqi": 78,
-   "aqiCategory": "Moderate",
-   "aqiDominant": "pm25"
-  },
-  {
-   "id": "sensor-community:vienna-favoriten",
-   "domain": "air",
-   "name": "Wien Favoriten",
-   "lat": 48.175,
-   "lng": 16.38,
-   "country": "AT",
-   "source": "sensor-community",
-   "license": "ODbL/Open Data",
-   "officialUrl": "https://sensor.community/en/",
-   "stationType": "low-cost optical PM sensor",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "pm25": 12.1,
-    "pm10": 21.5,
-    "no2": null,
-    "o3": null
-   },
-   "aqi": 56,
-   "aqiCategory": "Moderate",
-   "aqiDominant": "pm25"
-  },
-  {
-   "id": "sensor-community:zurich-wiedikon",
-   "domain": "air",
-   "name": "Zürich Wiedikon",
-   "lat": 47.366,
-   "lng": 8.518,
-   "country": "CH",
-   "source": "sensor-community",
-   "license": "ODbL/Open Data",
-   "officialUrl": "https://sensor.community/en/",
-   "stationType": "low-cost optical PM sensor",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "pm25": 8.8,
-    "pm10": 15.6,
-    "no2": null,
-    "o3": null
-   },
-   "aqi": 49,
-   "aqiCategory": "Good",
-   "aqiDominant": "pm25"
-  },
-  {
-   "id": "sensor-community:paris-11e",
-   "domain": "air",
-   "name": "Paris 11e",
-   "lat": 48.859,
-   "lng": 2.38,
-   "country": "FR",
-   "source": "sensor-community",
-   "license": "ODbL/Open Data",
-   "officialUrl": "https://sensor.community/en/",
-   "stationType": "low-cost optical PM sensor",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "pm25": 9.7,
-    "pm10": 13.7,
-    "no2": null,
-    "o3": null
-   },
-   "aqi": 51,
-   "aqiCategory": "Moderate",
-   "aqiDominant": "pm25"
-  },
-  {
-   "id": "sensor-community:brussels-ixelles",
-   "domain": "air",
-   "name": "Bruxelles Ixelles",
-   "lat": 50.833,
-   "lng": 4.37,
-   "country": "BE",
-   "source": "sensor-community",
-   "license": "ODbL/Open Data",
-   "officialUrl": "https://sensor.community/en/",
-   "stationType": "low-cost optical PM sensor",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "pm25": 12.1,
-    "pm10": 20.2,
-    "no2": null,
-    "o3": null
-   },
-   "aqi": 56,
-   "aqiCategory": "Moderate",
-   "aqiDominant": "pm25"
-  },
-  {
-   "id": "sensor-community:amsterdam-oost",
-   "domain": "air",
-   "name": "Amsterdam Oost",
-   "lat": 52.36,
-   "lng": 4.93,
-   "country": "NL",
-   "source": "sensor-community",
-   "license": "ODbL/Open Data",
-   "officialUrl": "https://sensor.community/en/",
-   "stationType": "low-cost optical PM sensor",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "pm25": 7.9,
-    "pm10": 11.8,
-    "no2": null,
-    "o3": null
-   },
-   "aqi": 44,
-   "aqiCategory": "Good",
-   "aqiDominant": "pm25"
-  },
-  {
-   "id": "sensor-community:milan-lambrate",
-   "domain": "air",
-   "name": "Milano Lambrate",
-   "lat": 45.485,
-   "lng": 9.24,
-   "country": "IT",
-   "source": "sensor-community",
-   "license": "ODbL/Open Data",
-   "officialUrl": "https://sensor.community/en/",
-   "stationType": "low-cost optical PM sensor",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "pm25": 24.3,
-    "pm10": 43.2,
-    "no2": null,
-    "o3": null
-   },
-   "aqi": 79,
-   "aqiCategory": "Moderate",
-   "aqiDominant": "pm25"
-  },
-  {
-   "id": "sensor-community:budapest-ujpest",
-   "domain": "air",
-   "name": "Budapest Újpest",
-   "lat": 47.56,
-   "lng": 19.09,
-   "country": "HU",
-   "source": "sensor-community",
-   "license": "ODbL/Open Data",
-   "officialUrl": "https://sensor.community/en/",
-   "stationType": "low-cost optical PM sensor",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "pm25": 24.2,
-    "pm10": 44.7,
-    "no2": null,
-    "o3": null
-   },
-   "aqi": 79,
-   "aqiCategory": "Moderate",
-   "aqiDominant": "pm25"
-  },
-  {
-   "id": "sensor-community:bucharest-sector-3",
-   "domain": "air",
-   "name": "București Sector 3",
-   "lat": 44.42,
-   "lng": 26.15,
-   "country": "RO",
-   "source": "sensor-community",
-   "license": "ODbL/Open Data",
-   "officialUrl": "https://sensor.community/en/",
-   "stationType": "low-cost optical PM sensor",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "pm25": 18.4,
-    "pm10": 28.6,
-    "no2": null,
-    "o3": null
-   },
-   "aqi": 68,
-   "aqiCategory": "Moderate",
-   "aqiDominant": "pm25"
-  },
-  {
-   "id": "pegelonline-wsv:koeln",
-   "domain": "river",
-   "name": "KÖLN",
-   "water": "RHEIN",
-   "lat": 50.937,
-   "lng": 6.963,
-   "country": "DE",
-   "source": "pegelonline-wsv",
-   "license": "DL-DE->Zero-2.0",
-   "officialUrl": "https://www.pegelonline.wsv.de/",
-   "riverKm": 688,
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "levelCm": 343,
-    "dischargeM3s": 1487
-   }
-  },
-  {
-   "id": "pegelonline-wsv:duesseldorf",
-   "domain": "river",
-   "name": "DÜSSELDORF",
-   "water": "RHEIN",
-   "lat": 51.225,
-   "lng": 6.772,
-   "country": "DE",
-   "source": "pegelonline-wsv",
-   "license": "DL-DE->Zero-2.0",
-   "officialUrl": "https://www.pegelonline.wsv.de/",
-   "riverKm": 744,
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "levelCm": 192,
-    "dischargeM3s": 1818
-   }
-  },
-  {
-   "id": "pegelonline-wsv:kaub",
-   "domain": "river",
-   "name": "KAUB",
-   "water": "RHEIN",
-   "lat": 50.086,
-   "lng": 7.765,
-   "country": "DE",
-   "source": "pegelonline-wsv",
-   "license": "DL-DE->Zero-2.0",
-   "officialUrl": "https://www.pegelonline.wsv.de/",
-   "riverKm": 546,
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "levelCm": 127,
-    "dischargeM3s": 1401
-   }
-  },
-  {
-   "id": "pegelonline-wsv:maxau",
-   "domain": "river",
-   "name": "MAXAU",
-   "water": "RHEIN",
-   "lat": 49.039,
-   "lng": 8.307,
-   "country": "DE",
-   "source": "pegelonline-wsv",
-   "license": "DL-DE->Zero-2.0",
-   "officialUrl": "https://www.pegelonline.wsv.de/",
-   "riverKm": 362,
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "levelCm": 384,
-    "dischargeM3s": 1419
-   }
-  },
-  {
-   "id": "pegelonline-wsv:worms",
-   "domain": "river",
-   "name": "WORMS",
-   "water": "RHEIN",
-   "lat": 49.636,
-   "lng": 8.377,
-   "country": "DE",
-   "source": "pegelonline-wsv",
-   "license": "DL-DE->Zero-2.0",
-   "officialUrl": "https://www.pegelonline.wsv.de/",
-   "riverKm": 443,
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "levelCm": 121,
-    "dischargeM3s": 1124
-   }
-  },
-  {
-   "id": "pegelonline-wsv:mainz",
-   "domain": "river",
-   "name": "MAINZ",
-   "water": "RHEIN",
-   "lat": 50,
-   "lng": 8.286,
-   "country": "DE",
-   "source": "pegelonline-wsv",
-   "license": "DL-DE->Zero-2.0",
-   "officialUrl": "https://www.pegelonline.wsv.de/",
-   "riverKm": 498,
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "levelCm": 244,
-    "dischargeM3s": 1506
-   }
-  },
-  {
-   "id": "pegelonline-wsv:koblenz",
-   "domain": "river",
-   "name": "KOBLENZ",
-   "water": "RHEIN",
-   "lat": 50.36,
-   "lng": 7.605,
-   "country": "DE",
-   "source": "pegelonline-wsv",
-   "license": "DL-DE->Zero-2.0",
-   "officialUrl": "https://www.pegelonline.wsv.de/",
-   "riverKm": 591,
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "levelCm": 164,
-    "dischargeM3s": 1634
-   }
-  },
-  {
-   "id": "pegelonline-wsv:emmerich",
-   "domain": "river",
-   "name": "EMMERICH",
-   "water": "RHEIN",
-   "lat": 51.83,
-   "lng": 6.245,
-   "country": "DE",
-   "source": "pegelonline-wsv",
-   "license": "DL-DE->Zero-2.0",
-   "officialUrl": "https://www.pegelonline.wsv.de/",
-   "riverKm": 852,
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "levelCm": 126,
-    "dischargeM3s": 1700
-   }
-  },
-  {
-   "id": "pegelonline-wsv:bonn",
-   "domain": "river",
-   "name": "BONN",
-   "water": "RHEIN",
-   "lat": 50.737,
-   "lng": 7.106,
-   "country": "DE",
-   "source": "pegelonline-wsv",
-   "license": "DL-DE->Zero-2.0",
-   "officialUrl": "https://www.pegelonline.wsv.de/",
-   "riverKm": 655,
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "levelCm": 224,
-    "dischargeM3s": 1754
-   }
-  },
-  {
-   "id": "pegelonline-wsv:duisburg-ruhrort",
-   "domain": "river",
-   "name": "DUISBURG-RUHRORT",
-   "water": "RHEIN",
-   "lat": 51.454,
-   "lng": 6.727,
-   "country": "DE",
-   "source": "pegelonline-wsv",
-   "license": "DL-DE->Zero-2.0",
-   "officialUrl": "https://www.pegelonline.wsv.de/",
-   "riverKm": 780,
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "levelCm": 338,
-    "dischargeM3s": 1611
-   }
-  },
-  {
-   "id": "pegelonline-wsv:dresden",
-   "domain": "river",
-   "name": "DRESDEN",
-   "water": "ELBE",
-   "lat": 51.054,
-   "lng": 13.739,
-   "country": "DE",
-   "source": "pegelonline-wsv",
-   "license": "DL-DE->Zero-2.0",
-   "officialUrl": "https://www.pegelonline.wsv.de/",
-   "riverKm": 55.6,
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "levelCm": 169,
-    "dischargeM3s": 281
-   }
-  },
-  {
-   "id": "pegelonline-wsv:magdeburg-strombruecke",
-   "domain": "river",
-   "name": "MAGDEBURG-STROMBRÜCKE",
-   "water": "ELBE",
-   "lat": 52.133,
-   "lng": 11.647,
-   "country": "DE",
-   "source": "pegelonline-wsv",
-   "license": "DL-DE->Zero-2.0",
-   "officialUrl": "https://www.pegelonline.wsv.de/",
-   "riverKm": 326.6,
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "levelCm": 240,
-    "dischargeM3s": 445
-   }
-  },
-  {
-   "id": "pegelonline-wsv:hamburg-st-pauli",
-   "domain": "river",
-   "name": "HAMBURG ST. PAULI",
-   "water": "ELBE",
-   "lat": 53.545,
-   "lng": 9.97,
-   "country": "DE",
-   "source": "pegelonline-wsv",
-   "license": "DL-DE->Zero-2.0",
-   "officialUrl": "https://www.pegelonline.wsv.de/",
-   "riverKm": 623,
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "levelCm": 555,
-    "dischargeM3s": null
-   }
-  },
-  {
-   "id": "pegelonline-wsv:lauenburg",
-   "domain": "river",
-   "name": "LAUENBURG",
-   "water": "ELBE",
-   "lat": 53.378,
-   "lng": 10.554,
-   "country": "DE",
-   "source": "pegelonline-wsv",
-   "license": "DL-DE->Zero-2.0",
-   "officialUrl": "https://www.pegelonline.wsv.de/",
-   "riverKm": 569.9,
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "levelCm": 517,
-    "dischargeM3s": 521
-   }
-  },
-  {
-   "id": "pegelonline-wsv:wittenberge",
-   "domain": "river",
-   "name": "WITTENBERGE",
-   "water": "ELBE",
-   "lat": 53,
-   "lng": 11.767,
-   "country": "DE",
-   "source": "pegelonline-wsv",
-   "license": "DL-DE->Zero-2.0",
-   "officialUrl": "https://www.pegelonline.wsv.de/",
-   "riverKm": 453.9,
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "levelCm": 242,
-    "dischargeM3s": 443
-   }
-  },
-  {
-   "id": "pegelonline-wsv:bad-schandau",
-   "domain": "river",
-   "name": "BAD SCHANDAU",
-   "water": "ELBE",
-   "lat": 50.918,
-   "lng": 14.16,
-   "country": "DE",
-   "source": "pegelonline-wsv",
-   "license": "DL-DE->Zero-2.0",
-   "officialUrl": "https://www.pegelonline.wsv.de/",
-   "riverKm": 12.5,
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "levelCm": 157,
-    "dischargeM3s": 267
-   }
-  },
-  {
-   "id": "pegelonline-wsv:wuerzburg",
-   "domain": "river",
-   "name": "WÜRZBURG",
-   "water": "MAIN",
-   "lat": 49.796,
-   "lng": 9.923,
-   "country": "DE",
-   "source": "pegelonline-wsv",
-   "license": "DL-DE->Zero-2.0",
-   "officialUrl": "https://www.pegelonline.wsv.de/",
-   "riverKm": 251,
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "levelCm": 155,
-    "dischargeM3s": 85
-   }
-  },
-  {
-   "id": "pegelonline-wsv:regensburg",
-   "domain": "river",
-   "name": "REGENSBURG",
-   "water": "DONAU",
-   "lat": 49.02,
-   "lng": 12.098,
-   "country": "DE",
-   "source": "pegelonline-wsv",
-   "license": "DL-DE->Zero-2.0",
-   "officialUrl": "https://www.pegelonline.wsv.de/",
-   "riverKm": 2376,
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "levelCm": 280,
-    "dischargeM3s": 550
-   }
-  },
-  {
-   "id": "pegelonline-wsv:passau-donau",
-   "domain": "river",
-   "name": "PASSAU DONAU",
-   "water": "DONAU",
-   "lat": 48.575,
-   "lng": 13.469,
-   "country": "DE",
-   "source": "pegelonline-wsv",
-   "license": "DL-DE->Zero-2.0",
-   "officialUrl": "https://www.pegelonline.wsv.de/",
-   "riverKm": 2226,
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "levelCm": 327,
-    "dischargeM3s": 739
-   }
-  },
-  {
-   "id": "pegelonline-wsv:berlin-unterschleuse",
-   "domain": "river",
-   "name": "BERLIN UNTERSCHLEUSE",
-   "water": "SPREE",
-   "lat": 52.517,
-   "lng": 13.414,
-   "country": "DE",
-   "source": "pegelonline-wsv",
-   "license": "DL-DE->Zero-2.0",
-   "officialUrl": "https://www.pegelonline.wsv.de/",
-   "riverKm": 1.2,
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "levelCm": 180,
-    "dischargeM3s": 26
-   }
-  },
-  {
-   "id": "usgs-water:mississippi-st-louis",
-   "upstreamId": "07010000",
-   "domain": "river",
-   "name": "Mississippi River at St. Louis, MO",
-   "water": "MISSISSIPPI RIVER",
-   "lat": 38.6289,
-   "lng": -90.1788,
-   "country": "US",
-   "source": "usgs-water",
-   "license": "Public Domain",
-   "officialUrl": "https://waterdata.usgs.gov/monitoring-location/07010000/",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "levelCm": 392,
-    "dischargeM3s": 3987
-   }
-  },
-  {
-   "id": "usgs-water:mississippi-st-paul",
-   "upstreamId": "05331000",
-   "domain": "river",
-   "name": "Mississippi River at St. Paul, MN",
-   "water": "MISSISSIPPI RIVER",
-   "lat": 44.9453,
-   "lng": -93.0883,
-   "country": "US",
-   "source": "usgs-water",
-   "license": "Public Domain",
-   "officialUrl": "https://waterdata.usgs.gov/monitoring-location/05331000/",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "levelCm": 244,
-    "dischargeM3s": 427
-   }
-  },
-  {
-   "id": "usgs-water:mississippi-baton-rouge",
-   "upstreamId": "07374000",
-   "domain": "river",
-   "name": "Mississippi River at Baton Rouge, LA",
-   "water": "MISSISSIPPI RIVER",
-   "lat": 30.4433,
-   "lng": -91.1917,
-   "country": "US",
-   "source": "usgs-water",
-   "license": "Public Domain",
-   "officialUrl": "https://waterdata.usgs.gov/monitoring-location/07374000/",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "levelCm": 539,
-    "dischargeM3s": 12832
-   }
-  },
-  {
-   "id": "usgs-water:missouri-hermann",
-   "upstreamId": "06934500",
-   "domain": "river",
-   "name": "Missouri River at Hermann, MO",
-   "water": "MISSOURI RIVER",
-   "lat": 38.7089,
-   "lng": -91.4376,
-   "country": "US",
-   "source": "usgs-water",
-   "license": "Public Domain",
-   "officialUrl": "https://waterdata.usgs.gov/monitoring-location/06934500/",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "levelCm": 242,
-    "dischargeM3s": 1708
-   }
-  },
-  {
-   "id": "usgs-water:ohio-louisville",
-   "upstreamId": "03294500",
-   "domain": "river",
-   "name": "Ohio River at Louisville, KY",
-   "water": "OHIO RIVER",
-   "lat": 38.2814,
-   "lng": -85.7981,
-   "country": "US",
-   "source": "usgs-water",
-   "license": "Public Domain",
-   "officialUrl": "https://waterdata.usgs.gov/monitoring-location/03294500/",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "levelCm": 531,
-    "dischargeM3s": 2873
-   }
-  },
-  {
-   "id": "usgs-water:potomac-little-falls",
-   "upstreamId": "01646500",
-   "domain": "river",
-   "name": "Potomac River near Washington DC Little Falls",
-   "water": "POTOMAC RIVER",
-   "lat": 38.9498,
-   "lng": -77.1276,
-   "country": "US",
-   "source": "usgs-water",
-   "license": "Public Domain",
-   "officialUrl": "https://waterdata.usgs.gov/monitoring-location/01646500/",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "levelCm": 112,
-    "dischargeM3s": 108
-   }
-  },
-  {
-   "id": "usgs-water:delaware-trenton",
-   "upstreamId": "01463500",
-   "domain": "river",
-   "name": "Delaware River at Trenton, NJ",
-   "water": "DELAWARE RIVER",
-   "lat": 40.2217,
-   "lng": -74.7781,
-   "country": "US",
-   "source": "usgs-water",
-   "license": "Public Domain",
-   "officialUrl": "https://waterdata.usgs.gov/monitoring-location/01463500/",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "levelCm": 145,
-    "dischargeM3s": 286
-   }
-  },
-  {
-   "id": "usgs-water:hudson-green-island",
-   "upstreamId": "01358000",
-   "domain": "river",
-   "name": "Hudson River at Green Island, NY",
-   "water": "HUDSON RIVER",
-   "lat": 42.7525,
-   "lng": -73.6893,
-   "country": "US",
-   "source": "usgs-water",
-   "license": "Public Domain",
-   "officialUrl": "https://waterdata.usgs.gov/monitoring-location/01358000/",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "levelCm": 137,
-    "dischargeM3s": 238
-   }
-  },
-  {
-   "id": "usgs-water:columbia-the-dalles",
-   "upstreamId": "14105700",
-   "domain": "river",
-   "name": "Columbia River at The Dalles, OR",
-   "water": "COLUMBIA RIVER",
-   "lat": 45.6073,
-   "lng": -121.1731,
-   "country": "US",
-   "source": "usgs-water",
-   "license": "Public Domain",
-   "officialUrl": "https://waterdata.usgs.gov/monitoring-location/14105700/",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "levelCm": 2242,
-    "dischargeM3s": 4638
-   }
-  },
-  {
-   "id": "usgs-water:sacramento-freeport",
-   "upstreamId": "11447650",
-   "domain": "river",
-   "name": "Sacramento River at Freeport, CA",
-   "water": "SACRAMENTO RIVER",
-   "lat": 38.4559,
-   "lng": -121.5014,
-   "country": "US",
-   "source": "usgs-water",
-   "license": "Public Domain",
-   "officialUrl": "https://waterdata.usgs.gov/monitoring-location/11447650/",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "levelCm": 451,
-    "dischargeM3s": 646
-   }
-  },
-  {
-   "id": "usgs-water:colorado-lees-ferry",
-   "upstreamId": "09380000",
-   "domain": "river",
-   "name": "Colorado River at Lees Ferry, AZ",
-   "water": "COLORADO RIVER",
-   "lat": 36.8647,
-   "lng": -111.5876,
-   "country": "US",
-   "source": "usgs-water",
-   "license": "Public Domain",
-   "officialUrl": "https://waterdata.usgs.gov/monitoring-location/09380000/",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "levelCm": 279,
-    "dischargeM3s": 371
-   }
-  },
-  {
-   "id": "usgs-water:buffalo-bayou-houston",
-   "upstreamId": "08074000",
-   "domain": "river",
-   "name": "Buffalo Bayou at Houston, TX",
-   "water": "BUFFALO BAYOU",
-   "lat": 29.7603,
-   "lng": -95.3898,
-   "country": "US",
-   "source": "usgs-water",
-   "license": "Public Domain",
-   "officialUrl": "https://waterdata.usgs.gov/monitoring-location/08074000/",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "levelCm": 178,
-    "dischargeM3s": 12
-   }
-  },
-  {
-   "id": "bfs-odl:berlin",
-   "domain": "radiation",
-   "name": "Berlin",
-   "lat": 52.52,
-   "lng": 13.405,
-   "country": "DE",
-   "source": "bfs-odl",
-   "license": "DL-DE->BY-2.0",
-   "officialUrl": "https://odlinfo.bfs.de/",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "doseUsvH": 0.092
-   }
-  },
-  {
-   "id": "bfs-odl:hamburg",
-   "domain": "radiation",
-   "name": "Hamburg",
-   "lat": 53.551,
-   "lng": 9.994,
-   "country": "DE",
-   "source": "bfs-odl",
-   "license": "DL-DE->BY-2.0",
-   "officialUrl": "https://odlinfo.bfs.de/",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "doseUsvH": 0.089
-   }
-  },
-  {
-   "id": "bfs-odl:muenchen",
-   "domain": "radiation",
-   "name": "München",
-   "lat": 48.137,
-   "lng": 11.576,
-   "country": "DE",
-   "source": "bfs-odl",
-   "license": "DL-DE->BY-2.0",
-   "officialUrl": "https://odlinfo.bfs.de/",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "doseUsvH": 0.11
-   }
-  },
-  {
-   "id": "bfs-odl:koeln",
-   "domain": "radiation",
-   "name": "Köln",
-   "lat": 50.938,
-   "lng": 6.96,
-   "country": "DE",
-   "source": "bfs-odl",
-   "license": "DL-DE->BY-2.0",
-   "officialUrl": "https://odlinfo.bfs.de/",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "doseUsvH": 0.094
-   }
-  },
-  {
-   "id": "bfs-odl:frankfurt",
-   "domain": "radiation",
-   "name": "Frankfurt am Main",
-   "lat": 50.11,
-   "lng": 8.682,
-   "country": "DE",
-   "source": "bfs-odl",
-   "license": "DL-DE->BY-2.0",
-   "officialUrl": "https://odlinfo.bfs.de/",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "doseUsvH": 0.104
-   }
-  },
-  {
-   "id": "bfs-odl:stuttgart",
-   "domain": "radiation",
-   "name": "Stuttgart",
-   "lat": 48.775,
-   "lng": 9.182,
-   "country": "DE",
-   "source": "bfs-odl",
-   "license": "DL-DE->BY-2.0",
-   "officialUrl": "https://odlinfo.bfs.de/",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "doseUsvH": 0.106
-   }
-  },
-  {
-   "id": "bfs-odl:dresden",
-   "domain": "radiation",
-   "name": "Dresden",
-   "lat": 51.05,
-   "lng": 13.738,
-   "country": "DE",
-   "source": "bfs-odl",
-   "license": "DL-DE->BY-2.0",
-   "officialUrl": "https://odlinfo.bfs.de/",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "doseUsvH": 0.121
-   }
-  },
-  {
-   "id": "bfs-odl:leipzig",
-   "domain": "radiation",
-   "name": "Leipzig",
-   "lat": 51.34,
-   "lng": 12.375,
-   "country": "DE",
-   "source": "bfs-odl",
-   "license": "DL-DE->BY-2.0",
-   "officialUrl": "https://odlinfo.bfs.de/",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "doseUsvH": 0.099
-   }
-  },
-  {
-   "id": "bfs-odl:hannover",
-   "domain": "radiation",
-   "name": "Hannover",
-   "lat": 52.375,
-   "lng": 9.732,
-   "country": "DE",
-   "source": "bfs-odl",
-   "license": "DL-DE->BY-2.0",
-   "officialUrl": "https://odlinfo.bfs.de/",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "doseUsvH": 0.088
-   }
-  },
-  {
-   "id": "bfs-odl:nuernberg",
-   "domain": "radiation",
-   "name": "Nürnberg",
-   "lat": 49.452,
-   "lng": 11.077,
-   "country": "DE",
-   "source": "bfs-odl",
-   "license": "DL-DE->BY-2.0",
-   "officialUrl": "https://odlinfo.bfs.de/",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "doseUsvH": 0.11
-   }
-  },
-  {
-   "id": "bfs-odl:zugspitze",
-   "domain": "radiation",
-   "name": "Zugspitze",
-   "lat": 47.421,
-   "lng": 10.985,
-   "country": "DE",
-   "source": "bfs-odl",
-   "license": "DL-DE->BY-2.0",
-   "officialUrl": "https://odlinfo.bfs.de/",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "doseUsvH": 0.199
-   }
-  },
-  {
-   "id": "bfs-odl:feldberg-schwarzwald",
-   "domain": "radiation",
-   "name": "Feldberg (Schwarzwald)",
-   "lat": 47.874,
-   "lng": 8.004,
-   "country": "DE",
-   "source": "bfs-odl",
-   "license": "DL-DE->BY-2.0",
-   "officialUrl": "https://odlinfo.bfs.de/",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "doseUsvH": 0.175
-   }
-  },
-  {
-   "id": "bfs-odl:brocken",
-   "domain": "radiation",
-   "name": "Brocken",
-   "lat": 51.8,
-   "lng": 10.618,
-   "country": "DE",
-   "source": "bfs-odl",
-   "license": "DL-DE->BY-2.0",
-   "officialUrl": "https://odlinfo.bfs.de/",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "doseUsvH": 0.126
-   }
-  },
-  {
-   "id": "bfs-odl:kiel",
-   "domain": "radiation",
-   "name": "Kiel",
-   "lat": 54.323,
-   "lng": 10.122,
-   "country": "DE",
-   "source": "bfs-odl",
-   "license": "DL-DE->BY-2.0",
-   "officialUrl": "https://odlinfo.bfs.de/",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "doseUsvH": 0.084
-   }
-  },
-  {
-   "id": "bfs-odl:rostock",
-   "domain": "radiation",
-   "name": "Rostock",
-   "lat": 54.092,
-   "lng": 12.099,
-   "country": "DE",
-   "source": "bfs-odl",
-   "license": "DL-DE->BY-2.0",
-   "officialUrl": "https://odlinfo.bfs.de/",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "doseUsvH": 0.079
-   }
-  },
-  {
-   "id": "bfs-odl:bremen",
-   "domain": "radiation",
-   "name": "Bremen",
-   "lat": 53.079,
-   "lng": 8.802,
-   "country": "DE",
-   "source": "bfs-odl",
-   "license": "DL-DE->BY-2.0",
-   "officialUrl": "https://odlinfo.bfs.de/",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "doseUsvH": 0.076
-   }
-  },
-  {
-   "id": "bfs-odl:freiburg",
-   "domain": "radiation",
-   "name": "Freiburg im Breisgau",
-   "lat": 47.999,
-   "lng": 7.842,
-   "country": "DE",
-   "source": "bfs-odl",
-   "license": "DL-DE->BY-2.0",
-   "officialUrl": "https://odlinfo.bfs.de/",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "doseUsvH": 0.137
-   }
-  },
-  {
-   "id": "bfs-odl:saarbruecken",
-   "domain": "radiation",
-   "name": "Saarbrücken",
-   "lat": 49.234,
-   "lng": 6.997,
-   "country": "DE",
-   "source": "bfs-odl",
-   "license": "DL-DE->BY-2.0",
-   "officialUrl": "https://odlinfo.bfs.de/",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "doseUsvH": 0.11
-   }
-  },
-  {
-   "id": "bfs-odl:erfurt",
-   "domain": "radiation",
-   "name": "Erfurt",
-   "lat": 50.978,
-   "lng": 11.029,
-   "country": "DE",
-   "source": "bfs-odl",
-   "license": "DL-DE->BY-2.0",
-   "officialUrl": "https://odlinfo.bfs.de/",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "doseUsvH": 0.1
-   }
-  },
-  {
-   "id": "bfs-odl:potsdam",
-   "domain": "radiation",
-   "name": "Potsdam",
-   "lat": 52.391,
-   "lng": 13.064,
-   "country": "DE",
-   "source": "bfs-odl",
-   "license": "DL-DE->BY-2.0",
-   "officialUrl": "https://odlinfo.bfs.de/",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "doseUsvH": 0.095
-   }
-  },
-  {
-   "id": "bfs-odl:passau",
-   "domain": "radiation",
-   "name": "Passau",
-   "lat": 48.575,
-   "lng": 13.464,
-   "country": "DE",
-   "source": "bfs-odl",
-   "license": "DL-DE->BY-2.0",
-   "officialUrl": "https://odlinfo.bfs.de/",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "doseUsvH": 0.139
-   }
-  },
-  {
-   "id": "bfs-odl:flensburg",
-   "domain": "radiation",
-   "name": "Flensburg",
-   "lat": 54.783,
-   "lng": 9.437,
-   "country": "DE",
-   "source": "bfs-odl",
-   "license": "DL-DE->BY-2.0",
-   "officialUrl": "https://odlinfo.bfs.de/",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "doseUsvH": 0.079
-   }
-  },
-  {
-   "id": "bfs-odl:garmisch-partenkirchen",
-   "domain": "radiation",
-   "name": "Garmisch-Partenkirchen",
-   "lat": 47.492,
-   "lng": 11.095,
-   "country": "DE",
-   "source": "bfs-odl",
-   "license": "DL-DE->BY-2.0",
-   "officialUrl": "https://odlinfo.bfs.de/",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "doseUsvH": 0.141
-   }
-  },
-  {
-   "id": "bfs-odl:fichtelberg",
-   "domain": "radiation",
-   "name": "Fichtelberg",
-   "lat": 50.428,
-   "lng": 12.954,
-   "country": "DE",
-   "source": "bfs-odl",
-   "license": "DL-DE->BY-2.0",
-   "officialUrl": "https://odlinfo.bfs.de/",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "doseUsvH": 0.165
-   }
-  },
-  {
-   "id": "bfs-odl:konstanz",
-   "domain": "radiation",
-   "name": "Konstanz",
-   "lat": 47.659,
-   "lng": 9.175,
-   "country": "DE",
-   "source": "bfs-odl",
-   "license": "DL-DE->BY-2.0",
-   "officialUrl": "https://odlinfo.bfs.de/",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "doseUsvH": 0.114
-   }
-  },
-  {
-   "id": "bfs-odl:trier",
-   "domain": "radiation",
-   "name": "Trier",
-   "lat": 49.75,
-   "lng": 6.637,
-   "country": "DE",
-   "source": "bfs-odl",
-   "license": "DL-DE->BY-2.0",
-   "officialUrl": "https://odlinfo.bfs.de/",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "doseUsvH": 0.113
-   }
-  },
-  {
-   "id": "bfs-odl:muenster",
-   "domain": "radiation",
-   "name": "Münster",
-   "lat": 51.961,
-   "lng": 7.626,
-   "country": "DE",
-   "source": "bfs-odl",
-   "license": "DL-DE->BY-2.0",
-   "officialUrl": "https://odlinfo.bfs.de/",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "doseUsvH": 0.084
-   }
-  },
-  {
-   "id": "bfs-odl:kassel",
-   "domain": "radiation",
-   "name": "Kassel",
-   "lat": 51.313,
-   "lng": 9.48,
-   "country": "DE",
-   "source": "bfs-odl",
-   "license": "DL-DE->BY-2.0",
-   "officialUrl": "https://odlinfo.bfs.de/",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "doseUsvH": 0.103
-   }
-  },
-  {
-   "id": "bfs-odl:wuerzburg",
-   "domain": "radiation",
-   "name": "Würzburg",
-   "lat": 49.791,
-   "lng": 9.953,
-   "country": "DE",
-   "source": "bfs-odl",
-   "license": "DL-DE->BY-2.0",
-   "officialUrl": "https://odlinfo.bfs.de/",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "doseUsvH": 0.1
-   }
-  },
-  {
-   "id": "bfs-odl:regensburg",
-   "domain": "radiation",
-   "name": "Regensburg",
-   "lat": 49.013,
-   "lng": 12.101,
-   "country": "DE",
-   "source": "bfs-odl",
-   "license": "DL-DE->BY-2.0",
-   "officialUrl": "https://odlinfo.bfs.de/",
-   "measuredAt": "2026-11-27T12:00:00Z",
-   "readings": {
-    "doseUsvH": 0.117
-   }
-  }
- ]
+  "schema": 1,
+  "generated": "2026-11-28T15:33:05.488Z",
+  "note": "Captured real telemetry snapshot from Sensor.Community, WSV Pegelonline, USGS NWIS, and BfS ODL-Info spatial endpoints for offline use.",
+  "count": 109,
+  "sensors": [
+    {
+      "id": "sensor-community:20306",
+      "domain": "air",
+      "name": "Sensor.Community #20306",
+      "lat": 52.434,
+      "lng": 13.206,
+      "country": "DE",
+      "source": "sensor-community",
+      "license": "ODbL/Open Data",
+      "officialUrl": "https://sensor.community/en/",
+      "stationType": "SDS011",
+      "measuredAt": "2026-11-28T15:28:08Z",
+      "readings": {
+        "pm25": 14.5,
+        "pm10": 21.3,
+        "no2": null,
+        "o3": null
+      },
+      "aqi": 60,
+      "aqiCategory": "Moderate",
+      "aqiDominant": "pm25"
+    },
+    {
+      "id": "sensor-community:9310",
+      "domain": "air",
+      "name": "Sensor.Community #9310",
+      "lat": 52.464,
+      "lng": 13.48,
+      "country": "DE",
+      "source": "sensor-community",
+      "license": "ODbL/Open Data",
+      "officialUrl": "https://sensor.community/en/",
+      "stationType": "SDS011",
+      "measuredAt": "2026-11-28T15:28:00Z",
+      "readings": {
+        "pm25": 15,
+        "pm10": 28.2,
+        "no2": null,
+        "o3": null
+      },
+      "aqi": 61,
+      "aqiCategory": "Moderate",
+      "aqiDominant": "pm25"
+    },
+    {
+      "id": "sensor-community:84379",
+      "domain": "air",
+      "name": "Sensor.Community #84379",
+      "lat": 52.514,
+      "lng": 13.468,
+      "country": "DE",
+      "source": "sensor-community",
+      "license": "ODbL/Open Data",
+      "officialUrl": "https://sensor.community/en/",
+      "stationType": "SDS011",
+      "measuredAt": "2026-11-28T15:28:09Z",
+      "readings": {
+        "pm25": 8.7,
+        "pm10": 21.9,
+        "no2": null,
+        "o3": null
+      },
+      "aqi": 48,
+      "aqiCategory": "Good",
+      "aqiDominant": "pm25"
+    },
+    {
+      "id": "sensor-community:93546",
+      "domain": "air",
+      "name": "Sensor.Community #93546",
+      "lat": 52.31,
+      "lng": 13.208,
+      "country": "DE",
+      "source": "sensor-community",
+      "license": "ODbL/Open Data",
+      "officialUrl": "https://sensor.community/en/",
+      "stationType": "SDS011",
+      "measuredAt": "2026-11-28T15:28:22Z",
+      "readings": {
+        "pm25": 10.8,
+        "pm10": 20.3,
+        "no2": null,
+        "o3": null
+      },
+      "aqi": 53,
+      "aqiCategory": "Moderate",
+      "aqiDominant": "pm25"
+    },
+    {
+      "id": "sensor-community:85556",
+      "domain": "air",
+      "name": "Sensor.Community #85556",
+      "lat": 52.5258996,
+      "lng": 13.3077671,
+      "country": "DE",
+      "source": "sensor-community",
+      "license": "ODbL/Open Data",
+      "officialUrl": "https://sensor.community/en/",
+      "stationType": "SDS011",
+      "measuredAt": "2026-11-28T15:27:54Z",
+      "readings": {
+        "pm25": 11.4,
+        "pm10": 17.5,
+        "no2": null,
+        "o3": null
+      },
+      "aqi": 55,
+      "aqiCategory": "Moderate",
+      "aqiDominant": "pm25"
+    },
+    {
+      "id": "sensor-community:13368",
+      "domain": "air",
+      "name": "Sensor.Community #13368",
+      "lat": 52.52,
+      "lng": 13.45,
+      "country": "DE",
+      "source": "sensor-community",
+      "license": "ODbL/Open Data",
+      "officialUrl": "https://sensor.community/en/",
+      "stationType": "SDS011",
+      "measuredAt": "2026-11-28T15:27:58Z",
+      "readings": {
+        "pm25": 1.6,
+        "pm10": 3.1,
+        "no2": null,
+        "o3": null
+      },
+      "aqi": 9,
+      "aqiCategory": "Good",
+      "aqiDominant": "pm25"
+    },
+    {
+      "id": "sensor-community:18879",
+      "domain": "air",
+      "name": "Sensor.Community #18879",
+      "lat": 52.378,
+      "lng": 13.404,
+      "country": "DE",
+      "source": "sensor-community",
+      "license": "ODbL/Open Data",
+      "officialUrl": "https://sensor.community/en/",
+      "stationType": "SDS011",
+      "measuredAt": "2026-11-28T15:27:58Z",
+      "readings": {
+        "pm25": 12.2,
+        "pm10": 19.7,
+        "no2": null,
+        "o3": null
+      },
+      "aqi": 56,
+      "aqiCategory": "Moderate",
+      "aqiDominant": "pm25"
+    },
+    {
+      "id": "sensor-community:77615",
+      "domain": "air",
+      "name": "Sensor.Community #77615",
+      "lat": 52.87911702029,
+      "lng": 13.01293283701,
+      "country": "DE",
+      "source": "sensor-community",
+      "license": "ODbL/Open Data",
+      "officialUrl": "https://sensor.community/en/",
+      "stationType": "SDS011",
+      "measuredAt": "2026-11-28T15:28:06Z",
+      "readings": {
+        "pm25": 10.5,
+        "pm10": 17.3,
+        "no2": null,
+        "o3": null
+      },
+      "aqi": 53,
+      "aqiCategory": "Moderate",
+      "aqiDominant": "pm25"
+    },
+    {
+      "id": "sensor-community:43626",
+      "domain": "air",
+      "name": "Sensor.Community #43626",
+      "lat": 52.586,
+      "lng": 13.442,
+      "country": "DE",
+      "source": "sensor-community",
+      "license": "ODbL/Open Data",
+      "officialUrl": "https://sensor.community/en/",
+      "stationType": "SDS011",
+      "measuredAt": "2026-11-28T15:28:01Z",
+      "readings": {
+        "pm25": 7.1,
+        "pm10": 15.6,
+        "no2": null,
+        "o3": null
+      },
+      "aqi": 39,
+      "aqiCategory": "Good",
+      "aqiDominant": "pm25"
+    },
+    {
+      "id": "sensor-community:6825",
+      "domain": "air",
+      "name": "Sensor.Community #6825",
+      "lat": 52.476,
+      "lng": 13.316,
+      "country": "DE",
+      "source": "sensor-community",
+      "license": "ODbL/Open Data",
+      "officialUrl": "https://sensor.community/en/",
+      "stationType": "SDS011",
+      "measuredAt": "2026-11-28T15:28:02Z",
+      "readings": {
+        "pm25": 14.5,
+        "pm10": 24.1,
+        "no2": null,
+        "o3": null
+      },
+      "aqi": 60,
+      "aqiCategory": "Moderate",
+      "aqiDominant": "pm25"
+    },
+    {
+      "id": "pegelonline-wsv:berlin-muehlendamm-up",
+      "upstreamId": "09e15cf6-f155-4b76-b92f-6c260839121c",
+      "domain": "river",
+      "name": "BERLIN-MÜHLENDAMM UP",
+      "water": "SPREE-ODER-WASSERSTRASSE",
+      "lat": 52.514897,
+      "lng": 13.40869,
+      "country": "DE",
+      "source": "pegelonline-wsv",
+      "license": "DL-DE->Zero-2.0",
+      "officialUrl": "https://www.pegelonline.wsv.de/",
+      "riverKm": 17.7,
+      "measuredAt": "2026-11-28T16:15:00+01:00",
+      "readings": {
+        "levelCm": 270,
+        "dischargeM3s": null
+      }
+    },
+    {
+      "id": "pegelonline-wsv:berlin-muehlendamm-op",
+      "upstreamId": "6dc4e4a0-2c10-4c27-a08f-a0ca0aa13df2",
+      "domain": "river",
+      "name": "BERLIN-MÜHLENDAMM OP",
+      "water": "SPREE-ODER-WASSERSTRASSE",
+      "lat": 52.51446,
+      "lng": 13.41146,
+      "country": "DE",
+      "source": "pegelonline-wsv",
+      "license": "DL-DE->Zero-2.0",
+      "officialUrl": "https://www.pegelonline.wsv.de/",
+      "riverKm": 17.9,
+      "measuredAt": "2026-11-28T16:15:00+01:00",
+      "readings": {
+        "levelCm": 436,
+        "dischargeM3s": null
+      }
+    },
+    {
+      "id": "pegelonline-wsv:berlin-oberschleuse-op",
+      "upstreamId": "24ce3282-39dd-4f2f-ba80-9676e59de7c7",
+      "domain": "river",
+      "name": "BERLIN-OBERSCHLEUSE OP",
+      "water": "LANDWEHRKANAL",
+      "lat": 52.498278,
+      "lng": 13.44973,
+      "country": "DE",
+      "source": "pegelonline-wsv",
+      "license": "DL-DE->Zero-2.0",
+      "officialUrl": "https://www.pegelonline.wsv.de/",
+      "riverKm": 10.62,
+      "measuredAt": "2026-11-28T16:15:00+01:00",
+      "readings": {
+        "levelCm": 438,
+        "dischargeM3s": null
+      }
+    },
+    {
+      "id": "pegelonline-wsv:berlin-oberschleuse-up",
+      "upstreamId": "c42ad3df-cfe3-4dca-9dcf-dbbaac569a2f",
+      "domain": "river",
+      "name": "BERLIN-OBERSCHLEUSE UP",
+      "water": "LANDWEHRKANAL",
+      "lat": 52.497408,
+      "lng": 13.448833,
+      "country": "DE",
+      "source": "pegelonline-wsv",
+      "license": "DL-DE->Zero-2.0",
+      "officialUrl": "https://www.pegelonline.wsv.de/",
+      "riverKm": 10.51,
+      "measuredAt": "2026-11-28T16:15:00+01:00",
+      "readings": {
+        "levelCm": 406,
+        "dischargeM3s": null
+      }
+    },
+    {
+      "id": "pegelonline-wsv:berlin-unterschleuse-op",
+      "upstreamId": "503ad891-c9de-428c-b682-434510ed9de8",
+      "domain": "river",
+      "name": "BERLIN-UNTERSCHLEUSE OP",
+      "water": "LANDWEHRKANAL",
+      "lat": 52.511402,
+      "lng": 13.336519,
+      "country": "DE",
+      "source": "pegelonline-wsv",
+      "license": "DL-DE->Zero-2.0",
+      "officialUrl": "https://www.pegelonline.wsv.de/",
+      "riverKm": 1.71,
+      "measuredAt": "2026-11-28T16:15:00+01:00",
+      "readings": {
+        "levelCm": 405,
+        "dischargeM3s": null
+      }
+    },
+    {
+      "id": "pegelonline-wsv:berlin-unterschleuse-up",
+      "upstreamId": "d198c901-fe4e-4c3f-9323-d6a771f51960",
+      "domain": "river",
+      "name": "BERLIN-UNTERSCHLEUSE UP",
+      "water": "LANDWEHRKANAL",
+      "lat": 52.511608,
+      "lng": 13.335037,
+      "country": "DE",
+      "source": "pegelonline-wsv",
+      "license": "DL-DE->Zero-2.0",
+      "officialUrl": "https://www.pegelonline.wsv.de/",
+      "riverKm": 1.61,
+      "measuredAt": "2026-11-28T16:15:00+01:00",
+      "readings": {
+        "levelCm": 275,
+        "dischargeM3s": null
+      }
+    },
+    {
+      "id": "pegelonline-wsv:berlin-ploetzensee-up",
+      "upstreamId": "45721a68-566c-4e2a-a6c7-a7595982a779",
+      "domain": "river",
+      "name": "BERLIN-PLÖTZENSEE UP",
+      "water": "BERLIN-SPANDAUER-SCHIFFFAHRTSKANAL",
+      "lat": 52.543036,
+      "lng": 13.323859,
+      "country": "DE",
+      "source": "pegelonline-wsv",
+      "license": "DL-DE->Zero-2.0",
+      "officialUrl": "https://www.pegelonline.wsv.de/",
+      "riverKm": 7.5,
+      "measuredAt": "2026-11-28T16:30:00+01:00",
+      "readings": {
+        "levelCm": 271,
+        "dischargeM3s": null
+      }
+    },
+    {
+      "id": "pegelonline-wsv:berlin-ploetzensee-op",
+      "upstreamId": "ee52ce62-212c-4735-b438-26fbdc37e3e2",
+      "domain": "river",
+      "name": "BERLIN-PLÖTZENSEE OP",
+      "water": "BERLIN-SPANDAUER-SCHIFFFAHRTSKANAL",
+      "lat": 52.5437,
+      "lng": 13.323142,
+      "country": "DE",
+      "source": "pegelonline-wsv",
+      "license": "DL-DE->Zero-2.0",
+      "officialUrl": "https://www.pegelonline.wsv.de/",
+      "riverKm": 7.4,
+      "measuredAt": "2026-11-28T16:30:00+01:00",
+      "readings": {
+        "levelCm": 348,
+        "dischargeM3s": null
+      }
+    },
+    {
+      "id": "pegelonline-wsv:berlin-charlottenburg-op",
+      "upstreamId": "63a222c0-bd45-4af8-b9a7-27f9443a1936",
+      "domain": "river",
+      "name": "BERLIN-CHARLOTTENBURG OP",
+      "water": "SPREE-ODER-WASSERSTRASSE",
+      "lat": 52.531423,
+      "lng": 13.292224,
+      "country": "DE",
+      "source": "pegelonline-wsv",
+      "license": "DL-DE->Zero-2.0",
+      "officialUrl": "https://www.pegelonline.wsv.de/",
+      "riverKm": 6.44,
+      "measuredAt": "2026-11-28T16:15:00+01:00",
+      "readings": {
+        "levelCm": 274,
+        "dischargeM3s": null
+      }
+    },
+    {
+      "id": "pegelonline-wsv:berlin-charlottenburg-up",
+      "upstreamId": "d89eb759-58c4-43f4-9fe4-e6a21af23f5c",
+      "domain": "river",
+      "name": "BERLIN-CHARLOTTENBURG UP",
+      "water": "SPREE-ODER-WASSERSTRASSE",
+      "lat": 52.530037,
+      "lng": 13.282545,
+      "country": "DE",
+      "source": "pegelonline-wsv",
+      "license": "DL-DE->Zero-2.0",
+      "officialUrl": "https://www.pegelonline.wsv.de/",
+      "riverKm": 6.24,
+      "measuredAt": "2026-11-28T16:15:00+01:00",
+      "readings": {
+        "levelCm": 131,
+        "dischargeM3s": null
+      }
+    },
+    {
+      "id": "bfs-odl:altenhof",
+      "upstreamId": "DEZ2124",
+      "domain": "radiation",
+      "name": "Altenhof",
+      "lat": 52.92,
+      "lng": 13.73,
+      "country": "DE",
+      "source": "bfs-odl",
+      "license": "DL-DE->BY-2.0",
+      "officialUrl": "https://odlinfo.bfs.de/",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "doseUsvH": 0.085
+      }
+    },
+    {
+      "id": "bfs-odl:ahrensfelde",
+      "upstreamId": "DEZ2377",
+      "domain": "radiation",
+      "name": "Ahrensfelde",
+      "lat": 52.6,
+      "lng": 13.58,
+      "country": "DE",
+      "source": "bfs-odl",
+      "license": "DL-DE->BY-2.0",
+      "officialUrl": "https://odlinfo.bfs.de/",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "doseUsvH": 0.097
+      }
+    },
+    {
+      "id": "bfs-odl:klosterfelde",
+      "upstreamId": "DEZ2379",
+      "domain": "radiation",
+      "name": "Klosterfelde",
+      "lat": 52.79,
+      "lng": 13.49,
+      "country": "DE",
+      "source": "bfs-odl",
+      "license": "DL-DE->BY-2.0",
+      "officialUrl": "https://odlinfo.bfs.de/",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "doseUsvH": 0.09
+      }
+    },
+    {
+      "id": "bfs-odl:melchow",
+      "upstreamId": "DEZ2381",
+      "domain": "radiation",
+      "name": "Melchow",
+      "lat": 52.77,
+      "lng": 13.7,
+      "country": "DE",
+      "source": "bfs-odl",
+      "license": "DL-DE->BY-2.0",
+      "officialUrl": "https://odlinfo.bfs.de/",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "doseUsvH": 0.083
+      }
+    },
+    {
+      "id": "bfs-odl:niederfinow",
+      "upstreamId": "DEZ2382",
+      "domain": "radiation",
+      "name": "Niederfinow",
+      "lat": 52.85,
+      "lng": 13.94,
+      "country": "DE",
+      "source": "bfs-odl",
+      "license": "DL-DE->BY-2.0",
+      "officialUrl": "https://odlinfo.bfs.de/",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "doseUsvH": 0.086
+      }
+    },
+    {
+      "id": "bfs-odl:loewenberg",
+      "upstreamId": "DEZ2397",
+      "domain": "radiation",
+      "name": "Löwenberg",
+      "lat": 52.9,
+      "lng": 13.16,
+      "country": "DE",
+      "source": "bfs-odl",
+      "license": "DL-DE->BY-2.0",
+      "officialUrl": "https://odlinfo.bfs.de/",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "doseUsvH": 0.098
+      }
+    },
+    {
+      "id": "bfs-odl:beelitz",
+      "upstreamId": "DEZ2407",
+      "domain": "radiation",
+      "name": "Beelitz",
+      "lat": 52.25,
+      "lng": 12.95,
+      "country": "DE",
+      "source": "bfs-odl",
+      "license": "DL-DE->BY-2.0",
+      "officialUrl": "https://odlinfo.bfs.de/",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "doseUsvH": 0.072
+      }
+    },
+    {
+      "id": "bfs-odl:brueck",
+      "upstreamId": "DEZ2408",
+      "domain": "radiation",
+      "name": "Brück",
+      "lat": 52.21,
+      "lng": 12.8,
+      "country": "DE",
+      "source": "bfs-odl",
+      "license": "DL-DE->BY-2.0",
+      "officialUrl": "https://odlinfo.bfs.de/",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "doseUsvH": 0.074
+      }
+    },
+    {
+      "id": "bfs-odl:schoenhagen",
+      "upstreamId": "DEZ2423",
+      "domain": "radiation",
+      "name": "Schönhagen",
+      "lat": 52.21,
+      "lng": 13.16,
+      "country": "DE",
+      "source": "bfs-odl",
+      "license": "DL-DE->BY-2.0",
+      "officialUrl": "https://odlinfo.bfs.de/",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "doseUsvH": 0.081
+      }
+    },
+    {
+      "id": "bfs-odl:schoenefeld",
+      "upstreamId": "DEZ2609",
+      "domain": "radiation",
+      "name": "Schönefeld",
+      "lat": 52.38,
+      "lng": 13.53,
+      "country": "DE",
+      "source": "bfs-odl",
+      "license": "DL-DE->BY-2.0",
+      "officialUrl": "https://odlinfo.bfs.de/",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "doseUsvH": 0.094
+      }
+    },
+    {
+      "id": "pegelonline-wsv:koeln",
+      "upstreamId": "a6ee8177-107b-47dd-bcfd-30960ccc6e9c",
+      "domain": "river",
+      "name": "KÖLN",
+      "water": "RHEIN",
+      "lat": 50.936949,
+      "lng": 6.9633,
+      "country": "DE",
+      "source": "pegelonline-wsv",
+      "license": "DL-DE->Zero-2.0",
+      "officialUrl": "https://www.pegelonline.wsv.de/",
+      "riverKm": 688,
+      "measuredAt": "2026-11-28T16:30:00+01:00",
+      "readings": {
+        "levelCm": 266,
+        "dischargeM3s": 1670
+      }
+    },
+    {
+      "id": "pegelonline-wsv:bonn",
+      "upstreamId": "593647aa-9fea-43ec-a7d6-6476a76ae868",
+      "domain": "river",
+      "name": "BONN",
+      "water": "RHEIN",
+      "lat": 50.736398,
+      "lng": 7.108045,
+      "country": "DE",
+      "source": "pegelonline-wsv",
+      "license": "DL-DE->Zero-2.0",
+      "officialUrl": "https://www.pegelonline.wsv.de/",
+      "riverKm": 654.8,
+      "measuredAt": "2026-11-28T16:30:00+01:00",
+      "readings": {
+        "levelCm": 258,
+        "dischargeM3s": 1600
+      }
+    },
+    {
+      "id": "pegelonline-wsv:duesseldorf",
+      "upstreamId": "8f7e5f92-1153-4f93-acba-ca48670c8ca9",
+      "domain": "river",
+      "name": "DÜSSELDORF",
+      "water": "RHEIN",
+      "lat": 51.225498,
+      "lng": 6.769891,
+      "country": "DE",
+      "source": "pegelonline-wsv",
+      "license": "DL-DE->Zero-2.0",
+      "officialUrl": "https://www.pegelonline.wsv.de/",
+      "riverKm": 744.2,
+      "measuredAt": "2026-11-28T16:30:00+01:00",
+      "readings": {
+        "levelCm": 228,
+        "dischargeM3s": 1740
+      }
+    },
+    {
+      "id": "pegelonline-wsv:oberwinter",
+      "upstreamId": "b45359df-c020-4314-adb1-d1921db642da",
+      "domain": "river",
+      "name": "OBERWINTER",
+      "water": "RHEIN",
+      "lat": 50.61369,
+      "lng": 7.210222,
+      "country": "DE",
+      "source": "pegelonline-wsv",
+      "license": "DL-DE->Zero-2.0",
+      "officialUrl": "https://www.pegelonline.wsv.de/",
+      "riverKm": 638.19,
+      "measuredAt": "2026-11-28T16:30:00+01:00",
+      "readings": {
+        "levelCm": 188,
+        "dischargeM3s": null
+      }
+    },
+    {
+      "id": "bfs-odl:krefeld-fischeln",
+      "upstreamId": "DEZ0540",
+      "domain": "radiation",
+      "name": "Krefeld-Fischeln",
+      "lat": 51.3,
+      "lng": 6.54,
+      "country": "DE",
+      "source": "bfs-odl",
+      "license": "DL-DE->BY-2.0",
+      "officialUrl": "https://odlinfo.bfs.de/",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "doseUsvH": 0.095
+      }
+    },
+    {
+      "id": "bfs-odl:moenchengladbach",
+      "upstreamId": "DEZ0541",
+      "domain": "radiation",
+      "name": "Mönchengladbach",
+      "lat": 51.18,
+      "lng": 6.4,
+      "country": "DE",
+      "source": "bfs-odl",
+      "license": "DL-DE->BY-2.0",
+      "officialUrl": "https://odlinfo.bfs.de/",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "doseUsvH": 0.103
+      }
+    },
+    {
+      "id": "bfs-odl:remscheid-lennep",
+      "upstreamId": "DEZ0543",
+      "domain": "radiation",
+      "name": "Remscheid-Lennep",
+      "lat": 51.19,
+      "lng": 7.27,
+      "country": "DE",
+      "source": "bfs-odl",
+      "license": "DL-DE->BY-2.0",
+      "officialUrl": "https://odlinfo.bfs.de/",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "doseUsvH": 0.126
+      }
+    },
+    {
+      "id": "bfs-odl:wuelfrath",
+      "upstreamId": "DEZ0560",
+      "domain": "radiation",
+      "name": "Wülfrath",
+      "lat": 51.28,
+      "lng": 7.03,
+      "country": "DE",
+      "source": "bfs-odl",
+      "license": "DL-DE->BY-2.0",
+      "officialUrl": "https://odlinfo.bfs.de/",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "doseUsvH": 0.111
+      }
+    },
+    {
+      "id": "bfs-odl:grefrath",
+      "upstreamId": "DEZ0567",
+      "domain": "radiation",
+      "name": "Grefrath",
+      "lat": 51.34,
+      "lng": 6.33,
+      "country": "DE",
+      "source": "bfs-odl",
+      "license": "DL-DE->BY-2.0",
+      "officialUrl": "https://odlinfo.bfs.de/",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "doseUsvH": 0.103
+      }
+    },
+    {
+      "id": "bfs-odl:koeln-weidenpesch",
+      "upstreamId": "DEZ0582",
+      "domain": "radiation",
+      "name": "Köln-Weidenpesch",
+      "lat": 50.99,
+      "lng": 6.95,
+      "country": "DE",
+      "source": "bfs-odl",
+      "license": "DL-DE->BY-2.0",
+      "officialUrl": "https://odlinfo.bfs.de/",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "doseUsvH": 0.103
+      }
+    },
+    {
+      "id": "bfs-odl:simmerath",
+      "upstreamId": "DEZ0585",
+      "domain": "radiation",
+      "name": "Simmerath",
+      "lat": 50.6,
+      "lng": 6.29,
+      "country": "DE",
+      "source": "bfs-odl",
+      "license": "DL-DE->BY-2.0",
+      "officialUrl": "https://odlinfo.bfs.de/",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "doseUsvH": 0.109
+      }
+    },
+    {
+      "id": "bfs-odl:juelich-koslar",
+      "upstreamId": "DEZ0588",
+      "domain": "radiation",
+      "name": "Jülich-Koslar",
+      "lat": 50.92,
+      "lng": 6.33,
+      "country": "DE",
+      "source": "bfs-odl",
+      "license": "DL-DE->BY-2.0",
+      "officialUrl": "https://odlinfo.bfs.de/",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "doseUsvH": 0.112
+      }
+    },
+    {
+      "id": "bfs-odl:juelich-guesten",
+      "upstreamId": "DEZ0589",
+      "domain": "radiation",
+      "name": "Jülich-Güsten",
+      "lat": 50.96,
+      "lng": 6.43,
+      "country": "DE",
+      "source": "bfs-odl",
+      "license": "DL-DE->BY-2.0",
+      "officialUrl": "https://odlinfo.bfs.de/",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "doseUsvH": 0.113
+      }
+    },
+    {
+      "id": "bfs-odl:titz",
+      "upstreamId": "DEZ0594",
+      "domain": "radiation",
+      "name": "Titz",
+      "lat": 51.01,
+      "lng": 6.43,
+      "country": "DE",
+      "source": "bfs-odl",
+      "license": "DL-DE->BY-2.0",
+      "officialUrl": "https://odlinfo.bfs.de/",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "doseUsvH": 0.114
+      }
+    },
+    {
+      "id": "sensor-community:14892",
+      "domain": "air",
+      "name": "Sensor.Community #14892",
+      "lat": 53.626,
+      "lng": 9.906,
+      "country": "DE",
+      "source": "sensor-community",
+      "license": "ODbL/Open Data",
+      "officialUrl": "https://sensor.community/en/",
+      "stationType": "SDS011",
+      "measuredAt": "2026-11-28T15:30:02Z",
+      "readings": {
+        "pm25": 9.7,
+        "pm10": 13.3,
+        "no2": null,
+        "o3": null
+      },
+      "aqi": 51,
+      "aqiCategory": "Moderate",
+      "aqiDominant": "pm25"
+    },
+    {
+      "id": "sensor-community:17638",
+      "domain": "air",
+      "name": "Sensor.Community #17638",
+      "lat": 53.546,
+      "lng": 9.954,
+      "country": "DE",
+      "source": "sensor-community",
+      "license": "ODbL/Open Data",
+      "officialUrl": "https://sensor.community/en/",
+      "stationType": "SDS011",
+      "measuredAt": "2026-11-28T15:28:08Z",
+      "readings": {
+        "pm25": 0.6,
+        "pm10": 0.6,
+        "no2": null,
+        "o3": null
+      },
+      "aqi": 3,
+      "aqiCategory": "Good",
+      "aqiDominant": "pm25"
+    },
+    {
+      "id": "sensor-community:49652",
+      "domain": "air",
+      "name": "Sensor.Community #49652",
+      "lat": 53.57623870217,
+      "lng": 9.93846830462,
+      "country": "DE",
+      "source": "sensor-community",
+      "license": "ODbL/Open Data",
+      "officialUrl": "https://sensor.community/en/",
+      "stationType": "SDS011",
+      "measuredAt": "2026-11-28T15:28:08Z",
+      "readings": {
+        "pm25": 11.8,
+        "pm10": 19.5,
+        "no2": null,
+        "o3": null
+      },
+      "aqi": 55,
+      "aqiCategory": "Moderate",
+      "aqiDominant": "pm25"
+    },
+    {
+      "id": "sensor-community:5762",
+      "domain": "air",
+      "name": "Sensor.Community #5762",
+      "lat": 53.282,
+      "lng": 9.508,
+      "country": "DE",
+      "source": "sensor-community",
+      "license": "ODbL/Open Data",
+      "officialUrl": "https://sensor.community/en/",
+      "stationType": "SDS011",
+      "measuredAt": "2026-11-28T15:28:54Z",
+      "readings": {
+        "pm25": 5.5,
+        "pm10": 9.4,
+        "no2": null,
+        "o3": null
+      },
+      "aqi": 31,
+      "aqiCategory": "Good",
+      "aqiDominant": "pm25"
+    },
+    {
+      "id": "sensor-community:49532",
+      "domain": "air",
+      "name": "Sensor.Community #49532",
+      "lat": 53.5480432,
+      "lng": 9.9743012,
+      "country": "DE",
+      "source": "sensor-community",
+      "license": "ODbL/Open Data",
+      "officialUrl": "https://sensor.community/en/",
+      "stationType": "SDS011",
+      "measuredAt": "2026-11-28T15:28:07Z",
+      "readings": {
+        "pm25": 9.1,
+        "pm10": 18.4,
+        "no2": null,
+        "o3": null
+      },
+      "aqi": 50,
+      "aqiCategory": "Good",
+      "aqiDominant": "pm25"
+    },
+    {
+      "id": "sensor-community:3997",
+      "domain": "air",
+      "name": "Sensor.Community #3997",
+      "lat": 53.444,
+      "lng": 9.902,
+      "country": "DE",
+      "source": "sensor-community",
+      "license": "ODbL/Open Data",
+      "officialUrl": "https://sensor.community/en/",
+      "stationType": "SDS011",
+      "measuredAt": "2026-11-28T15:28:02Z",
+      "readings": {
+        "pm25": 15.6,
+        "pm10": 21.5,
+        "no2": null,
+        "o3": null
+      },
+      "aqi": 63,
+      "aqiCategory": "Moderate",
+      "aqiDominant": "pm25"
+    },
+    {
+      "id": "sensor-community:6282",
+      "domain": "air",
+      "name": "Sensor.Community #6282",
+      "lat": 53.486,
+      "lng": 9.568,
+      "country": "DE",
+      "source": "sensor-community",
+      "license": "ODbL/Open Data",
+      "officialUrl": "https://sensor.community/en/",
+      "stationType": "SDS011",
+      "measuredAt": "2026-11-28T15:28:00Z",
+      "readings": {
+        "pm25": 6.6,
+        "pm10": 13.7,
+        "no2": null,
+        "o3": null
+      },
+      "aqi": 37,
+      "aqiCategory": "Good",
+      "aqiDominant": "pm25"
+    },
+    {
+      "id": "sensor-community:55809",
+      "domain": "air",
+      "name": "Sensor.Community #55809",
+      "lat": 53.66130508962,
+      "lng": 10.16559022944,
+      "country": "DE",
+      "source": "sensor-community",
+      "license": "ODbL/Open Data",
+      "officialUrl": "https://sensor.community/en/",
+      "stationType": "SDS011",
+      "measuredAt": "2026-11-28T15:28:00Z",
+      "readings": {
+        "pm25": 15.2,
+        "pm10": 18.6,
+        "no2": null,
+        "o3": null
+      },
+      "aqi": 62,
+      "aqiCategory": "Moderate",
+      "aqiDominant": "pm25"
+    },
+    {
+      "id": "sensor-community:1735",
+      "domain": "air",
+      "name": "Sensor.Community #1735",
+      "lat": 53.672,
+      "lng": 10.25,
+      "country": "DE",
+      "source": "sensor-community",
+      "license": "ODbL/Open Data",
+      "officialUrl": "https://sensor.community/en/",
+      "stationType": "SDS011",
+      "measuredAt": "2026-11-28T15:27:58Z",
+      "readings": {
+        "pm25": 0,
+        "pm10": 0,
+        "no2": null,
+        "o3": null
+      },
+      "aqi": 0,
+      "aqiCategory": "Good",
+      "aqiDominant": "pm25"
+    },
+    {
+      "id": "sensor-community:22270",
+      "domain": "air",
+      "name": "Sensor.Community #22270",
+      "lat": 53.52,
+      "lng": 10.104,
+      "country": "DE",
+      "source": "sensor-community",
+      "license": "ODbL/Open Data",
+      "officialUrl": "https://sensor.community/en/",
+      "stationType": "SDS011",
+      "measuredAt": "2026-11-28T15:28:02Z",
+      "readings": {
+        "pm25": 11.9,
+        "pm10": 16.9,
+        "no2": null,
+        "o3": null
+      },
+      "aqi": 55,
+      "aqiCategory": "Moderate",
+      "aqiDominant": "pm25"
+    },
+    {
+      "id": "pegelonline-wsv:hamburg-st-pauli",
+      "upstreamId": "d488c5cc-4de9-4631-8ce1-0db0e700b546",
+      "domain": "river",
+      "name": "HAMBURG ST. PAULI",
+      "water": "ELBE",
+      "lat": 53.545442,
+      "lng": 9.969965,
+      "country": "DE",
+      "source": "pegelonline-wsv",
+      "license": "DL-DE->Zero-2.0",
+      "officialUrl": "https://www.pegelonline.wsv.de/",
+      "riverKm": 623.1,
+      "measuredAt": "2026-11-28T16:29:00+01:00",
+      "readings": {
+        "levelCm": 540,
+        "dischargeM3s": null
+      }
+    },
+    {
+      "id": "pegelonline-wsv:schoepfstelle",
+      "upstreamId": "fed4c295-7a01-463c-998e-70ebad8cd2cc",
+      "domain": "river",
+      "name": "SCHÖPFSTELLE",
+      "water": "ELBE",
+      "lat": 53.508392,
+      "lng": 10.061595,
+      "country": "DE",
+      "source": "pegelonline-wsv",
+      "license": "DL-DE->Zero-2.0",
+      "officialUrl": "https://www.pegelonline.wsv.de/",
+      "riverKm": 615.3,
+      "measuredAt": "2026-11-28T16:29:00+01:00",
+      "readings": {
+        "levelCm": 529,
+        "dischargeM3s": null
+      }
+    },
+    {
+      "id": "pegelonline-wsv:seemannshoeft",
+      "upstreamId": "816affba-0118-4668-887f-fb882ed573b2",
+      "domain": "river",
+      "name": "SEEMANNSHÖFT",
+      "water": "ELBE",
+      "lat": 53.540164,
+      "lng": 9.880859,
+      "country": "DE",
+      "source": "pegelonline-wsv",
+      "license": "DL-DE->Zero-2.0",
+      "officialUrl": "https://www.pegelonline.wsv.de/",
+      "riverKm": 628.9,
+      "measuredAt": "2026-11-28T16:29:00+01:00",
+      "readings": {
+        "levelCm": 543,
+        "dischargeM3s": null
+      }
+    },
+    {
+      "id": "pegelonline-wsv:hamburg-harburg",
+      "upstreamId": "706e5110-c5e2-4915-9989-c071fcb492ec",
+      "domain": "river",
+      "name": "HAMBURG-HARBURG",
+      "water": "ELBE",
+      "lat": 53.472726,
+      "lng": 9.991826,
+      "country": "DE",
+      "source": "pegelonline-wsv",
+      "license": "DL-DE->Zero-2.0",
+      "officialUrl": "https://www.pegelonline.wsv.de/",
+      "riverKm": 615,
+      "measuredAt": "2026-11-28T16:29:00+01:00",
+      "readings": {
+        "levelCm": 536,
+        "dischargeM3s": null
+      }
+    },
+    {
+      "id": "pegelonline-wsv:bunthaus",
+      "upstreamId": "ae1b91d0-e746-4f65-9f64-2d2e23603a82",
+      "domain": "river",
+      "name": "BUNTHAUS",
+      "water": "ELBE",
+      "lat": 53.461414,
+      "lng": 10.064018,
+      "country": "DE",
+      "source": "pegelonline-wsv",
+      "license": "DL-DE->Zero-2.0",
+      "officialUrl": "https://www.pegelonline.wsv.de/",
+      "riverKm": 609.9,
+      "measuredAt": "2026-11-28T16:29:00+01:00",
+      "readings": {
+        "levelCm": 513,
+        "dischargeM3s": null
+      }
+    },
+    {
+      "id": "pegelonline-wsv:blankenese-uf",
+      "upstreamId": "bacb459b-0f24-4233-bb35-cd224a51678e",
+      "domain": "river",
+      "name": "BLANKENESE UF",
+      "water": "ELBE",
+      "lat": 53.555577,
+      "lng": 9.807108,
+      "country": "DE",
+      "source": "pegelonline-wsv",
+      "license": "DL-DE->Zero-2.0",
+      "officialUrl": "https://www.pegelonline.wsv.de/",
+      "riverKm": 635,
+      "measuredAt": "2026-11-28T16:29:00+01:00",
+      "readings": {
+        "levelCm": 544,
+        "dischargeM3s": null
+      }
+    },
+    {
+      "id": "pegelonline-wsv:cranz",
+      "upstreamId": "e6b42536-6bf8-42e3-8ef5-7d1a283a8608",
+      "domain": "river",
+      "name": "CRANZ",
+      "water": "ELBE",
+      "lat": 53.535944,
+      "lng": 9.791537,
+      "country": "DE",
+      "source": "pegelonline-wsv",
+      "license": "DL-DE->Zero-2.0",
+      "officialUrl": "https://www.pegelonline.wsv.de/",
+      "riverKm": 634.42,
+      "measuredAt": "2026-11-28T16:30:00+01:00",
+      "readings": {
+        "levelCm": 545,
+        "dischargeM3s": null
+      }
+    },
+    {
+      "id": "pegelonline-wsv:este-inneres-sperrwerk-ap",
+      "upstreamId": "227b83f7-1302-4d7e-8d70-899036ff4ce2",
+      "domain": "river",
+      "name": "ESTE INNERES SPERRWERK AP",
+      "water": "ESTE",
+      "lat": 53.533025,
+      "lng": 9.776752,
+      "country": "DE",
+      "source": "pegelonline-wsv",
+      "license": "DL-DE->Zero-2.0",
+      "officialUrl": "https://www.pegelonline.wsv.de/",
+      "riverKm": 1,
+      "measuredAt": "2026-11-28T16:30:00+01:00",
+      "readings": {
+        "levelCm": 541,
+        "dischargeM3s": null
+      }
+    },
+    {
+      "id": "pegelonline-wsv:este-inneres-sperrwerk-bp",
+      "upstreamId": "5fea1a12-326f-4919-ac9a-02f9fa11ab57",
+      "domain": "river",
+      "name": "ESTE INNERES SPERRWERK BP",
+      "water": "ESTE",
+      "lat": 53.532827,
+      "lng": 9.776502,
+      "country": "DE",
+      "source": "pegelonline-wsv",
+      "license": "DL-DE->Zero-2.0",
+      "officialUrl": "https://www.pegelonline.wsv.de/",
+      "riverKm": 1,
+      "measuredAt": "2026-11-28T16:30:00+01:00",
+      "readings": {
+        "levelCm": 540,
+        "dischargeM3s": null
+      }
+    },
+    {
+      "id": "pegelonline-wsv:over",
+      "upstreamId": "b02ce5c0-64e9-4d24-90b9-269a28a1e9f9",
+      "domain": "river",
+      "name": "OVER",
+      "water": "ELBE",
+      "lat": 53.428692,
+      "lng": 10.10112,
+      "country": "DE",
+      "source": "pegelonline-wsv",
+      "license": "DL-DE->Zero-2.0",
+      "officialUrl": "https://www.pegelonline.wsv.de/",
+      "riverKm": 605.273,
+      "measuredAt": "2026-11-28T16:30:00+01:00",
+      "readings": {
+        "levelCm": 511,
+        "dischargeM3s": null
+      }
+    },
+    {
+      "id": "bfs-odl:schnakenbek",
+      "upstreamId": "DEZ0032",
+      "domain": "radiation",
+      "name": "Schnakenbek",
+      "lat": 53.39,
+      "lng": 10.49,
+      "country": "DE",
+      "source": "bfs-odl",
+      "license": "DL-DE->BY-2.0",
+      "officialUrl": "https://odlinfo.bfs.de/",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "doseUsvH": 0.08
+      }
+    },
+    {
+      "id": "bfs-odl:wiershop",
+      "upstreamId": "DEZ0034",
+      "domain": "radiation",
+      "name": "Wiershop",
+      "lat": 53.44,
+      "lng": 10.45,
+      "country": "DE",
+      "source": "bfs-odl",
+      "license": "DL-DE->BY-2.0",
+      "officialUrl": "https://odlinfo.bfs.de/",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "doseUsvH": 0.099
+      }
+    },
+    {
+      "id": "bfs-odl:stockelsdorf",
+      "upstreamId": "DEZ0068",
+      "domain": "radiation",
+      "name": "Stockelsdorf",
+      "lat": 53.9,
+      "lng": 10.66,
+      "country": "DE",
+      "source": "bfs-odl",
+      "license": "DL-DE->BY-2.0",
+      "officialUrl": "https://odlinfo.bfs.de/",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "doseUsvH": 0.083
+      }
+    },
+    {
+      "id": "bfs-odl:bokel",
+      "upstreamId": "DEZ0072",
+      "domain": "radiation",
+      "name": "Bokel",
+      "lat": 53.86,
+      "lng": 9.74,
+      "country": "DE",
+      "source": "bfs-odl",
+      "license": "DL-DE->BY-2.0",
+      "officialUrl": "https://odlinfo.bfs.de/",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "doseUsvH": 0.075
+      }
+    },
+    {
+      "id": "bfs-odl:bark",
+      "upstreamId": "DEZ0123",
+      "domain": "radiation",
+      "name": "Bark",
+      "lat": 53.91,
+      "lng": 10.17,
+      "country": "DE",
+      "source": "bfs-odl",
+      "license": "DL-DE->BY-2.0",
+      "officialUrl": "https://odlinfo.bfs.de/",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "doseUsvH": 0.093
+      }
+    },
+    {
+      "id": "bfs-odl:schmalfeld",
+      "upstreamId": "DEZ0128",
+      "domain": "radiation",
+      "name": "Schmalfeld",
+      "lat": 53.88,
+      "lng": 9.98,
+      "country": "DE",
+      "source": "bfs-odl",
+      "license": "DL-DE->BY-2.0",
+      "officialUrl": "https://odlinfo.bfs.de/",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "doseUsvH": 0.074
+      }
+    },
+    {
+      "id": "bfs-odl:wakendorf-ii",
+      "upstreamId": "DEZ0131",
+      "domain": "radiation",
+      "name": "Wakendorf II",
+      "lat": 53.79,
+      "lng": 10.08,
+      "country": "DE",
+      "source": "bfs-odl",
+      "license": "DL-DE->BY-2.0",
+      "officialUrl": "https://odlinfo.bfs.de/",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "doseUsvH": 0.083
+      }
+    },
+    {
+      "id": "bfs-odl:kiebitzreihe",
+      "upstreamId": "DEZ0136",
+      "domain": "radiation",
+      "name": "Kiebitzreihe",
+      "lat": 53.78,
+      "lng": 9.61,
+      "country": "DE",
+      "source": "bfs-odl",
+      "license": "DL-DE->BY-2.0",
+      "officialUrl": "https://odlinfo.bfs.de/",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "doseUsvH": 0.069
+      }
+    },
+    {
+      "id": "bfs-odl:krempe",
+      "upstreamId": "DEZ0137",
+      "domain": "radiation",
+      "name": "Krempe",
+      "lat": 53.84,
+      "lng": 9.49,
+      "country": "DE",
+      "source": "bfs-odl",
+      "license": "DL-DE->BY-2.0",
+      "officialUrl": "https://odlinfo.bfs.de/",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "doseUsvH": 0.101
+      }
+    },
+    {
+      "id": "bfs-odl:moorhusen",
+      "upstreamId": "DEZ0139",
+      "domain": "radiation",
+      "name": "Moorhusen",
+      "lat": 53.94,
+      "lng": 9.4,
+      "country": "DE",
+      "source": "bfs-odl",
+      "license": "DL-DE->BY-2.0",
+      "officialUrl": "https://odlinfo.bfs.de/",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "doseUsvH": 0.094
+      }
+    },
+    {
+      "id": "bfs-odl:muenchen-pasing",
+      "upstreamId": "DEZ1360",
+      "domain": "radiation",
+      "name": "München-Pasing",
+      "lat": 48.15,
+      "lng": 11.45,
+      "country": "DE",
+      "source": "bfs-odl",
+      "license": "DL-DE->BY-2.0",
+      "officialUrl": "https://odlinfo.bfs.de/",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "doseUsvH": 0.101
+      }
+    },
+    {
+      "id": "bfs-odl:muenchen-neuperlach",
+      "upstreamId": "DEZ1361",
+      "domain": "radiation",
+      "name": "München-Neuperlach",
+      "lat": 48.09,
+      "lng": 11.66,
+      "country": "DE",
+      "source": "bfs-odl",
+      "license": "DL-DE->BY-2.0",
+      "officialUrl": "https://odlinfo.bfs.de/",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "doseUsvH": 0.093
+      }
+    },
+    {
+      "id": "bfs-odl:markt-indersdorf",
+      "upstreamId": "DEZ1384",
+      "domain": "radiation",
+      "name": "Markt Indersdorf",
+      "lat": 48.36,
+      "lng": 11.39,
+      "country": "DE",
+      "source": "bfs-odl",
+      "license": "DL-DE->BY-2.0",
+      "officialUrl": "https://odlinfo.bfs.de/",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "doseUsvH": 0.107
+      }
+    },
+    {
+      "id": "bfs-odl:oberding-ot-notzing",
+      "upstreamId": "DEZ1399",
+      "domain": "radiation",
+      "name": "Oberding OT Notzing",
+      "lat": 48.3,
+      "lng": 11.84,
+      "country": "DE",
+      "source": "bfs-odl",
+      "license": "DL-DE->BY-2.0",
+      "officialUrl": "https://odlinfo.bfs.de/",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "doseUsvH": 0.103
+      }
+    },
+    {
+      "id": "bfs-odl:neufahrn-bei-freising",
+      "upstreamId": "DEZ1405",
+      "domain": "radiation",
+      "name": "Neufahrn bei Freising",
+      "lat": 48.3,
+      "lng": 11.66,
+      "country": "DE",
+      "source": "bfs-odl",
+      "license": "DL-DE->BY-2.0",
+      "officialUrl": "https://odlinfo.bfs.de/",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "doseUsvH": 0.092
+      }
+    },
+    {
+      "id": "bfs-odl:windach",
+      "upstreamId": "DEZ1419",
+      "domain": "radiation",
+      "name": "Windach",
+      "lat": 48.07,
+      "lng": 11.03,
+      "country": "DE",
+      "source": "bfs-odl",
+      "license": "DL-DE->BY-2.0",
+      "officialUrl": "https://odlinfo.bfs.de/",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "doseUsvH": 0.115
+      }
+    },
+    {
+      "id": "bfs-odl:fischbachau",
+      "upstreamId": "DEZ1422",
+      "domain": "radiation",
+      "name": "Fischbachau",
+      "lat": 47.72,
+      "lng": 11.95,
+      "country": "DE",
+      "source": "bfs-odl",
+      "license": "DL-DE->BY-2.0",
+      "officialUrl": "https://odlinfo.bfs.de/",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "doseUsvH": 0.107
+      }
+    },
+    {
+      "id": "bfs-odl:ampfing-ot-stefanskirchen",
+      "upstreamId": "DEZ1426",
+      "domain": "radiation",
+      "name": "Ampfing OT Stefanskirchen",
+      "lat": 48.28,
+      "lng": 12.35,
+      "country": "DE",
+      "source": "bfs-odl",
+      "license": "DL-DE->BY-2.0",
+      "officialUrl": "https://odlinfo.bfs.de/",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "doseUsvH": 0.111
+      }
+    },
+    {
+      "id": "bfs-odl:sauerlach",
+      "upstreamId": "DEZ1432",
+      "domain": "radiation",
+      "name": "Sauerlach",
+      "lat": 47.97,
+      "lng": 11.63,
+      "country": "DE",
+      "source": "bfs-odl",
+      "license": "DL-DE->BY-2.0",
+      "officialUrl": "https://odlinfo.bfs.de/",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "doseUsvH": 0.1
+      }
+    },
+    {
+      "id": "bfs-odl:brannenburg",
+      "upstreamId": "DEZ1445",
+      "domain": "radiation",
+      "name": "Brannenburg",
+      "lat": 47.74,
+      "lng": 12.12,
+      "country": "DE",
+      "source": "bfs-odl",
+      "license": "DL-DE->BY-2.0",
+      "officialUrl": "https://odlinfo.bfs.de/",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "doseUsvH": 0.086
+      }
+    },
+    {
+      "id": "usgs-water:01647600",
+      "upstreamId": "01647600",
+      "domain": "river",
+      "name": "POTOMAC RIVER AT WISCONSIN AVE, WASHINGTON, DC",
+      "water": "POTOMAC RIVER",
+      "lat": 38.9033611,
+      "lng": -77.0676667,
+      "country": "US",
+      "source": "usgs-water",
+      "license": "Public Domain",
+      "officialUrl": "https://waterdata.usgs.gov/monitoring-location/01647600/",
+      "measuredAt": "2026-11-28T09:54:00.000-05:00",
+      "readings": {
+        "levelCm": 45.1,
+        "dischargeM3s": null
+      }
+    },
+    {
+      "id": "usgs-water:01651827",
+      "upstreamId": "01651827",
+      "domain": "river",
+      "name": "Anacostia River nr Buzzard Point at Washington, DC",
+      "water": "ANACOSTIA RIVER NR BUZZARD POINT",
+      "lat": 38.86516667,
+      "lng": -77.0103333,
+      "country": "US",
+      "source": "usgs-water",
+      "license": "Public Domain",
+      "officialUrl": "https://waterdata.usgs.gov/monitoring-location/01651827/",
+      "measuredAt": "2026-11-28T10:05:00.000-05:00",
+      "readings": {
+        "levelCm": 35.7,
+        "dischargeM3s": 22.09
+      }
+    },
+    {
+      "id": "usgs-water:01651770",
+      "upstreamId": "01651770",
+      "domain": "river",
+      "name": "HICKEY RUN AT NATIONAL ARBORETUM AT WASHINGTON, DC",
+      "water": "HICKEY RUN",
+      "lat": 38.9161111,
+      "lng": -76.9688611,
+      "country": "US",
+      "source": "usgs-water",
+      "license": "Public Domain",
+      "officialUrl": "https://waterdata.usgs.gov/monitoring-location/01651770/",
+      "measuredAt": "2026-11-28T10:08:00.000-05:00",
+      "readings": {
+        "levelCm": 33.5,
+        "dischargeM3s": 0.02
+      }
+    },
+    {
+      "id": "usgs-water:01648010",
+      "upstreamId": "01648010",
+      "domain": "river",
+      "name": "Rock Creek at Joyce Rd Washington, DC",
+      "water": "ROCK CREEK",
+      "lat": 38.960167,
+      "lng": -77.042056,
+      "country": "US",
+      "source": "usgs-water",
+      "license": "Public Domain",
+      "officialUrl": "https://waterdata.usgs.gov/monitoring-location/01648010/",
+      "measuredAt": "2026-11-28T10:05:00.000-05:00",
+      "readings": {
+        "levelCm": 57,
+        "dischargeM3s": 2.02
+      }
+    },
+    {
+      "id": "usgs-water:01651760",
+      "upstreamId": "01651760",
+      "domain": "river",
+      "name": "ANACOSTIA RIVER AT KENILWORTH AT WASHINGTON, DC",
+      "water": "ANACOSTIA RIVER",
+      "lat": 38.90916667,
+      "lng": -76.95527778,
+      "country": "US",
+      "source": "usgs-water",
+      "license": "Public Domain",
+      "officialUrl": "https://waterdata.usgs.gov/monitoring-location/01651760/",
+      "measuredAt": "2026-11-28T10:05:00.000-05:00",
+      "readings": {
+        "levelCm": 3.4,
+        "dischargeM3s": -4.87
+      }
+    },
+    {
+      "id": "usgs-water:01652500",
+      "upstreamId": "01652500",
+      "domain": "river",
+      "name": "FOURMILE RUN AT ALEXANDRIA, VA",
+      "water": "FOURMILE RUN",
+      "lat": 38.8433333,
+      "lng": -77.0858611,
+      "country": "US",
+      "source": "usgs-water",
+      "license": "Public Domain",
+      "officialUrl": "https://waterdata.usgs.gov/monitoring-location/01652500/",
+      "measuredAt": "2026-11-28T10:20:00.000-05:00",
+      "readings": {
+        "levelCm": 125.6,
+        "dischargeM3s": 0.14
+      }
+    },
+    {
+      "id": "usgs-water:01651800",
+      "upstreamId": "01651800",
+      "domain": "river",
+      "name": "WATTS BRANCH AT WASHINGTON, DC",
+      "water": "WATTS BRANCH",
+      "lat": 38.90127778,
+      "lng": -76.94327778,
+      "country": "US",
+      "source": "usgs-water",
+      "license": "Public Domain",
+      "officialUrl": "https://waterdata.usgs.gov/monitoring-location/01651800/",
+      "measuredAt": "2026-11-28T10:08:00.000-05:00",
+      "readings": {
+        "levelCm": 128.6,
+        "dischargeM3s": 0.02
+      }
+    },
+    {
+      "id": "usgs-water:01651003",
+      "upstreamId": "01651003",
+      "domain": "river",
+      "name": "NORTHWEST BRANCH ANACOSTIA RIVER AT BRENTWOOD, MD",
+      "water": "NORTHWEST BRANCH ANACOSTIA RIVER",
+      "lat": 38.9489722,
+      "lng": -76.9562222,
+      "country": "US",
+      "source": "usgs-water",
+      "license": "Public Domain",
+      "officialUrl": "https://waterdata.usgs.gov/monitoring-location/01651003/",
+      "measuredAt": "2026-11-28T09:40:00.000-05:00",
+      "readings": {
+        "levelCm": 45.7,
+        "dischargeM3s": 1.18
+      }
+    },
+    {
+      "id": "usgs-water:01651730",
+      "upstreamId": "01651730",
+      "domain": "river",
+      "name": "BEAVERDAM CREEK NEAR CHEVERLY, MD",
+      "water": "BEAVERDAM CREEK",
+      "lat": 38.91630556,
+      "lng": -76.9343056,
+      "country": "US",
+      "source": "usgs-water",
+      "license": "Public Domain",
+      "officialUrl": "https://waterdata.usgs.gov/monitoring-location/01651730/",
+      "measuredAt": "2026-11-28T10:00:00.000-05:00",
+      "readings": {
+        "levelCm": 43.3,
+        "dischargeM3s": -0.04
+      }
+    },
+    {
+      "id": "usgs-water:01646500",
+      "upstreamId": "01646500",
+      "domain": "river",
+      "name": "POTOMAC RIVER NEAR WASH, DC LITTLE FALLS PUMP STA",
+      "water": "POTOMAC RIVER",
+      "lat": 38.94977778,
+      "lng": -77.12763889,
+      "country": "US",
+      "source": "usgs-water",
+      "license": "Public Domain",
+      "officialUrl": "https://waterdata.usgs.gov/monitoring-location/01646500/",
+      "measuredAt": "2026-11-28T09:50:00.000-05:00",
+      "readings": {
+        "levelCm": 124.1,
+        "dischargeM3s": 308.65
+      }
+    },
+    {
+      "id": "usgs-water:01650800",
+      "upstreamId": "01650800",
+      "domain": "river",
+      "name": "SLIGO CREEK NEAR TAKOMA PARK, MD",
+      "water": "SLIGO CREEK",
+      "lat": 38.9862222,
+      "lng": -77.0048611,
+      "country": "US",
+      "source": "usgs-water",
+      "license": "Public Domain",
+      "officialUrl": "https://waterdata.usgs.gov/monitoring-location/01650800/",
+      "measuredAt": "2026-11-28T10:15:00.000-05:00",
+      "readings": {
+        "levelCm": 29.3,
+        "dischargeM3s": 0.2
+      }
+    },
+    {
+      "id": "usgs-water:01652090",
+      "upstreamId": "01652090",
+      "domain": "river",
+      "name": "FOUR MILE RUN AT HWY 29 AT FALLS CHURCH, VA",
+      "water": "FOUR MILE RUN",
+      "lat": 38.8863,
+      "lng": -77.1635,
+      "country": "US",
+      "source": "usgs-water",
+      "license": "Public Domain",
+      "officialUrl": "https://waterdata.usgs.gov/monitoring-location/01652090/",
+      "measuredAt": "2026-11-28T10:15:00.000-05:00",
+      "readings": {
+        "levelCm": 56.4,
+        "dischargeM3s": 0
+      }
+    },
+    {
+      "id": "usgs-water:01649500",
+      "upstreamId": "01649500",
+      "domain": "river",
+      "name": "NORTHEAST BRANCH ANACOSTIA RIVER AT RIVERDALE, MD",
+      "water": "NORTHEAST BRANCH ANACOSTIA RIVER",
+      "lat": 38.96025,
+      "lng": -76.9259722,
+      "country": "US",
+      "source": "usgs-water",
+      "license": "Public Domain",
+      "officialUrl": "https://waterdata.usgs.gov/monitoring-location/01649500/",
+      "measuredAt": "2026-11-28T10:05:00.000-05:00",
+      "readings": {
+        "levelCm": 26.2,
+        "dischargeM3s": 1.44
+      }
+    },
+    {
+      "id": "usgs-water:01653000",
+      "upstreamId": "01653000",
+      "domain": "river",
+      "name": "CAMERON RUN AT ALEXANDRIA, VA",
+      "water": "CAMERON RUN",
+      "lat": 38.8044466,
+      "lng": -77.10558989,
+      "country": "US",
+      "source": "usgs-water",
+      "license": "Public Domain",
+      "officialUrl": "https://waterdata.usgs.gov/monitoring-location/01653000/",
+      "measuredAt": "2026-11-28T10:30:00.000-05:00",
+      "readings": {
+        "levelCm": 119.8,
+        "dischargeM3s": 0.5
+      }
+    },
+    {
+      "id": "usgs-water:01652620",
+      "upstreamId": "01652620",
+      "domain": "river",
+      "name": "TRIPPS RUN AT FALLS CHURCH, VA",
+      "water": "TRIPPS RUN",
+      "lat": 38.87944444,
+      "lng": -77.1791667,
+      "country": "US",
+      "source": "usgs-water",
+      "license": "Public Domain",
+      "officialUrl": "https://waterdata.usgs.gov/monitoring-location/01652620/",
+      "measuredAt": "2026-11-28T10:15:00.000-05:00",
+      "readings": {
+        "levelCm": 24.1,
+        "dischargeM3s": 0
+      }
+    },
+    {
+      "id": "usgs-water:01646305",
+      "upstreamId": "01646305",
+      "domain": "river",
+      "name": "DEAD RUN AT WHANN AVENUE NEAR MCLEAN, VA",
+      "water": "DEAD RUN",
+      "lat": 38.95977716,
+      "lng": -77.1756743,
+      "country": "US",
+      "source": "usgs-water",
+      "license": "Public Domain",
+      "officialUrl": "https://waterdata.usgs.gov/monitoring-location/01646305/",
+      "measuredAt": "2026-11-28T10:25:00.000-05:00",
+      "readings": {
+        "levelCm": 36.6,
+        "dischargeM3s": 0.01
+      }
+    },
+    {
+      "id": "usgs-water:01649190",
+      "upstreamId": "01649190",
+      "domain": "river",
+      "name": "PAINT BRANCH NEAR COLLEGE PARK, MD",
+      "water": "PAINT BRANCH",
+      "lat": 39.03336111,
+      "lng": -76.96402778,
+      "country": "US",
+      "source": "usgs-water",
+      "license": "Public Domain",
+      "officialUrl": "https://waterdata.usgs.gov/monitoring-location/01649190/",
+      "measuredAt": "2026-11-28T10:05:00.000-05:00",
+      "readings": {
+        "levelCm": 52.4,
+        "dischargeM3s": 0.23
+      }
+    },
+    {
+      "id": "usgs-water:01653620",
+      "upstreamId": "01653620",
+      "domain": "river",
+      "name": "MEETINGHOUSE BRANCH AT CAMP SPRINGS, MD",
+      "water": "MEETINGHOUSE BRANCH",
+      "lat": 38.79841667,
+      "lng": -76.90225,
+      "country": "US",
+      "source": "usgs-water",
+      "license": "Public Domain",
+      "officialUrl": "https://waterdata.usgs.gov/monitoring-location/01653620/",
+      "measuredAt": "2025-12-08T12:05:00.000-05:00",
+      "readings": {
+        "levelCm": 52.1,
+        "dischargeM3s": 0.01
+      }
+    },
+    {
+      "id": "usgs-water:01653719",
+      "upstreamId": "01653719",
+      "domain": "river",
+      "name": "N BRANCH LITTLE HUNTING CREEK NR GUM SPRINGS, VA",
+      "water": "N BRANCH LITTLE HUNTING CREEK NR GUM SPRINGS, VA",
+      "lat": 38.740919,
+      "lng": -77.069597,
+      "country": "US",
+      "source": "usgs-water",
+      "license": "Public Domain",
+      "officialUrl": "https://waterdata.usgs.gov/monitoring-location/01653719/",
+      "measuredAt": "2026-11-28T10:15:00.000-05:00",
+      "readings": {
+        "levelCm": 140.2,
+        "dischargeM3s": null
+      }
+    },
+    {
+      "id": "usgs-water:01650500",
+      "upstreamId": "01650500",
+      "domain": "river",
+      "name": "Northwest Branch Anacostia River nr Colesville, MD",
+      "water": "NORTHWEST BRANCH ANACOSTIA RIVER NR COLESVILLE, MD",
+      "lat": 39.06552778,
+      "lng": -77.02936111,
+      "country": "US",
+      "source": "usgs-water",
+      "license": "Public Domain",
+      "officialUrl": "https://waterdata.usgs.gov/monitoring-location/01650500/",
+      "measuredAt": "2026-11-28T09:45:00.000-05:00",
+      "readings": {
+        "levelCm": 50,
+        "dischargeM3s": 0.17
+      }
+    },
+    {
+      "id": "usgs-water:01654000",
+      "upstreamId": "01654000",
+      "domain": "river",
+      "name": "ACCOTINK CREEK NEAR ANNANDALE, VA",
+      "water": "ACCOTINK CREEK",
+      "lat": 38.81289066,
+      "lng": -77.2283158,
+      "country": "US",
+      "source": "usgs-water",
+      "license": "Public Domain",
+      "officialUrl": "https://waterdata.usgs.gov/monitoring-location/01654000/",
+      "measuredAt": "2026-11-28T09:45:00.000-05:00",
+      "readings": {
+        "levelCm": 54.6,
+        "dischargeM3s": 0.3
+      }
+    },
+    {
+      "id": "usgs-water:01647850",
+      "upstreamId": "01647850",
+      "domain": "river",
+      "name": "TURKEY BRANCH NEAR ROCKVILLE, MD",
+      "water": "TURKEY BRANCH",
+      "lat": 39.0685,
+      "lng": -77.081889,
+      "country": "US",
+      "source": "usgs-water",
+      "license": "Public Domain",
+      "officialUrl": "https://waterdata.usgs.gov/monitoring-location/01647850/",
+      "measuredAt": "2026-11-28T10:15:00.000-05:00",
+      "readings": {
+        "levelCm": 131.4,
+        "dischargeM3s": 0
+      }
+    },
+    {
+      "id": "usgs-water:01654500",
+      "upstreamId": "01654500",
+      "domain": "river",
+      "name": "LONG BRANCH NEAR ANNANDALE, VA",
+      "water": "LONG BRANCH",
+      "lat": 38.81358508,
+      "lng": -77.2364549,
+      "country": "US",
+      "source": "usgs-water",
+      "license": "Public Domain",
+      "officialUrl": "https://waterdata.usgs.gov/monitoring-location/01654500/",
+      "measuredAt": "2026-11-28T09:55:00.000-05:00",
+      "readings": {
+        "levelCm": 79.2,
+        "dischargeM3s": 0.02
+      }
+    },
+    {
+      "id": "usgs-water:01653522",
+      "upstreamId": "01653522",
+      "domain": "river",
+      "name": "PISCATAWAY CREEK TRIB AT JOINT BASE ANDREWS, MD",
+      "water": "PISCATAWAY CREEK TRIB",
+      "lat": 38.79255556,
+      "lng": -76.8614444,
+      "country": "US",
+      "source": "usgs-water",
+      "license": "Public Domain",
+      "officialUrl": "https://waterdata.usgs.gov/monitoring-location/01653522/",
+      "measuredAt": "2026-04-10T00:36:00.000-04:00",
+      "readings": {
+        "levelCm": 27.7,
+        "dischargeM3s": null
+      }
+    },
+    {
+      "id": "usgs-water:01646000",
+      "upstreamId": "01646000",
+      "domain": "river",
+      "name": "DIFFICULT RUN NEAR GREAT FALLS, VA",
+      "water": "DIFFICULT RUN",
+      "lat": 38.97594346,
+      "lng": -77.24581439,
+      "country": "US",
+      "source": "usgs-water",
+      "license": "Public Domain",
+      "officialUrl": "https://waterdata.usgs.gov/monitoring-location/01646000/",
+      "measuredAt": "2026-11-28T10:15:00.000-05:00",
+      "readings": {
+        "levelCm": 98.8,
+        "dischargeM3s": 1.31
+      }
+    }
+  ]
 }

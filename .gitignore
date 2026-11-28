@@ -1,6 +1,7 @@
 node_modules/
 dist/
 *.sqlite
+!data/sensors.sqlite
 *.sqlite-journal
 *.sqlite-wal
 *.sqlite-shm
@@ -11,3 +12,5 @@ __pycache__/
 .venv/
 .DS_Store
 Thumbs.db
+build/
+python/build/

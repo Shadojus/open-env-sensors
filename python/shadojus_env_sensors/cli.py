@@ -14,8 +14,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     sub = parser.add_subparsers(dest="cmd")
 
     p_near = sub.add_parser("near")
-    p_near.add_argument("lat", type=float)
-    p_near.add_argument("lng", type=float)
+    p_near.add_argument("coords", nargs="+", help="<lat> <lng> or <lat>,<lng>")
     p_near.add_argument("--domain", choices=["air", "river", "radiation"], default=None)
     p_near.add_argument("--radius", type=float, default=100.0)
     p_near.add_argument("--limit", type=int, default=25)
@@ -30,7 +29,18 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     args = parser.parse_args(argv)
     if args.cmd == "near":
-        res = sensors_near(args.lat, args.lng, domain=args.domain, radius_km=args.radius, limit=args.limit)
+        try:
+            if len(args.coords) == 1 and "," in args.coords[0]:
+                lat_s, lng_s = args.coords[0].split(",", 1)
+                lat, lng = float(lat_s), float(lng_s)
+            elif len(args.coords) >= 2:
+                lat, lng = float(args.coords[0]), float(args.coords[1])
+            else:
+                raise ValueError("expected <lat> <lng> or <lat>,<lng>")
+        except ValueError as ex:
+            sys.stderr.write(f"Invalid coordinates: {ex}\n")
+            return 1
+        res = sensors_near(lat, lng, domain=args.domain, radius_km=args.radius, limit=args.limit)
         print(json.dumps({"count": len(res), "sensors": res}, indent=2))
         return 0
     if args.cmd == "aqi":

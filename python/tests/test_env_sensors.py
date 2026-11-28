@@ -1,11 +1,16 @@
 import io
 import json
 import os
+import shutil
 import sys
 import unittest
+from pathlib import Path
 from unittest import mock
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+sys.dont_write_bytecode = True
+
+_PYTHON_DIR = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(_PYTHON_DIR))
 
 from shadojus_env_sensors import (
     ALLOWED_HOSTS,
@@ -18,6 +23,12 @@ from shadojus_env_sensors import (
     load_sources,
     sensors_near,
 )
+
+
+def tearDownModule():
+    for p in _PYTHON_DIR.rglob("__pycache__"):
+        if p.is_dir():
+            shutil.rmtree(p, ignore_errors=True)
 
 
 class FakeResp(io.BytesIO):
@@ -39,12 +50,12 @@ class TestEnvSensors(unittest.TestCase):
         domains = {s["domain"] for s in sensors}
         self.assertEqual(domains, {"air", "river", "radiation"})
         sources = load_sources()
-        self.assertEqual(len(sources["sources"]), 5)
+        self.assertEqual(len(sources["sources"]), 4)
         self.assertEqual(tuple(sources["allowedHosts"]), ALLOWED_HOSTS)
 
     def test_allowlist_guard(self):
         self.assertTrue(is_allowed_url("https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations.json"))
-        self.assertTrue(is_allowed_url("https://data.sensor.community/static/v2/data.json"))
+        self.assertTrue(is_allowed_url("https://data.sensor.community/airrohr/v1/filter/area=50.94,6.96,15"))
         self.assertFalse(is_allowed_url("http://www.pegelonline.wsv.de/webservices/rest-api/v2/stations.json"))
         self.assertFalse(is_allowed_url("https://evil.example/data.json"))
         self.assertFalse(is_allowed_url("https://user:pass@data.sensor.community/static/v2/data.json"))
@@ -102,6 +113,10 @@ class TestEnvSensors(unittest.TestCase):
             self.assertEqual(cli.main(["near", "52.52", "13.405", "--domain", "air", "--limit", "2"]), 0)
             payload = json.loads(out.getvalue())
             self.assertEqual(payload["count"], 2)
+        with mock.patch("sys.stdout", new_callable=io.StringIO) as out:
+            self.assertEqual(cli.main(["near", "50.94,6.96", "--domain", "river", "--limit", "2"]), 0)
+            payload = json.loads(out.getvalue())
+            self.assertGreaterEqual(payload["count"], 1)
         with mock.patch("sys.stdout", new_callable=io.StringIO) as out:
             self.assertEqual(cli.main(["aqi", "--pm25", "12.0"]), 0)
             self.assertGreater(json.loads(out.getvalue())["aqi"], 50)

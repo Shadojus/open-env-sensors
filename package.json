@@ -28,6 +28,7 @@
     "src/",
     "data/SOURCES.json",
     "data/seed.json",
+    "data/sensors.sqlite",
     "data/.manifest.json",
     "tools/",
     "README.md",

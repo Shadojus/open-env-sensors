@@ -185,7 +185,13 @@ export function createApp({ sensors = seedSensors(), limiter = new RateLimiter()
       if (p === '/v1/sources') return send(200, SOURCES);
       if (p === '/v1/sensors') {
         const list = querySensors(sensors, sp);
-        return send(200, { count: list.length, sensors: list });
+        return send(200, {
+          count: list.length,
+          isLive: Boolean(list.isLive),
+          fallback: Boolean(list.fallback),
+          errors: list.errors ?? [],
+          sensors: list,
+        });
       }
 
       const nearRoutes = {
@@ -213,7 +219,13 @@ export function createApp({ sensors = seedSensors(), limiter = new RateLimiter()
         } catch (err) {
           return send(400, { error: 'invalid_coordinates', message: err.message });
         }
-        return send(200, { count: list.length, sensors: list });
+        return send(200, {
+          count: list.length,
+          isLive: Boolean(list.isLive),
+          fallback: Boolean(list.fallback),
+          errors: list.errors ?? [],
+          sensors: list,
+        });
       }
 
       const m = p.match(/^\/v1\/sensors\/(.+)$/);
