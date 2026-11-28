@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "package": "@shadojus/open-env-sensors",
+  "generated": "2026-11-27T12:00:00Z",
+  "sensorCount": 94,
+  "sourceCount": 5,
+  "byDomain": {
+    "air": 32,
+    "river": 32,
+    "radiation": 30
+  },
+  "bySource": {
+    "uba-air-de": 18,
+    "sensor-community": 14,
+    "pegelonline-wsv": 20,
+    "usgs-water": 12,
+    "bfs-odl": 30
+  },
+  "files": {
+    "data/seed.json": {
+      "bytes": 40999,
+      "sha256": "8079a37ff4236aadc37ba492e8f00ed473e5434c0d55e9dfd2cced424a3b042e"
+    },
+    "data/SOURCES.json": {
+      "bytes": 3302,
+      "sha256": "4195b27b3462219f83c099a34992b2bbe62707b42e6499dcfcdfb79da7803305"
+    }
+  }
+}

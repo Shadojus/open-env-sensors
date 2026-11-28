@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shadojus-env-sensors"
+version = "1.0.0"
+description = "Zero-dependency environmental telemetry normalizer and client for Air Quality (US EPA AQI), River Water Levels, and Ambient Gamma Radiation."
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+open-env-sensors = "shadojus_env_sensors.cli:main"

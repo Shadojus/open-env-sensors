@@ -1,0 +1,57 @@
+{
+  "name": "@shadojus/open-env-sensors",
+  "version": "1.0.0",
+  "description": "Zero-dependency environmental telemetry normalizer, SQLite engine, REST API, CLI, and MCP server for Air Quality (PM2.5, PM10, NO2, O3, US EPA AQI), River Water Levels (cm, m3/s), and Ambient Gamma Radiation (uSv/h).",
+  "license": "MIT",
+  "type": "module",
+  "author": "Shadojus",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shadojus/open-env-sensors.git"
+  },
+  "homepage": "https://shadojus.github.io/open-env-sensors/",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "bin": {
+    "open-env-sensors": "./src/cli.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.mjs"
+    },
+    "./server": "./src/server.mjs",
+    "./mcp": "./src/mcp.mjs"
+  },
+  "files": [
+    "src/",
+    "data/SOURCES.json",
+    "data/seed.json",
+    "data/.manifest.json",
+    "tools/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "start": "node ./src/cli.mjs serve",
+    "mcp": "node ./src/cli.mjs --mcp",
+    "build:data": "node ./tools/build-data.mjs"
+  },
+  "keywords": [
+    "air-quality",
+    "aqi",
+    "pm25",
+    "pm10",
+    "hydrology",
+    "rivers",
+    "pegelonline",
+    "usgs",
+    "sensor-community",
+    "radiation",
+    "mcp",
+    "zero-dependency"
+  ],
+  "dependencies": {}
+}

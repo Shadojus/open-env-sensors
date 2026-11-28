@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open Environmental Sensors — Dark-Instrument Telemetry Explorer</title>
+  <link rel="stylesheet" href="explorer.css">
+</head>
+<body>
+  <header class="hud-header">
+    <div class="hud-topbar">
+      <div class="brand-group">
+        <div class="brand-icon">ES</div>
+        <div class="brand-title">
+          OPEN ENV SENSORS
+          <span class="brand-badge">AIR • RIVERS • RADIATION</span>
+        </div>
+      </div>
+      <div class="hud-actions">
+        <div id="statusBadge" class="status-badge seed">
+          <span class="status-dot"></span>
+          <span id="statusText">SEED SNAPSHOT (<span id="statTotal">94</span> STATIONS)</span>
+        </div>
+        <button id="btnSyncLive" type="button" class="btn-hud">⚡ Live Pegelonline</button>
+        <button id="btnResetSeed" type="button" class="btn-hud" style="display:none">↺ Seed Snapshot</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="control-bar">
+    <div class="filter-chips">
+      <button type="button" class="chip active" data-domain="all">
+        ALL <span id="chipAllCount">(94)</span>
+      </button>
+      <button type="button" class="chip" data-domain="air">
+        <span class="chip-dot" style="background:#10b981"></span>
+        Air Quality <span id="chipAirCount">(32)</span>
+      </button>
+      <button type="button" class="chip" data-domain="river">
+        <span class="chip-dot" style="background:#38bdf8"></span>
+        River Levels <span id="chipRiverCount">(32)</span>
+      </button>
+      <button type="button" class="chip" data-domain="radiation">
+        <span class="chip-dot" style="background:#f59e0b"></span>
+        Gamma Radiation <span id="chipRadCount">(30)</span>
+      </button>
+    </div>
+    <div class="search-box">
+      <span class="search-icon">⌕</span>
+      <input id="searchInput" type="search" class="search-input" placeholder="Filter by station, river, city, country, source...">
+    </div>
+  </section>
+
+  <main class="dashboard-grid">
+    <section class="panel">
+      <div class="panel-header">
+        <div class="panel-title">◉ Global Telemetry Radar (Equirectangular 360×180)</div>
+        <div class="panel-controls">
+          <button id="btnPresetWorld" type="button" class="btn-mini active" data-preset="world">WORLD</button>
+          <button id="btnPresetEurope" type="button" class="btn-mini" data-preset="europe">EUROPE</button>
+          <button id="btnPresetUS" type="button" class="btn-mini" data-preset="us">NORTH AMERICA</button>
+        </div>
+      </div>
+
+      <div class="map-container">
+        <svg id="mapSvg" class="map-svg" viewBox="0 0 360 180" role="img" aria-label="World map of environmental telemetry stations">
+          <g id="graticulesGroup"></g>
+          <path id="continentsPath" fill="#0d1522" stroke="#1e2d45" stroke-width="0.4" />
+          <g id="mapMarkersGroup"></g>
+          <g id="targetPinGroup"></g>
+        </svg>
+        <div id="crosshairCoords" class="map-crosshair-overlay">52.52°N, 13.41°E</div>
+        <div id="mapTooltip" class="map-tooltip"></div>
+      </div>
+
+      <div class="map-legend">
+        <span class="legend-item"><span class="legend-dot" style="background:#10b981"></span> Air (AQI Good ≤50)</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#eab308"></span> Air (Moderate ≤100)</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#ef4444"></span> Air (Unhealthy &gt;100)</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#38bdf8"></span> River Gauge (cm, m³/s)</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#f59e0b"></span> Gamma ODL (µSv/h)</span>
+      </div>
+
+      <div class="nearest-bar">
+        <div class="coord-inputs">
+          <label class="coord-label" for="coordLat">LAT</label>
+          <input id="coordLat" type="number" step="0.01" min="-90" max="90" value="52.52" class="coord-input">
+          <label class="coord-label" for="coordLng">LNG</label>
+          <input id="coordLng" type="number" step="0.01" min="-180" max="180" value="13.405" class="coord-input">
+          <button id="btnFindNearest" type="button" class="btn-mini">FIND NEAREST</button>
+        </div>
+        <button id="btnGps" type="button" class="btn-mini">📍 MY GPS</button>
+      </div>
+
+      <div id="nearestList" class="nearest-list"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <div class="panel-title">▣ Station Telemetry Readout</div>
+        <span class="hud-badge-tag">SI + US EPA 2024 AQI</span>
+      </div>
+      <div id="detailContainer" class="detail-container"></div>
+    </section>
+  </main>
+
+  <section class="snippets-section">
+    <div class="snippet-tabs">
+      <button type="button" class="snippet-tab active" data-tab="node">Node.js ESM</button>
+      <button type="button" class="snippet-tab" data-tab="cli">CLI</button>
+      <button type="button" class="snippet-tab" data-tab="rest">REST API</button>
+      <button type="button" class="snippet-tab" data-tab="mcp">MCP (stdio)</button>
+      <button type="button" class="snippet-tab" data-tab="python">Python</button>
+    </div>
+    <div class="snippet-box">
+      <button id="btnCopySnippet" type="button" class="btn-copy">COPY</button>
+      <pre id="snippetCode" class="snippet-code"></pre>
+    </div>
+  </section>
+
+  <footer class="hud-footer">
+    <div class="footer-attributions">
+      <span class="attribution-item"><strong>Sensor.Community:</strong> ODbL / Open Data</span>
+      <span class="attribution-item"><strong>Umweltbundesamt (UBA):</strong> DL-DE/CC BY</span>
+      <span class="attribution-item"><strong>WSV Pegelonline:</strong> DL-DE-&gt;Zero-2.0</span>
+      <span class="attribution-item"><strong>USGS NWIS:</strong> Public Domain</span>
+      <span class="attribution-item"><strong>BfS ODL-Info:</strong> DL-DE-&gt;BY-2.0</span>
+    </div>
+    <div class="footer-bottom">
+      <span>@shadojus/open-env-sensors • Zero dependencies • MIT License</span>
+      <span>Static Dark-Instrument Explorer (#07090E) • No CDN</span>
+    </div>
+  </footer>
+
+  <script src="explorer.js"></script>
+</body>
+</html>

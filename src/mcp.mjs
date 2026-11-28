@@ -1,0 +1,123 @@
+import { createInterface } from 'node:readline';
+import { SOURCES, DOMAINS, sensorsNear } from './index.mjs';
+
+const PROTOCOL = '2024-11-05';
+
+const nearSchema = (extra = {}) => ({
+  type: 'object',
+  required: ['lat', 'lng'],
+  properties: {
+    lat: { type: 'number', description: 'Latitude (-90..90)' },
+    lng: { type: 'number', description: 'Longitude (-180..180)' },
+    radiusKm: { type: 'number', description: 'Radius in kilometers (default 100)' },
+    limit: { type: 'integer', description: 'Maximum results (default 25)' },
+    live: { type: 'boolean', description: 'Fetch live upstream telemetry instead of bundled seed' },
+    ...extra,
+  },
+});
+
+export const TOOLS = [
+  {
+    name: 'find_env_sensors_near',
+    description: 'Find environmental telemetry stations (air quality, river water levels, ambient gamma radiation) near coordinates.',
+    inputSchema: nearSchema({ domain: { type: 'string', enum: DOMAINS, description: 'Optional domain filter: air, river, or radiation' } }),
+  },
+  {
+    name: 'query_air_quality',
+    description: 'Query air quality stations (PM2.5, PM10, NO2, O3 and US EPA AQI) near coordinates from UBA and Sensor.Community.',
+    inputSchema: nearSchema(),
+  },
+  {
+    name: 'query_river_levels',
+    description: 'Query river and flood water level gauges (cm and m3/s discharge) near coordinates from WSV Pegelonline and USGS.',
+    inputSchema: nearSchema(),
+  },
+  {
+    name: 'query_ambient_radiation',
+    description: 'Query ambient gamma radiation dose rate probes (uSv/h) near coordinates from BfS ODL-Info.',
+    inputSchema: nearSchema(),
+  },
+  {
+    name: 'list_env_sources',
+    description: 'List upstream environmental telemetry sources, domains, units, licenses, and allowed HTTPS hosts.',
+    inputSchema: { type: 'object', properties: {} },
+  },
+];
+
+async function callTool(name, a = {}) {
+  switch (name) {
+    case 'find_env_sensors_near': {
+      const list = await sensorsNear(a.lat, a.lng, a);
+      return { count: list.length, sensors: list };
+    }
+    case 'query_air_quality': {
+      const list = await sensorsNear(a.lat, a.lng, { ...a, domain: 'air' });
+      return { count: list.length, sensors: list };
+    }
+    case 'query_river_levels': {
+      const list = await sensorsNear(a.lat, a.lng, { ...a, domain: 'river' });
+      return { count: list.length, sensors: list };
+    }
+    case 'query_ambient_radiation': {
+      const list = await sensorsNear(a.lat, a.lng, { ...a, domain: 'radiation' });
+      return { count: list.length, sensors: list };
+    }
+    case 'list_env_sources':
+      return SOURCES;
+    default:
+      throw Object.assign(new Error(`Unknown tool: ${name}`), { code: -32602 });
+  }
+}
+
+export async function handleMessage(msg) {
+  const { id, method, params } = msg;
+  const isNote = id === undefined;
+  const ok = (result) => ({ jsonrpc: '2.0', id, result });
+  const err = (code, message) => ({ jsonrpc: '2.0', id: id ?? null, error: { code, message } });
+  try {
+    switch (method) {
+      case 'initialize':
+        return ok({
+          protocolVersion: PROTOCOL,
+          capabilities: { tools: {} },
+          serverInfo: { name: 'open-env-sensors', version: '1.0.0' },
+        });
+      case 'ping':
+        return ok({});
+      case 'tools/list':
+        return ok({ tools: TOOLS });
+      case 'tools/call': {
+        try {
+          const out = await callTool(params?.name, params?.arguments);
+          return ok({ content: [{ type: 'text', text: JSON.stringify(out, null, 2) }] });
+        } catch (e) {
+          if (e.code === -32602) return err(-32602, e.message);
+          return ok({ content: [{ type: 'text', text: e.message }], isError: true });
+        }
+      }
+      default:
+        return isNote ? null : err(-32601, `Method not found: ${method}`);
+    }
+  } catch (e) {
+    return isNote ? null : err(-32603, e.message);
+  }
+}
+
+export function runMcp(input = process.stdin, output = process.stdout) {
+  const rl = createInterface({ input });
+  rl.on('line', async (line) => {
+    if (!line.trim()) return;
+    let msg;
+    try {
+      msg = JSON.parse(line);
+    } catch {
+      output.write(JSON.stringify({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } }) + '\n');
+      return;
+    }
+    const r = await handleMessage(msg);
+    if (r) output.write(JSON.stringify(r) + '\n');
+  });
+  return rl;
+}
+
+if (import.meta.url === new URL(process.argv[1] ?? '', 'file:///').href) runMcp();

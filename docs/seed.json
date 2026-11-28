@@ -1,0 +1,1738 @@
+{
+ "schema": 1,
+ "generated": "2026-11-27T12:00:00Z",
+ "note": "Representative BASELINE SNAPSHOT for offline use, not live measurements. Station ids are stable slugs; coordinates are approximate. Use live mode (Pegelonline, Sensor.Community, USGS, BfS ODL) for current values.",
+ "count": 94,
+ "sensors": [
+  {
+   "id": "uba-air-de:berlin-mitte",
+   "domain": "air",
+   "name": "Berlin Mitte",
+   "lat": 52.52,
+   "lng": 13.405,
+   "country": "DE",
+   "source": "uba-air-de",
+   "license": "DL-DE/CC BY",
+   "officialUrl": "https://www.umweltbundesamt.de/en/data/air/air-data",
+   "stationType": "urban background",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "pm25": 10.6,
+    "pm10": 17.7,
+    "no2": 18.3,
+    "o3": 45.9
+   },
+   "aqi": 53,
+   "aqiCategory": "Moderate",
+   "aqiDominant": "pm25"
+  },
+  {
+   "id": "uba-air-de:berlin-frankfurter-allee",
+   "domain": "air",
+   "name": "Berlin Frankfurter Allee",
+   "lat": 52.514,
+   "lng": 13.469,
+   "country": "DE",
+   "source": "uba-air-de",
+   "license": "DL-DE/CC BY",
+   "officialUrl": "https://www.umweltbundesamt.de/en/data/air/air-data",
+   "stationType": "traffic",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "pm25": 16.1,
+    "pm10": 29.9,
+    "no2": 44.5,
+    "o3": 40.5
+   },
+   "aqi": 63,
+   "aqiCategory": "Moderate",
+   "aqiDominant": "pm25"
+  },
+  {
+   "id": "uba-air-de:hamburg-sternschanze",
+   "domain": "air",
+   "name": "Hamburg Sternschanze",
+   "lat": 53.563,
+   "lng": 9.963,
+   "country": "DE",
+   "source": "uba-air-de",
+   "license": "DL-DE/CC BY",
+   "officialUrl": "https://www.umweltbundesamt.de/en/data/air/air-data",
+   "stationType": "urban background",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "pm25": 11.7,
+    "pm10": 21.9,
+    "no2": 23.3,
+    "o3": 54.8
+   },
+   "aqi": 55,
+   "aqiCategory": "Moderate",
+   "aqiDominant": "pm25"
+  },
+  {
+   "id": "uba-air-de:munich-landshuter-allee",
+   "domain": "air",
+   "name": "München Landshuter Allee",
+   "lat": 48.1495,
+   "lng": 11.537,
+   "country": "DE",
+   "source": "uba-air-de",
+   "license": "DL-DE/CC BY",
+   "officialUrl": "https://www.umweltbundesamt.de/en/data/air/air-data",
+   "stationType": "traffic",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "pm25": 12.8,
+    "pm10": 21.5,
+    "no2": 38.4,
+    "o3": 34.1
+   },
+   "aqi": 57,
+   "aqiCategory": "Moderate",
+   "aqiDominant": "pm25"
+  },
+  {
+   "id": "uba-air-de:cologne-turiner-strasse",
+   "domain": "air",
+   "name": "Köln Turiner Straße",
+   "lat": 50.95,
+   "lng": 6.958,
+   "country": "DE",
+   "source": "uba-air-de",
+   "license": "DL-DE/CC BY",
+   "officialUrl": "https://www.umweltbundesamt.de/en/data/air/air-data",
+   "stationType": "urban background",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "pm25": 12,
+    "pm10": 20.4,
+    "no2": 18.9,
+    "o3": 46.7
+   },
+   "aqi": 56,
+   "aqiCategory": "Moderate",
+   "aqiDominant": "pm25"
+  },
+  {
+   "id": "uba-air-de:frankfurt-ost",
+   "domain": "air",
+   "name": "Frankfurt Ost",
+   "lat": 50.125,
+   "lng": 8.736,
+   "country": "DE",
+   "source": "uba-air-de",
+   "license": "DL-DE/CC BY",
+   "officialUrl": "https://www.umweltbundesamt.de/en/data/air/air-data",
+   "stationType": "urban background",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "pm25": 11.9,
+    "pm10": 20.1,
+    "no2": 18.6,
+    "o3": 46.3
+   },
+   "aqi": 55,
+   "aqiCategory": "Moderate",
+   "aqiDominant": "pm25"
+  },
+  {
+   "id": "uba-air-de:stuttgart-neckartor",
+   "domain": "air",
+   "name": "Stuttgart Am Neckartor",
+   "lat": 48.792,
+   "lng": 9.199,
+   "country": "DE",
+   "source": "uba-air-de",
+   "license": "DL-DE/CC BY",
+   "officialUrl": "https://www.umweltbundesamt.de/en/data/air/air-data",
+   "stationType": "traffic",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "pm25": 16.8,
+    "pm10": 29.4,
+    "no2": 40.7,
+    "o3": 37.1
+   },
+   "aqi": 65,
+   "aqiCategory": "Moderate",
+   "aqiDominant": "pm25"
+  },
+  {
+   "id": "uba-air-de:dresden-nord",
+   "domain": "air",
+   "name": "Dresden Nord",
+   "lat": 51.065,
+   "lng": 13.742,
+   "country": "DE",
+   "source": "uba-air-de",
+   "license": "DL-DE/CC BY",
+   "officialUrl": "https://www.umweltbundesamt.de/en/data/air/air-data",
+   "stationType": "urban background",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "pm25": 10.2,
+    "pm10": 18.7,
+    "no2": 22.5,
+    "o3": 52.8
+   },
+   "aqi": 52,
+   "aqiCategory": "Moderate",
+   "aqiDominant": "pm25"
+  },
+  {
+   "id": "uba-air-de:leipzig-mitte",
+   "domain": "air",
+   "name": "Leipzig Mitte",
+   "lat": 51.344,
+   "lng": 12.379,
+   "country": "DE",
+   "source": "uba-air-de",
+   "license": "DL-DE/CC BY",
+   "officialUrl": "https://www.umweltbundesamt.de/en/data/air/air-data",
+   "stationType": "urban background",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "pm25": 11.7,
+    "pm10": 21.9,
+    "no2": 23.2,
+    "o3": 55.1
+   },
+   "aqi": 55,
+   "aqiCategory": "Moderate",
+   "aqiDominant": "pm25"
+  },
+  {
+   "id": "uba-air-de:hannover-nordstadt",
+   "domain": "air",
+   "name": "Hannover Nordstadt",
+   "lat": 52.391,
+   "lng": 9.727,
+   "country": "DE",
+   "source": "uba-air-de",
+   "license": "DL-DE/CC BY",
+   "officialUrl": "https://www.umweltbundesamt.de/en/data/air/air-data",
+   "stationType": "urban background",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "pm25": 8.1,
+    "pm10": 12.9,
+    "no2": 16.4,
+    "o3": 42.5
+   },
+   "aqi": 45,
+   "aqiCategory": "Good",
+   "aqiDominant": "pm25"
+  },
+  {
+   "id": "uba-air-de:nuremberg-bahnhof",
+   "domain": "air",
+   "name": "Nürnberg Bahnhof",
+   "lat": 49.447,
+   "lng": 11.083,
+   "country": "DE",
+   "source": "uba-air-de",
+   "license": "DL-DE/CC BY",
+   "officialUrl": "https://www.umweltbundesamt.de/en/data/air/air-data",
+   "stationType": "traffic",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "pm25": 10.3,
+    "pm10": 16,
+    "no2": 33.9,
+    "o3": 30.2
+   },
+   "aqi": 52,
+   "aqiCategory": "Moderate",
+   "aqiDominant": "pm25"
+  },
+  {
+   "id": "uba-air-de:dortmund-eving",
+   "domain": "air",
+   "name": "Dortmund Eving",
+   "lat": 51.537,
+   "lng": 7.48,
+   "country": "DE",
+   "source": "uba-air-de",
+   "license": "DL-DE/CC BY",
+   "officialUrl": "https://www.umweltbundesamt.de/en/data/air/air-data",
+   "stationType": "urban background",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "pm25": 10.2,
+    "pm10": 16.6,
+    "no2": 17.1,
+    "o3": 43.5
+   },
+   "aqi": 52,
+   "aqiCategory": "Moderate",
+   "aqiDominant": "pm25"
+  },
+  {
+   "id": "uba-air-de:essen-ost",
+   "domain": "air",
+   "name": "Essen-Ost",
+   "lat": 51.457,
+   "lng": 7.043,
+   "country": "DE",
+   "source": "uba-air-de",
+   "license": "DL-DE/CC BY",
+   "officialUrl": "https://www.umweltbundesamt.de/en/data/air/air-data",
+   "stationType": "urban background",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "pm25": 12.2,
+    "pm10": 22,
+    "no2": 21.6,
+    "o3": 52
+   },
+   "aqi": 56,
+   "aqiCategory": "Moderate",
+   "aqiDominant": "pm25"
+  },
+  {
+   "id": "uba-air-de:bremen-mitte",
+   "domain": "air",
+   "name": "Bremen Mitte",
+   "lat": 53.075,
+   "lng": 8.81,
+   "country": "DE",
+   "source": "uba-air-de",
+   "license": "DL-DE/CC BY",
+   "officialUrl": "https://www.umweltbundesamt.de/en/data/air/air-data",
+   "stationType": "urban background",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "pm25": 7.9,
+    "pm10": 12.5,
+    "no2": 16,
+    "o3": 41.7
+   },
+   "aqi": 44,
+   "aqiCategory": "Good",
+   "aqiDominant": "pm25"
+  },
+  {
+   "id": "uba-air-de:duesseldorf-corneliusstrasse",
+   "domain": "air",
+   "name": "Düsseldorf Corneliusstraße",
+   "lat": 51.214,
+   "lng": 6.771,
+   "country": "DE",
+   "source": "uba-air-de",
+   "license": "DL-DE/CC BY",
+   "officialUrl": "https://www.umweltbundesamt.de/en/data/air/air-data",
+   "stationType": "traffic",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "pm25": 11.7,
+    "pm10": 18.7,
+    "no2": 35.5,
+    "o3": 31.4
+   },
+   "aqi": 55,
+   "aqiCategory": "Moderate",
+   "aqiDominant": "pm25"
+  },
+  {
+   "id": "uba-air-de:freiburg-mitte",
+   "domain": "air",
+   "name": "Freiburg Mitte",
+   "lat": 47.997,
+   "lng": 7.853,
+   "country": "DE",
+   "source": "uba-air-de",
+   "license": "DL-DE/CC BY",
+   "officialUrl": "https://www.umweltbundesamt.de/en/data/air/air-data",
+   "stationType": "urban background",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "pm25": 10.1,
+    "pm10": 18.5,
+    "no2": 22.2,
+    "o3": 53.1
+   },
+   "aqi": 52,
+   "aqiCategory": "Moderate",
+   "aqiDominant": "pm25"
+  },
+  {
+   "id": "uba-air-de:kiel-theodor-heuss-ring",
+   "domain": "air",
+   "name": "Kiel Theodor-Heuss-Ring",
+   "lat": 54.328,
+   "lng": 10.126,
+   "country": "DE",
+   "source": "uba-air-de",
+   "license": "DL-DE/CC BY",
+   "officialUrl": "https://www.umweltbundesamt.de/en/data/air/air-data",
+   "stationType": "traffic",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "pm25": 7.6,
+    "pm10": 12.5,
+    "no2": 37.3,
+    "o3": 33.5
+   },
+   "aqi": 42,
+   "aqiCategory": "Good",
+   "aqiDominant": "pm25"
+  },
+  {
+   "id": "uba-air-de:zugspitze-schneefernerhaus",
+   "domain": "air",
+   "name": "Zugspitze Schneefernerhaus",
+   "lat": 47.416,
+   "lng": 10.979,
+   "country": "DE",
+   "source": "uba-air-de",
+   "license": "DL-DE/CC BY",
+   "officialUrl": "https://www.umweltbundesamt.de/en/data/air/air-data",
+   "stationType": "remote background",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "pm25": 3.6,
+    "pm10": 6.8,
+    "no2": 3.9,
+    "o3": 89.7
+   },
+   "aqi": 42,
+   "aqiCategory": "Good",
+   "aqiDominant": "o3"
+  },
+  {
+   "id": "sensor-community:berlin-prenzlauer-berg",
+   "domain": "air",
+   "name": "Berlin Prenzlauer Berg",
+   "lat": 52.539,
+   "lng": 13.424,
+   "country": "DE",
+   "source": "sensor-community",
+   "license": "ODbL/Open Data",
+   "officialUrl": "https://sensor.community/en/",
+   "stationType": "low-cost optical PM sensor",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "pm25": 9.3,
+    "pm10": 14.6,
+    "no2": null,
+    "o3": null
+   },
+   "aqi": 51,
+   "aqiCategory": "Moderate",
+   "aqiDominant": "pm25"
+  },
+  {
+   "id": "sensor-community:stuttgart-feinstaub",
+   "domain": "air",
+   "name": "Stuttgart Feinstaub-Kiez",
+   "lat": 48.778,
+   "lng": 9.18,
+   "country": "DE",
+   "source": "sensor-community",
+   "license": "ODbL/Open Data",
+   "officialUrl": "https://sensor.community/en/",
+   "stationType": "low-cost optical PM sensor",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "pm25": 12.3,
+    "pm10": 18.5,
+    "no2": null,
+    "o3": null
+   },
+   "aqi": 56,
+   "aqiCategory": "Moderate",
+   "aqiDominant": "pm25"
+  },
+  {
+   "id": "sensor-community:krakow-kazimierz",
+   "domain": "air",
+   "name": "Kraków Kazimierz",
+   "lat": 50.051,
+   "lng": 19.945,
+   "country": "PL",
+   "source": "sensor-community",
+   "license": "ODbL/Open Data",
+   "officialUrl": "https://sensor.community/en/",
+   "stationType": "low-cost optical PM sensor",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "pm25": 25.3,
+    "pm10": 43.7,
+    "no2": null,
+    "o3": null
+   },
+   "aqi": 81,
+   "aqiCategory": "Moderate",
+   "aqiDominant": "pm25"
+  },
+  {
+   "id": "sensor-community:warsaw-praga",
+   "domain": "air",
+   "name": "Warszawa Praga",
+   "lat": 52.254,
+   "lng": 21.043,
+   "country": "PL",
+   "source": "sensor-community",
+   "license": "ODbL/Open Data",
+   "officialUrl": "https://sensor.community/en/",
+   "stationType": "low-cost optical PM sensor",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "pm25": 22.1,
+    "pm10": 40.8,
+    "no2": null,
+    "o3": null
+   },
+   "aqi": 75,
+   "aqiCategory": "Moderate",
+   "aqiDominant": "pm25"
+  },
+  {
+   "id": "sensor-community:prague-vinohrady",
+   "domain": "air",
+   "name": "Praha Vinohrady",
+   "lat": 50.075,
+   "lng": 14.45,
+   "country": "CZ",
+   "source": "sensor-community",
+   "license": "ODbL/Open Data",
+   "officialUrl": "https://sensor.community/en/",
+   "stationType": "low-cost optical PM sensor",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "pm25": 13.5,
+    "pm10": 23,
+    "no2": null,
+    "o3": null
+   },
+   "aqi": 59,
+   "aqiCategory": "Moderate",
+   "aqiDominant": "pm25"
+  },
+  {
+   "id": "sensor-community:sofia-lozenets",
+   "domain": "air",
+   "name": "Sofia Lozenets",
+   "lat": 42.671,
+   "lng": 23.317,
+   "country": "BG",
+   "source": "sensor-community",
+   "license": "ODbL/Open Data",
+   "officialUrl": "https://sensor.community/en/",
+   "stationType": "low-cost optical PM sensor",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "pm25": 24,
+    "pm10": 35.4,
+    "no2": null,
+    "o3": null
+   },
+   "aqi": 78,
+   "aqiCategory": "Moderate",
+   "aqiDominant": "pm25"
+  },
+  {
+   "id": "sensor-community:vienna-favoriten",
+   "domain": "air",
+   "name": "Wien Favoriten",
+   "lat": 48.175,
+   "lng": 16.38,
+   "country": "AT",
+   "source": "sensor-community",
+   "license": "ODbL/Open Data",
+   "officialUrl": "https://sensor.community/en/",
+   "stationType": "low-cost optical PM sensor",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "pm25": 12.1,
+    "pm10": 21.5,
+    "no2": null,
+    "o3": null
+   },
+   "aqi": 56,
+   "aqiCategory": "Moderate",
+   "aqiDominant": "pm25"
+  },
+  {
+   "id": "sensor-community:zurich-wiedikon",
+   "domain": "air",
+   "name": "Zürich Wiedikon",
+   "lat": 47.366,
+   "lng": 8.518,
+   "country": "CH",
+   "source": "sensor-community",
+   "license": "ODbL/Open Data",
+   "officialUrl": "https://sensor.community/en/",
+   "stationType": "low-cost optical PM sensor",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "pm25": 8.8,
+    "pm10": 15.6,
+    "no2": null,
+    "o3": null
+   },
+   "aqi": 49,
+   "aqiCategory": "Good",
+   "aqiDominant": "pm25"
+  },
+  {
+   "id": "sensor-community:paris-11e",
+   "domain": "air",
+   "name": "Paris 11e",
+   "lat": 48.859,
+   "lng": 2.38,
+   "country": "FR",
+   "source": "sensor-community",
+   "license": "ODbL/Open Data",
+   "officialUrl": "https://sensor.community/en/",
+   "stationType": "low-cost optical PM sensor",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "pm25": 9.7,
+    "pm10": 13.7,
+    "no2": null,
+    "o3": null
+   },
+   "aqi": 51,
+   "aqiCategory": "Moderate",
+   "aqiDominant": "pm25"
+  },
+  {
+   "id": "sensor-community:brussels-ixelles",
+   "domain": "air",
+   "name": "Bruxelles Ixelles",
+   "lat": 50.833,
+   "lng": 4.37,
+   "country": "BE",
+   "source": "sensor-community",
+   "license": "ODbL/Open Data",
+   "officialUrl": "https://sensor.community/en/",
+   "stationType": "low-cost optical PM sensor",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "pm25": 12.1,
+    "pm10": 20.2,
+    "no2": null,
+    "o3": null
+   },
+   "aqi": 56,
+   "aqiCategory": "Moderate",
+   "aqiDominant": "pm25"
+  },
+  {
+   "id": "sensor-community:amsterdam-oost",
+   "domain": "air",
+   "name": "Amsterdam Oost",
+   "lat": 52.36,
+   "lng": 4.93,
+   "country": "NL",
+   "source": "sensor-community",
+   "license": "ODbL/Open Data",
+   "officialUrl": "https://sensor.community/en/",
+   "stationType": "low-cost optical PM sensor",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "pm25": 7.9,
+    "pm10": 11.8,
+    "no2": null,
+    "o3": null
+   },
+   "aqi": 44,
+   "aqiCategory": "Good",
+   "aqiDominant": "pm25"
+  },
+  {
+   "id": "sensor-community:milan-lambrate",
+   "domain": "air",
+   "name": "Milano Lambrate",
+   "lat": 45.485,
+   "lng": 9.24,
+   "country": "IT",
+   "source": "sensor-community",
+   "license": "ODbL/Open Data",
+   "officialUrl": "https://sensor.community/en/",
+   "stationType": "low-cost optical PM sensor",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "pm25": 24.3,
+    "pm10": 43.2,
+    "no2": null,
+    "o3": null
+   },
+   "aqi": 79,
+   "aqiCategory": "Moderate",
+   "aqiDominant": "pm25"
+  },
+  {
+   "id": "sensor-community:budapest-ujpest",
+   "domain": "air",
+   "name": "Budapest Újpest",
+   "lat": 47.56,
+   "lng": 19.09,
+   "country": "HU",
+   "source": "sensor-community",
+   "license": "ODbL/Open Data",
+   "officialUrl": "https://sensor.community/en/",
+   "stationType": "low-cost optical PM sensor",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "pm25": 24.2,
+    "pm10": 44.7,
+    "no2": null,
+    "o3": null
+   },
+   "aqi": 79,
+   "aqiCategory": "Moderate",
+   "aqiDominant": "pm25"
+  },
+  {
+   "id": "sensor-community:bucharest-sector-3",
+   "domain": "air",
+   "name": "București Sector 3",
+   "lat": 44.42,
+   "lng": 26.15,
+   "country": "RO",
+   "source": "sensor-community",
+   "license": "ODbL/Open Data",
+   "officialUrl": "https://sensor.community/en/",
+   "stationType": "low-cost optical PM sensor",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "pm25": 18.4,
+    "pm10": 28.6,
+    "no2": null,
+    "o3": null
+   },
+   "aqi": 68,
+   "aqiCategory": "Moderate",
+   "aqiDominant": "pm25"
+  },
+  {
+   "id": "pegelonline-wsv:koeln",
+   "domain": "river",
+   "name": "KÖLN",
+   "water": "RHEIN",
+   "lat": 50.937,
+   "lng": 6.963,
+   "country": "DE",
+   "source": "pegelonline-wsv",
+   "license": "DL-DE->Zero-2.0",
+   "officialUrl": "https://www.pegelonline.wsv.de/",
+   "riverKm": 688,
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "levelCm": 343,
+    "dischargeM3s": 1487
+   }
+  },
+  {
+   "id": "pegelonline-wsv:duesseldorf",
+   "domain": "river",
+   "name": "DÜSSELDORF",
+   "water": "RHEIN",
+   "lat": 51.225,
+   "lng": 6.772,
+   "country": "DE",
+   "source": "pegelonline-wsv",
+   "license": "DL-DE->Zero-2.0",
+   "officialUrl": "https://www.pegelonline.wsv.de/",
+   "riverKm": 744,
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "levelCm": 192,
+    "dischargeM3s": 1818
+   }
+  },
+  {
+   "id": "pegelonline-wsv:kaub",
+   "domain": "river",
+   "name": "KAUB",
+   "water": "RHEIN",
+   "lat": 50.086,
+   "lng": 7.765,
+   "country": "DE",
+   "source": "pegelonline-wsv",
+   "license": "DL-DE->Zero-2.0",
+   "officialUrl": "https://www.pegelonline.wsv.de/",
+   "riverKm": 546,
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "levelCm": 127,
+    "dischargeM3s": 1401
+   }
+  },
+  {
+   "id": "pegelonline-wsv:maxau",
+   "domain": "river",
+   "name": "MAXAU",
+   "water": "RHEIN",
+   "lat": 49.039,
+   "lng": 8.307,
+   "country": "DE",
+   "source": "pegelonline-wsv",
+   "license": "DL-DE->Zero-2.0",
+   "officialUrl": "https://www.pegelonline.wsv.de/",
+   "riverKm": 362,
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "levelCm": 384,
+    "dischargeM3s": 1419
+   }
+  },
+  {
+   "id": "pegelonline-wsv:worms",
+   "domain": "river",
+   "name": "WORMS",
+   "water": "RHEIN",
+   "lat": 49.636,
+   "lng": 8.377,
+   "country": "DE",
+   "source": "pegelonline-wsv",
+   "license": "DL-DE->Zero-2.0",
+   "officialUrl": "https://www.pegelonline.wsv.de/",
+   "riverKm": 443,
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "levelCm": 121,
+    "dischargeM3s": 1124
+   }
+  },
+  {
+   "id": "pegelonline-wsv:mainz",
+   "domain": "river",
+   "name": "MAINZ",
+   "water": "RHEIN",
+   "lat": 50,
+   "lng": 8.286,
+   "country": "DE",
+   "source": "pegelonline-wsv",
+   "license": "DL-DE->Zero-2.0",
+   "officialUrl": "https://www.pegelonline.wsv.de/",
+   "riverKm": 498,
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "levelCm": 244,
+    "dischargeM3s": 1506
+   }
+  },
+  {
+   "id": "pegelonline-wsv:koblenz",
+   "domain": "river",
+   "name": "KOBLENZ",
+   "water": "RHEIN",
+   "lat": 50.36,
+   "lng": 7.605,
+   "country": "DE",
+   "source": "pegelonline-wsv",
+   "license": "DL-DE->Zero-2.0",
+   "officialUrl": "https://www.pegelonline.wsv.de/",
+   "riverKm": 591,
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "levelCm": 164,
+    "dischargeM3s": 1634
+   }
+  },
+  {
+   "id": "pegelonline-wsv:emmerich",
+   "domain": "river",
+   "name": "EMMERICH",
+   "water": "RHEIN",
+   "lat": 51.83,
+   "lng": 6.245,
+   "country": "DE",
+   "source": "pegelonline-wsv",
+   "license": "DL-DE->Zero-2.0",
+   "officialUrl": "https://www.pegelonline.wsv.de/",
+   "riverKm": 852,
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "levelCm": 126,
+    "dischargeM3s": 1700
+   }
+  },
+  {
+   "id": "pegelonline-wsv:bonn",
+   "domain": "river",
+   "name": "BONN",
+   "water": "RHEIN",
+   "lat": 50.737,
+   "lng": 7.106,
+   "country": "DE",
+   "source": "pegelonline-wsv",
+   "license": "DL-DE->Zero-2.0",
+   "officialUrl": "https://www.pegelonline.wsv.de/",
+   "riverKm": 655,
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "levelCm": 224,
+    "dischargeM3s": 1754
+   }
+  },
+  {
+   "id": "pegelonline-wsv:duisburg-ruhrort",
+   "domain": "river",
+   "name": "DUISBURG-RUHRORT",
+   "water": "RHEIN",
+   "lat": 51.454,
+   "lng": 6.727,
+   "country": "DE",
+   "source": "pegelonline-wsv",
+   "license": "DL-DE->Zero-2.0",
+   "officialUrl": "https://www.pegelonline.wsv.de/",
+   "riverKm": 780,
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "levelCm": 338,
+    "dischargeM3s": 1611
+   }
+  },
+  {
+   "id": "pegelonline-wsv:dresden",
+   "domain": "river",
+   "name": "DRESDEN",
+   "water": "ELBE",
+   "lat": 51.054,
+   "lng": 13.739,
+   "country": "DE",
+   "source": "pegelonline-wsv",
+   "license": "DL-DE->Zero-2.0",
+   "officialUrl": "https://www.pegelonline.wsv.de/",
+   "riverKm": 55.6,
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "levelCm": 169,
+    "dischargeM3s": 281
+   }
+  },
+  {
+   "id": "pegelonline-wsv:magdeburg-strombruecke",
+   "domain": "river",
+   "name": "MAGDEBURG-STROMBRÜCKE",
+   "water": "ELBE",
+   "lat": 52.133,
+   "lng": 11.647,
+   "country": "DE",
+   "source": "pegelonline-wsv",
+   "license": "DL-DE->Zero-2.0",
+   "officialUrl": "https://www.pegelonline.wsv.de/",
+   "riverKm": 326.6,
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "levelCm": 240,
+    "dischargeM3s": 445
+   }
+  },
+  {
+   "id": "pegelonline-wsv:hamburg-st-pauli",
+   "domain": "river",
+   "name": "HAMBURG ST. PAULI",
+   "water": "ELBE",
+   "lat": 53.545,
+   "lng": 9.97,
+   "country": "DE",
+   "source": "pegelonline-wsv",
+   "license": "DL-DE->Zero-2.0",
+   "officialUrl": "https://www.pegelonline.wsv.de/",
+   "riverKm": 623,
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "levelCm": 555,
+    "dischargeM3s": null
+   }
+  },
+  {
+   "id": "pegelonline-wsv:lauenburg",
+   "domain": "river",
+   "name": "LAUENBURG",
+   "water": "ELBE",
+   "lat": 53.378,
+   "lng": 10.554,
+   "country": "DE",
+   "source": "pegelonline-wsv",
+   "license": "DL-DE->Zero-2.0",
+   "officialUrl": "https://www.pegelonline.wsv.de/",
+   "riverKm": 569.9,
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "levelCm": 517,
+    "dischargeM3s": 521
+   }
+  },
+  {
+   "id": "pegelonline-wsv:wittenberge",
+   "domain": "river",
+   "name": "WITTENBERGE",
+   "water": "ELBE",
+   "lat": 53,
+   "lng": 11.767,
+   "country": "DE",
+   "source": "pegelonline-wsv",
+   "license": "DL-DE->Zero-2.0",
+   "officialUrl": "https://www.pegelonline.wsv.de/",
+   "riverKm": 453.9,
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "levelCm": 242,
+    "dischargeM3s": 443
+   }
+  },
+  {
+   "id": "pegelonline-wsv:bad-schandau",
+   "domain": "river",
+   "name": "BAD SCHANDAU",
+   "water": "ELBE",
+   "lat": 50.918,
+   "lng": 14.16,
+   "country": "DE",
+   "source": "pegelonline-wsv",
+   "license": "DL-DE->Zero-2.0",
+   "officialUrl": "https://www.pegelonline.wsv.de/",
+   "riverKm": 12.5,
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "levelCm": 157,
+    "dischargeM3s": 267
+   }
+  },
+  {
+   "id": "pegelonline-wsv:wuerzburg",
+   "domain": "river",
+   "name": "WÜRZBURG",
+   "water": "MAIN",
+   "lat": 49.796,
+   "lng": 9.923,
+   "country": "DE",
+   "source": "pegelonline-wsv",
+   "license": "DL-DE->Zero-2.0",
+   "officialUrl": "https://www.pegelonline.wsv.de/",
+   "riverKm": 251,
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "levelCm": 155,
+    "dischargeM3s": 85
+   }
+  },
+  {
+   "id": "pegelonline-wsv:regensburg",
+   "domain": "river",
+   "name": "REGENSBURG",
+   "water": "DONAU",
+   "lat": 49.02,
+   "lng": 12.098,
+   "country": "DE",
+   "source": "pegelonline-wsv",
+   "license": "DL-DE->Zero-2.0",
+   "officialUrl": "https://www.pegelonline.wsv.de/",
+   "riverKm": 2376,
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "levelCm": 280,
+    "dischargeM3s": 550
+   }
+  },
+  {
+   "id": "pegelonline-wsv:passau-donau",
+   "domain": "river",
+   "name": "PASSAU DONAU",
+   "water": "DONAU",
+   "lat": 48.575,
+   "lng": 13.469,
+   "country": "DE",
+   "source": "pegelonline-wsv",
+   "license": "DL-DE->Zero-2.0",
+   "officialUrl": "https://www.pegelonline.wsv.de/",
+   "riverKm": 2226,
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "levelCm": 327,
+    "dischargeM3s": 739
+   }
+  },
+  {
+   "id": "pegelonline-wsv:berlin-unterschleuse",
+   "domain": "river",
+   "name": "BERLIN UNTERSCHLEUSE",
+   "water": "SPREE",
+   "lat": 52.517,
+   "lng": 13.414,
+   "country": "DE",
+   "source": "pegelonline-wsv",
+   "license": "DL-DE->Zero-2.0",
+   "officialUrl": "https://www.pegelonline.wsv.de/",
+   "riverKm": 1.2,
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "levelCm": 180,
+    "dischargeM3s": 26
+   }
+  },
+  {
+   "id": "usgs-water:mississippi-st-louis",
+   "upstreamId": "07010000",
+   "domain": "river",
+   "name": "Mississippi River at St. Louis, MO",
+   "water": "MISSISSIPPI RIVER",
+   "lat": 38.6289,
+   "lng": -90.1788,
+   "country": "US",
+   "source": "usgs-water",
+   "license": "Public Domain",
+   "officialUrl": "https://waterdata.usgs.gov/monitoring-location/07010000/",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "levelCm": 392,
+    "dischargeM3s": 3987
+   }
+  },
+  {
+   "id": "usgs-water:mississippi-st-paul",
+   "upstreamId": "05331000",
+   "domain": "river",
+   "name": "Mississippi River at St. Paul, MN",
+   "water": "MISSISSIPPI RIVER",
+   "lat": 44.9453,
+   "lng": -93.0883,
+   "country": "US",
+   "source": "usgs-water",
+   "license": "Public Domain",
+   "officialUrl": "https://waterdata.usgs.gov/monitoring-location/05331000/",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "levelCm": 244,
+    "dischargeM3s": 427
+   }
+  },
+  {
+   "id": "usgs-water:mississippi-baton-rouge",
+   "upstreamId": "07374000",
+   "domain": "river",
+   "name": "Mississippi River at Baton Rouge, LA",
+   "water": "MISSISSIPPI RIVER",
+   "lat": 30.4433,
+   "lng": -91.1917,
+   "country": "US",
+   "source": "usgs-water",
+   "license": "Public Domain",
+   "officialUrl": "https://waterdata.usgs.gov/monitoring-location/07374000/",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "levelCm": 539,
+    "dischargeM3s": 12832
+   }
+  },
+  {
+   "id": "usgs-water:missouri-hermann",
+   "upstreamId": "06934500",
+   "domain": "river",
+   "name": "Missouri River at Hermann, MO",
+   "water": "MISSOURI RIVER",
+   "lat": 38.7089,
+   "lng": -91.4376,
+   "country": "US",
+   "source": "usgs-water",
+   "license": "Public Domain",
+   "officialUrl": "https://waterdata.usgs.gov/monitoring-location/06934500/",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "levelCm": 242,
+    "dischargeM3s": 1708
+   }
+  },
+  {
+   "id": "usgs-water:ohio-louisville",
+   "upstreamId": "03294500",
+   "domain": "river",
+   "name": "Ohio River at Louisville, KY",
+   "water": "OHIO RIVER",
+   "lat": 38.2814,
+   "lng": -85.7981,
+   "country": "US",
+   "source": "usgs-water",
+   "license": "Public Domain",
+   "officialUrl": "https://waterdata.usgs.gov/monitoring-location/03294500/",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "levelCm": 531,
+    "dischargeM3s": 2873
+   }
+  },
+  {
+   "id": "usgs-water:potomac-little-falls",
+   "upstreamId": "01646500",
+   "domain": "river",
+   "name": "Potomac River near Washington DC Little Falls",
+   "water": "POTOMAC RIVER",
+   "lat": 38.9498,
+   "lng": -77.1276,
+   "country": "US",
+   "source": "usgs-water",
+   "license": "Public Domain",
+   "officialUrl": "https://waterdata.usgs.gov/monitoring-location/01646500/",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "levelCm": 112,
+    "dischargeM3s": 108
+   }
+  },
+  {
+   "id": "usgs-water:delaware-trenton",
+   "upstreamId": "01463500",
+   "domain": "river",
+   "name": "Delaware River at Trenton, NJ",
+   "water": "DELAWARE RIVER",
+   "lat": 40.2217,
+   "lng": -74.7781,
+   "country": "US",
+   "source": "usgs-water",
+   "license": "Public Domain",
+   "officialUrl": "https://waterdata.usgs.gov/monitoring-location/01463500/",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "levelCm": 145,
+    "dischargeM3s": 286
+   }
+  },
+  {
+   "id": "usgs-water:hudson-green-island",
+   "upstreamId": "01358000",
+   "domain": "river",
+   "name": "Hudson River at Green Island, NY",
+   "water": "HUDSON RIVER",
+   "lat": 42.7525,
+   "lng": -73.6893,
+   "country": "US",
+   "source": "usgs-water",
+   "license": "Public Domain",
+   "officialUrl": "https://waterdata.usgs.gov/monitoring-location/01358000/",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "levelCm": 137,
+    "dischargeM3s": 238
+   }
+  },
+  {
+   "id": "usgs-water:columbia-the-dalles",
+   "upstreamId": "14105700",
+   "domain": "river",
+   "name": "Columbia River at The Dalles, OR",
+   "water": "COLUMBIA RIVER",
+   "lat": 45.6073,
+   "lng": -121.1731,
+   "country": "US",
+   "source": "usgs-water",
+   "license": "Public Domain",
+   "officialUrl": "https://waterdata.usgs.gov/monitoring-location/14105700/",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "levelCm": 2242,
+    "dischargeM3s": 4638
+   }
+  },
+  {
+   "id": "usgs-water:sacramento-freeport",
+   "upstreamId": "11447650",
+   "domain": "river",
+   "name": "Sacramento River at Freeport, CA",
+   "water": "SACRAMENTO RIVER",
+   "lat": 38.4559,
+   "lng": -121.5014,
+   "country": "US",
+   "source": "usgs-water",
+   "license": "Public Domain",
+   "officialUrl": "https://waterdata.usgs.gov/monitoring-location/11447650/",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "levelCm": 451,
+    "dischargeM3s": 646
+   }
+  },
+  {
+   "id": "usgs-water:colorado-lees-ferry",
+   "upstreamId": "09380000",
+   "domain": "river",
+   "name": "Colorado River at Lees Ferry, AZ",
+   "water": "COLORADO RIVER",
+   "lat": 36.8647,
+   "lng": -111.5876,
+   "country": "US",
+   "source": "usgs-water",
+   "license": "Public Domain",
+   "officialUrl": "https://waterdata.usgs.gov/monitoring-location/09380000/",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "levelCm": 279,
+    "dischargeM3s": 371
+   }
+  },
+  {
+   "id": "usgs-water:buffalo-bayou-houston",
+   "upstreamId": "08074000",
+   "domain": "river",
+   "name": "Buffalo Bayou at Houston, TX",
+   "water": "BUFFALO BAYOU",
+   "lat": 29.7603,
+   "lng": -95.3898,
+   "country": "US",
+   "source": "usgs-water",
+   "license": "Public Domain",
+   "officialUrl": "https://waterdata.usgs.gov/monitoring-location/08074000/",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "levelCm": 178,
+    "dischargeM3s": 12
+   }
+  },
+  {
+   "id": "bfs-odl:berlin",
+   "domain": "radiation",
+   "name": "Berlin",
+   "lat": 52.52,
+   "lng": 13.405,
+   "country": "DE",
+   "source": "bfs-odl",
+   "license": "DL-DE->BY-2.0",
+   "officialUrl": "https://odlinfo.bfs.de/",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "doseUsvH": 0.092
+   }
+  },
+  {
+   "id": "bfs-odl:hamburg",
+   "domain": "radiation",
+   "name": "Hamburg",
+   "lat": 53.551,
+   "lng": 9.994,
+   "country": "DE",
+   "source": "bfs-odl",
+   "license": "DL-DE->BY-2.0",
+   "officialUrl": "https://odlinfo.bfs.de/",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "doseUsvH": 0.089
+   }
+  },
+  {
+   "id": "bfs-odl:muenchen",
+   "domain": "radiation",
+   "name": "München",
+   "lat": 48.137,
+   "lng": 11.576,
+   "country": "DE",
+   "source": "bfs-odl",
+   "license": "DL-DE->BY-2.0",
+   "officialUrl": "https://odlinfo.bfs.de/",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "doseUsvH": 0.11
+   }
+  },
+  {
+   "id": "bfs-odl:koeln",
+   "domain": "radiation",
+   "name": "Köln",
+   "lat": 50.938,
+   "lng": 6.96,
+   "country": "DE",
+   "source": "bfs-odl",
+   "license": "DL-DE->BY-2.0",
+   "officialUrl": "https://odlinfo.bfs.de/",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "doseUsvH": 0.094
+   }
+  },
+  {
+   "id": "bfs-odl:frankfurt",
+   "domain": "radiation",
+   "name": "Frankfurt am Main",
+   "lat": 50.11,
+   "lng": 8.682,
+   "country": "DE",
+   "source": "bfs-odl",
+   "license": "DL-DE->BY-2.0",
+   "officialUrl": "https://odlinfo.bfs.de/",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "doseUsvH": 0.104
+   }
+  },
+  {
+   "id": "bfs-odl:stuttgart",
+   "domain": "radiation",
+   "name": "Stuttgart",
+   "lat": 48.775,
+   "lng": 9.182,
+   "country": "DE",
+   "source": "bfs-odl",
+   "license": "DL-DE->BY-2.0",
+   "officialUrl": "https://odlinfo.bfs.de/",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "doseUsvH": 0.106
+   }
+  },
+  {
+   "id": "bfs-odl:dresden",
+   "domain": "radiation",
+   "name": "Dresden",
+   "lat": 51.05,
+   "lng": 13.738,
+   "country": "DE",
+   "source": "bfs-odl",
+   "license": "DL-DE->BY-2.0",
+   "officialUrl": "https://odlinfo.bfs.de/",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "doseUsvH": 0.121
+   }
+  },
+  {
+   "id": "bfs-odl:leipzig",
+   "domain": "radiation",
+   "name": "Leipzig",
+   "lat": 51.34,
+   "lng": 12.375,
+   "country": "DE",
+   "source": "bfs-odl",
+   "license": "DL-DE->BY-2.0",
+   "officialUrl": "https://odlinfo.bfs.de/",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "doseUsvH": 0.099
+   }
+  },
+  {
+   "id": "bfs-odl:hannover",
+   "domain": "radiation",
+   "name": "Hannover",
+   "lat": 52.375,
+   "lng": 9.732,
+   "country": "DE",
+   "source": "bfs-odl",
+   "license": "DL-DE->BY-2.0",
+   "officialUrl": "https://odlinfo.bfs.de/",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "doseUsvH": 0.088
+   }
+  },
+  {
+   "id": "bfs-odl:nuernberg",
+   "domain": "radiation",
+   "name": "Nürnberg",
+   "lat": 49.452,
+   "lng": 11.077,
+   "country": "DE",
+   "source": "bfs-odl",
+   "license": "DL-DE->BY-2.0",
+   "officialUrl": "https://odlinfo.bfs.de/",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "doseUsvH": 0.11
+   }
+  },
+  {
+   "id": "bfs-odl:zugspitze",
+   "domain": "radiation",
+   "name": "Zugspitze",
+   "lat": 47.421,
+   "lng": 10.985,
+   "country": "DE",
+   "source": "bfs-odl",
+   "license": "DL-DE->BY-2.0",
+   "officialUrl": "https://odlinfo.bfs.de/",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "doseUsvH": 0.199
+   }
+  },
+  {
+   "id": "bfs-odl:feldberg-schwarzwald",
+   "domain": "radiation",
+   "name": "Feldberg (Schwarzwald)",
+   "lat": 47.874,
+   "lng": 8.004,
+   "country": "DE",
+   "source": "bfs-odl",
+   "license": "DL-DE->BY-2.0",
+   "officialUrl": "https://odlinfo.bfs.de/",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "doseUsvH": 0.175
+   }
+  },
+  {
+   "id": "bfs-odl:brocken",
+   "domain": "radiation",
+   "name": "Brocken",
+   "lat": 51.8,
+   "lng": 10.618,
+   "country": "DE",
+   "source": "bfs-odl",
+   "license": "DL-DE->BY-2.0",
+   "officialUrl": "https://odlinfo.bfs.de/",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "doseUsvH": 0.126
+   }
+  },
+  {
+   "id": "bfs-odl:kiel",
+   "domain": "radiation",
+   "name": "Kiel",
+   "lat": 54.323,
+   "lng": 10.122,
+   "country": "DE",
+   "source": "bfs-odl",
+   "license": "DL-DE->BY-2.0",
+   "officialUrl": "https://odlinfo.bfs.de/",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "doseUsvH": 0.084
+   }
+  },
+  {
+   "id": "bfs-odl:rostock",
+   "domain": "radiation",
+   "name": "Rostock",
+   "lat": 54.092,
+   "lng": 12.099,
+   "country": "DE",
+   "source": "bfs-odl",
+   "license": "DL-DE->BY-2.0",
+   "officialUrl": "https://odlinfo.bfs.de/",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "doseUsvH": 0.079
+   }
+  },
+  {
+   "id": "bfs-odl:bremen",
+   "domain": "radiation",
+   "name": "Bremen",
+   "lat": 53.079,
+   "lng": 8.802,
+   "country": "DE",
+   "source": "bfs-odl",
+   "license": "DL-DE->BY-2.0",
+   "officialUrl": "https://odlinfo.bfs.de/",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "doseUsvH": 0.076
+   }
+  },
+  {
+   "id": "bfs-odl:freiburg",
+   "domain": "radiation",
+   "name": "Freiburg im Breisgau",
+   "lat": 47.999,
+   "lng": 7.842,
+   "country": "DE",
+   "source": "bfs-odl",
+   "license": "DL-DE->BY-2.0",
+   "officialUrl": "https://odlinfo.bfs.de/",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "doseUsvH": 0.137
+   }
+  },
+  {
+   "id": "bfs-odl:saarbruecken",
+   "domain": "radiation",
+   "name": "Saarbrücken",
+   "lat": 49.234,
+   "lng": 6.997,
+   "country": "DE",
+   "source": "bfs-odl",
+   "license": "DL-DE->BY-2.0",
+   "officialUrl": "https://odlinfo.bfs.de/",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "doseUsvH": 0.11
+   }
+  },
+  {
+   "id": "bfs-odl:erfurt",
+   "domain": "radiation",
+   "name": "Erfurt",
+   "lat": 50.978,
+   "lng": 11.029,
+   "country": "DE",
+   "source": "bfs-odl",
+   "license": "DL-DE->BY-2.0",
+   "officialUrl": "https://odlinfo.bfs.de/",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "doseUsvH": 0.1
+   }
+  },
+  {
+   "id": "bfs-odl:potsdam",
+   "domain": "radiation",
+   "name": "Potsdam",
+   "lat": 52.391,
+   "lng": 13.064,
+   "country": "DE",
+   "source": "bfs-odl",
+   "license": "DL-DE->BY-2.0",
+   "officialUrl": "https://odlinfo.bfs.de/",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "doseUsvH": 0.095
+   }
+  },
+  {
+   "id": "bfs-odl:passau",
+   "domain": "radiation",
+   "name": "Passau",
+   "lat": 48.575,
+   "lng": 13.464,
+   "country": "DE",
+   "source": "bfs-odl",
+   "license": "DL-DE->BY-2.0",
+   "officialUrl": "https://odlinfo.bfs.de/",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "doseUsvH": 0.139
+   }
+  },
+  {
+   "id": "bfs-odl:flensburg",
+   "domain": "radiation",
+   "name": "Flensburg",
+   "lat": 54.783,
+   "lng": 9.437,
+   "country": "DE",
+   "source": "bfs-odl",
+   "license": "DL-DE->BY-2.0",
+   "officialUrl": "https://odlinfo.bfs.de/",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "doseUsvH": 0.079
+   }
+  },
+  {
+   "id": "bfs-odl:garmisch-partenkirchen",
+   "domain": "radiation",
+   "name": "Garmisch-Partenkirchen",
+   "lat": 47.492,
+   "lng": 11.095,
+   "country": "DE",
+   "source": "bfs-odl",
+   "license": "DL-DE->BY-2.0",
+   "officialUrl": "https://odlinfo.bfs.de/",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "doseUsvH": 0.141
+   }
+  },
+  {
+   "id": "bfs-odl:fichtelberg",
+   "domain": "radiation",
+   "name": "Fichtelberg",
+   "lat": 50.428,
+   "lng": 12.954,
+   "country": "DE",
+   "source": "bfs-odl",
+   "license": "DL-DE->BY-2.0",
+   "officialUrl": "https://odlinfo.bfs.de/",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "doseUsvH": 0.165
+   }
+  },
+  {
+   "id": "bfs-odl:konstanz",
+   "domain": "radiation",
+   "name": "Konstanz",
+   "lat": 47.659,
+   "lng": 9.175,
+   "country": "DE",
+   "source": "bfs-odl",
+   "license": "DL-DE->BY-2.0",
+   "officialUrl": "https://odlinfo.bfs.de/",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "doseUsvH": 0.114
+   }
+  },
+  {
+   "id": "bfs-odl:trier",
+   "domain": "radiation",
+   "name": "Trier",
+   "lat": 49.75,
+   "lng": 6.637,
+   "country": "DE",
+   "source": "bfs-odl",
+   "license": "DL-DE->BY-2.0",
+   "officialUrl": "https://odlinfo.bfs.de/",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "doseUsvH": 0.113
+   }
+  },
+  {
+   "id": "bfs-odl:muenster",
+   "domain": "radiation",
+   "name": "Münster",
+   "lat": 51.961,
+   "lng": 7.626,
+   "country": "DE",
+   "source": "bfs-odl",
+   "license": "DL-DE->BY-2.0",
+   "officialUrl": "https://odlinfo.bfs.de/",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "doseUsvH": 0.084
+   }
+  },
+  {
+   "id": "bfs-odl:kassel",
+   "domain": "radiation",
+   "name": "Kassel",
+   "lat": 51.313,
+   "lng": 9.48,
+   "country": "DE",
+   "source": "bfs-odl",
+   "license": "DL-DE->BY-2.0",
+   "officialUrl": "https://odlinfo.bfs.de/",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "doseUsvH": 0.103
+   }
+  },
+  {
+   "id": "bfs-odl:wuerzburg",
+   "domain": "radiation",
+   "name": "Würzburg",
+   "lat": 49.791,
+   "lng": 9.953,
+   "country": "DE",
+   "source": "bfs-odl",
+   "license": "DL-DE->BY-2.0",
+   "officialUrl": "https://odlinfo.bfs.de/",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "doseUsvH": 0.1
+   }
+  },
+  {
+   "id": "bfs-odl:regensburg",
+   "domain": "radiation",
+   "name": "Regensburg",
+   "lat": 49.013,
+   "lng": 12.101,
+   "country": "DE",
+   "source": "bfs-odl",
+   "license": "DL-DE->BY-2.0",
+   "officialUrl": "https://odlinfo.bfs.de/",
+   "measuredAt": "2026-11-27T12:00:00Z",
+   "readings": {
+    "doseUsvH": 0.117
+   }
+  }
+ ]
+}

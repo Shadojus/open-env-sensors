@@ -1,0 +1,305 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { spawn, spawnSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import * as E from '../src/index.mjs';
+import { createApp, RateLimiter } from '../src/server.mjs';
+import { buildDb, buildManifest } from '../tools/build-data.mjs';
+
+const cli = fileURLToPath(new URL('../src/cli.mjs', import.meta.url));
+
+test('seed has ~90+ records across all 3 domains and 5 sources with valid coords & unique ids', () => {
+  const s = E.seedSensors();
+  assert.ok(s.length >= 90, `expected >=90 sensors, got ${s.length}`);
+  assert.equal(new Set(s.map((x) => x.id)).size, s.length);
+  for (const d of ['air', 'river', 'radiation']) {
+    assert.ok(s.some((x) => x.domain === d), `missing domain ${d}`);
+  }
+  for (const src of ['sensor-community', 'uba-air-de', 'pegelonline-wsv', 'usgs-water', 'bfs-odl']) {
+    assert.ok(s.some((x) => x.source === src), `missing source ${src}`);
+  }
+  for (const x of s) {
+    assert.ok(x.lat >= -90 && x.lat <= 90 && x.lng >= -180 && x.lng <= 180, x.id);
+    assert.ok(x.readings && typeof x.readings === 'object', x.id);
+    if (x.domain === 'air') assert.ok(Number.isInteger(x.aqi) && x.aqi >= 0, x.id);
+    if (x.domain === 'river') assert.ok(typeof x.readings.levelCm === 'number', x.id);
+    if (x.domain === 'radiation') assert.ok(typeof x.readings.doseUsvH === 'number' && x.readings.doseUsvH > 0, x.id);
+  }
+});
+
+test('SOURCES allowlist and HTTPS URL guard', () => {
+  assert.equal(E.SOURCES.sources.length, 5);
+  for (const u of Object.values(E.LIVE_URLS)) assert.ok(E.isAllowedUrl(u), u);
+  for (const bad of [
+    'http://www.pegelonline.wsv.de/webservices/rest-api/v2/stations.json',
+    'https://evil.example/data.json',
+    'https://user:pass@data.sensor.community/static/v2/data.json',
+    'https://data.sensor.community.evil.com/x',
+    'https://127.0.0.1/',
+    'not-a-url',
+  ]) {
+    assert.equal(E.isAllowedUrl(bad), false, bad);
+  }
+});
+
+test('US EPA 2024 AQI calculation across PM2.5, PM10, NO2, O3', () => {
+  assert.equal(E.computeAqi(null, null, null, null), null);
+  const g = E.computeAqi(9.0, 20, 10, 30);
+  assert.equal(g.aqi, 50);
+  assert.equal(g.category, 'Good');
+  assert.equal(g.dominant, 'pm25');
+
+  const m = E.computeAqi(35.4, 40, null, null);
+  assert.equal(m.aqi, 100);
+  assert.equal(m.category, 'Moderate');
+
+  const u = E.computeAqi(10, 200, 20, 40);
+  assert.equal(u.dominant, 'pm10');
+  assert.ok(u.aqi > 100 && u.aqi <= 150);
+  assert.equal(u.category, 'Unhealthy for Sensitive Groups');
+
+  const extreme = E.computeAqi(500, null, null, null);
+  assert.equal(extreme.aqi, 500);
+  assert.equal(extreme.category, 'Hazardous');
+});
+
+test('Upstream parsers: Pegelonline, Sensor.Community, USGS Water, BfS ODL', () => {
+  const pegel = E.parsePegelonline([
+    {
+      uuid: 'u-1',
+      shortname: 'KOELN',
+      longname: 'KÖLN',
+      km: 688,
+      latitude: 50.937,
+      longitude: 6.963,
+      water: { shortname: 'RHEIN', longname: 'RHEIN' },
+      timeseries: [
+        { shortname: 'W', unit: 'cm', currentMeasurement: { timestamp: '2026-11-28T10:00:00+01:00', value: 312.4 } },
+        { shortname: 'Q', unit: 'm³/s', currentMeasurement: { timestamp: '2026-11-28T10:00:00+01:00', value: 1640.5 } },
+      ],
+    },
+    { uuid: 'no-coords', shortname: 'BAD' },
+  ]);
+  assert.equal(pegel.length, 1);
+  assert.equal(pegel[0].id, 'pegelonline-wsv:koeln');
+  assert.equal(pegel[0].readings.levelCm, 312.4);
+  assert.equal(pegel[0].readings.dischargeM3s, 1640.5);
+
+  const sc = E.parseSensorCommunity([
+    {
+      id: 1,
+      timestamp: '2026-11-28 10:00:00',
+      location: { id: 10, latitude: '52.520', longitude: '13.405', country: 'DE', indoor: 0 },
+      sensor: { id: 999, sensor_type: { name: 'SDS011' } },
+      sensordatavalues: [
+        { value_type: 'P1', value: '22.4' },
+        { value_type: 'P2', value: '11.2' },
+      ],
+    },
+    {
+      id: 2,
+      location: { id: 11, latitude: '52.52', longitude: '13.40', indoor: 1 },
+      sensordatavalues: [{ value_type: 'P2', value: '50.0' }],
+    },
+  ]);
+  assert.equal(sc.length, 1);
+  assert.equal(sc[0].id, 'sensor-community:999');
+  assert.equal(sc[0].readings.pm25, 11.2);
+  assert.equal(sc[0].readings.pm10, 22.4);
+  assert.ok(sc[0].aqi > 50);
+
+  const usgs = E.parseUsgsWater({
+    value: {
+      timeSeries: [
+        {
+          sourceInfo: {
+            siteName: 'Potomac River near Wash, DC',
+            siteCode: [{ value: '01646500' }],
+            geoLocation: { geogLocation: { latitude: 38.9498, longitude: -77.1276 } },
+          },
+          variable: { variableCode: [{ value: '00065' }] },
+          values: [{ value: [{ value: '10.0', dateTime: '2026-11-28T10:00:00Z' }] }],
+        },
+        {
+          sourceInfo: {
+            siteName: 'Potomac River near Wash, DC',
+            siteCode: [{ value: '01646500' }],
+            geoLocation: { geogLocation: { latitude: 38.9498, longitude: -77.1276 } },
+          },
+          variable: { variableCode: [{ value: '00060' }] },
+          values: [{ value: [{ value: '1000', dateTime: '2026-11-28T10:00:00Z' }] }],
+        },
+      ],
+    },
+  });
+  assert.equal(usgs.length, 1);
+  assert.equal(usgs[0].id, 'usgs-water:01646500');
+  assert.equal(usgs[0].readings.levelCm, 304.8);
+  assert.equal(usgs[0].readings.dischargeM3s, 28.32);
+
+  const odl = E.parseBfsOdl({
+    features: [
+      {
+        id: 'f1',
+        geometry: { coordinates: [13.405, 52.52] },
+        properties: { name: 'Berlin', value: 0.094, end_measure: '2026-11-28T10:00:00Z' },
+      },
+    ],
+  });
+  assert.equal(odl.length, 1);
+  assert.equal(odl[0].id, 'bfs-odl:berlin');
+  assert.equal(odl[0].readings.doseUsvH, 0.094);
+});
+
+test('fetchAllowed blocks non-allowlisted URLs and sensorsNear supports mock live fetchImpl', async () => {
+  await assert.rejects(E.fetchAllowed('https://evil.example/'), /Blocked/);
+  const fetchImpl = async (url) => {
+    if (url.includes('pegelonline')) {
+      return {
+        ok: true,
+        json: async () => [
+          {
+            uuid: 'u1',
+            shortname: 'BERLIN-LIVE',
+            latitude: 52.52,
+            longitude: 13.405,
+            timeseries: [{ shortname: 'W', currentMeasurement: { value: 199, timestamp: '2026-11-28T10:00:00Z' } }],
+          },
+        ],
+      };
+    }
+    return { ok: false, status: 503 };
+  };
+  const liveRivers = await E.sensorsNear(52.52, 13.405, { domain: 'river', radiusKm: 20, live: true, fetchImpl });
+  assert.equal(liveRivers.length, 1);
+  assert.equal(liveRivers[0].id, 'pegelonline-wsv:berlin-live');
+  assert.equal(liveRivers[0].readings.levelCm, 199);
+});
+
+test('createEnvSensors SQLite store, buildDb, and buildManifest', async () => {
+  const store = E.createEnvSensors({ dbPath: ':memory:' });
+  try {
+    const berlin = store.getSensor('uba-air-de:berlin-mitte');
+    assert.ok(berlin);
+    assert.equal(berlin.domain, 'air');
+    const near = await store.sensorsNear(52.52, 13.405, { radiusKm: 30, limit: 10 });
+    assert.ok(near.length >= 3);
+    assert.ok(near[0].distanceKm <= near[1].distanceKm);
+  } finally {
+    store.close();
+  }
+  const db = buildDb(':memory:');
+  assert.equal(db.prepare('SELECT COUNT(*) AS c FROM sensors').get().c, E.seedSensors().length);
+  db.close();
+  const manifest = buildManifest();
+  assert.equal(manifest.sensorCount, E.seedSensors().length);
+  assert.ok(existsSync(new URL('../data/.manifest.json', import.meta.url)));
+});
+
+test('RateLimiter groups IPv6 by /64', () => {
+  assert.equal(RateLimiter.key('2001:db8:1:2:aaaa::1'), RateLimiter.key('2001:db8:1:2:bbbb:0:0:9'));
+  assert.notEqual(RateLimiter.key('2001:db8:1:3::1'), RateLimiter.key('2001:db8:1:2::1'));
+  assert.equal(RateLimiter.key('::ffff:1.2.3.4'), '1.2.3.4');
+});
+
+test('HTTP server: OpenAPI 3.1.0, domain near endpoints, ETag 304, 404, 429', async () => {
+  const app = createApp({ limiter: new RateLimiter({ limit: 1000 }) });
+  await new Promise((r) => app.listen(0, '127.0.0.1', r));
+  const base = `http://127.0.0.1:${app.address().port}`;
+  try {
+    const spec = await (await fetch(`${base}/openapi.json`)).json();
+    assert.equal(spec.openapi, '3.1.0');
+    for (const p of ['/health', '/openapi.json', '/v1/sources', '/v1/sensors', '/v1/sensors/near', '/v1/air/near', '/v1/rivers/near', '/v1/radiation/near', '/v1/sensors/{id}']) {
+      assert.ok(spec.paths[p], `missing path ${p}`);
+    }
+
+    const r1 = await fetch(`${base}/v1/air/near?lat=52.52&lng=13.405&radiusKm=50`);
+    assert.equal(r1.status, 200);
+    assert.equal(r1.headers.get('access-control-allow-origin'), '*');
+    const etag = r1.headers.get('etag');
+    assert.ok(etag);
+    const body1 = await r1.json();
+    assert.ok(body1.count >= 2 && body1.sensors.every((s) => s.domain === 'air'));
+
+    const r304 = await fetch(`${base}/v1/air/near?lat=52.52&lng=13.405&radiusKm=50`, { headers: { 'if-none-match': etag } });
+    assert.equal(r304.status, 304);
+
+    const riv = await (await fetch(`${base}/v1/rivers/near?lat=50.937&lng=6.963&radiusKm=50`)).json();
+    assert.ok(riv.count >= 1 && riv.sensors.every((s) => s.domain === 'river'));
+
+    const rad = await (await fetch(`${base}/v1/radiation/near?lat=52.52&lng=13.405&radiusKm=50`)).json();
+    assert.ok(rad.count >= 1 && rad.sensors.every((s) => s.domain === 'radiation'));
+
+    assert.equal((await fetch(`${base}/v1/sensors/near`)).status, 400);
+    assert.equal((await fetch(`${base}/v1/sensors/${encodeURIComponent('pegelonline-wsv:koeln')}`)).status, 200);
+    assert.equal((await fetch(`${base}/v1/sensors/does-not-exist`)).status, 404);
+    assert.equal((await fetch(`${base}/health`, { method: 'POST' })).status, 405);
+  } finally {
+    app.close();
+  }
+
+  const app2 = createApp({ limiter: new RateLimiter({ limit: 1 }) });
+  await new Promise((r) => app2.listen(0, '127.0.0.1', r));
+  try {
+    const u = `http://127.0.0.1:${app2.address().port}/health`;
+    assert.equal((await fetch(u)).status, 200);
+    assert.equal((await fetch(u)).status, 429);
+  } finally {
+    app2.close();
+  }
+});
+
+test('CLI commands', () => {
+  const near = spawnSync(process.execPath, [cli, 'near', '52.52', '13.405', '--domain', 'air', '--json'], { encoding: 'utf8' });
+  assert.equal(near.status, 0);
+  const list = JSON.parse(near.stdout);
+  assert.ok(list.length >= 2 && list.every((s) => s.domain === 'air'));
+
+  const aqi = spawnSync(process.execPath, [cli, 'aqi', '--pm25', '12.5', '--pm10', '30'], { encoding: 'utf8' });
+  assert.equal(aqi.status, 0);
+  assert.ok(JSON.parse(aqi.stdout).aqi > 50);
+
+  assert.equal(spawnSync(process.execPath, [cli, 'unknown-cmd'], { encoding: 'utf8' }).status, 2);
+});
+
+test('MCP stdio JSON-RPC 2.0 (2024-11-05) all 5 required tools', async () => {
+  const child = spawn(process.execPath, [cli, '--mcp'], { stdio: ['pipe', 'pipe', 'inherit'] });
+  const lines = [];
+  let buf = '';
+  child.stdout.on('data', (d) => {
+    buf += d;
+    let i;
+    while ((i = buf.indexOf('\n')) >= 0) {
+      lines.push(JSON.parse(buf.slice(0, i)));
+      buf = buf.slice(i + 1);
+    }
+  });
+  const send = (o) => child.stdin.write(JSON.stringify(o) + '\n');
+  send({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2024-11-05', capabilities: {}, clientInfo: { name: 't', version: '1.0' } } });
+  send({ jsonrpc: '2.0', method: 'notifications/initialized' });
+  send({ jsonrpc: '2.0', id: 2, method: 'tools/list' });
+  send({ jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'find_env_sensors_near', arguments: { lat: 52.52, lng: 13.405, radiusKm: 30 } } });
+  send({ jsonrpc: '2.0', id: 4, method: 'tools/call', params: { name: 'query_air_quality', arguments: { lat: 52.52, lng: 13.405, radiusKm: 30 } } });
+  send({ jsonrpc: '2.0', id: 5, method: 'tools/call', params: { name: 'query_river_levels', arguments: { lat: 50.937, lng: 6.963, radiusKm: 30 } } });
+  send({ jsonrpc: '2.0', id: 6, method: 'tools/call', params: { name: 'query_ambient_radiation', arguments: { lat: 52.52, lng: 13.405, radiusKm: 30 } } });
+  send({ jsonrpc: '2.0', id: 7, method: 'tools/call', params: { name: 'list_env_sources', arguments: {} } });
+  send({ jsonrpc: '2.0', id: 8, method: 'unknown/method' });
+
+  const deadline = Date.now() + 8000;
+  while (lines.length < 8 && Date.now() < deadline) await new Promise((r) => setTimeout(r, 25));
+  child.kill();
+
+  const by = Object.fromEntries(lines.map((l) => [l.id, l]));
+  assert.equal(by[1].result.protocolVersion, '2024-11-05');
+  const toolNames = by[2].result.tools.map((t) => t.name);
+  for (const reqTool of ['find_env_sensors_near', 'query_air_quality', 'query_river_levels', 'query_ambient_radiation', 'list_env_sources']) {
+    assert.ok(toolNames.includes(reqTool), `missing tool ${reqTool}`);
+  }
+  assert.ok(JSON.parse(by[3].result.content[0].text).count >= 3);
+  assert.ok(JSON.parse(by[4].result.content[0].text).sensors.every((s) => s.domain === 'air'));
+  assert.ok(JSON.parse(by[5].result.content[0].text).sensors.every((s) => s.domain === 'river'));
+  assert.ok(JSON.parse(by[6].result.content[0].text).sensors.every((s) => s.domain === 'radiation'));
+  assert.equal(JSON.parse(by[7].result.content[0].text).sources.length, 5);
+  assert.equal(by[8].error.code, -32601);
+});
