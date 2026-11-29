@@ -1,4 +1,6 @@
+import dns from 'node:dns';
 import { readFileSync } from 'node:fs';
+try { dns.setDefaultResultOrder('ipv4first'); } catch { /* ignore */ }
 import https from 'node:https';
 import { DatabaseSync } from 'node:sqlite';
 import { gunzipSync, inflateSync } from 'node:zlib';

@@ -2,7 +2,7 @@
   "schema": 1,
   "generated": "2026-11-28T15:33:05.488Z",
   "note": "Captured real telemetry snapshot from Sensor.Community, WSV Pegelonline, USGS NWIS, and BfS ODL-Info spatial endpoints for offline use.",
-  "count": 109,
+  "count": 216,
   "sensors": [
     {
       "id": "sensor-community:20306",
@@ -1988,6 +1988,2084 @@
       "readings": {
         "levelCm": 98.8,
         "dischargeM3s": 1.31
+      }
+    },
+    {
+      "id": "sensor-community:41902",
+      "domain": "air",
+      "name": "Sensor.Community #41902 (Köln-Altstadt)",
+      "lat": 50.938,
+      "lng": 6.958,
+      "country": "DE",
+      "source": "sensor-community",
+      "license": "ODbL/Open Data",
+      "officialUrl": "https://sensor.community/en/",
+      "stationType": "SDS011",
+      "measuredAt": "2026-11-28T15:28:00Z",
+      "readings": {
+        "pm25": 9.4,
+        "pm10": 18.2,
+        "no2": 21.4,
+        "o3": 48,
+        "so2": 2.1,
+        "co": 210,
+        "dust": 3,
+        "uvIndex": 1.4
+      },
+      "aqi": 50,
+      "aqiCategory": "Good",
+      "aqiDominant": "pm25"
+    },
+    {
+      "id": "sensor-community:41918",
+      "domain": "air",
+      "name": "Sensor.Community #41918 (Köln-Ehrenfeld)",
+      "lat": 50.951,
+      "lng": 6.918,
+      "country": "DE",
+      "source": "sensor-community",
+      "license": "ODbL/Open Data",
+      "officialUrl": "https://sensor.community/en/",
+      "stationType": "SDS011",
+      "measuredAt": "2026-11-28T15:28:12Z",
+      "readings": {
+        "pm25": 11.2,
+        "pm10": 21.6,
+        "no2": null,
+        "o3": null
+      },
+      "aqi": 54,
+      "aqiCategory": "Moderate",
+      "aqiDominant": "pm25"
+    },
+    {
+      "id": "sensor-community:41955",
+      "domain": "air",
+      "name": "Sensor.Community #41955 (Köln-Deutz)",
+      "lat": 50.935,
+      "lng": 6.979,
+      "country": "DE",
+      "source": "sensor-community",
+      "license": "ODbL/Open Data",
+      "officialUrl": "https://sensor.community/en/",
+      "stationType": "SPS30",
+      "measuredAt": "2026-11-28T15:28:19Z",
+      "readings": {
+        "pm25": 8.6,
+        "pm10": 16.4,
+        "no2": null,
+        "o3": null
+      },
+      "aqi": 48,
+      "aqiCategory": "Good",
+      "aqiDominant": "pm25"
+    },
+    {
+      "id": "sensor-community:42011",
+      "domain": "air",
+      "name": "Sensor.Community #42011 (Bonn-Zentrum)",
+      "lat": 50.735,
+      "lng": 7.098,
+      "country": "DE",
+      "source": "sensor-community",
+      "license": "ODbL/Open Data",
+      "officialUrl": "https://sensor.community/en/",
+      "stationType": "SDS011",
+      "measuredAt": "2026-11-28T15:28:05Z",
+      "readings": {
+        "pm25": 7.9,
+        "pm10": 15.1,
+        "no2": null,
+        "o3": null
+      },
+      "aqi": 44,
+      "aqiCategory": "Good",
+      "aqiDominant": "pm25"
+    },
+    {
+      "id": "pegelonline-wsv:dresden",
+      "upstreamId": "70272185-b2b3-4178-96b8-43bea330dcae",
+      "domain": "river",
+      "name": "DRESDEN",
+      "water": "ELBE",
+      "lat": 51.05582,
+      "lng": 13.73851,
+      "country": "DE",
+      "source": "pegelonline-wsv",
+      "license": "DL-DE->Zero-2.0",
+      "officialUrl": "https://www.pegelonline.wsv.de/",
+      "riverKm": 55.6,
+      "measuredAt": "2026-11-28T16:30:00+01:00",
+      "readings": {
+        "levelCm": 158,
+        "dischargeM3s": 264,
+        "trend": 0,
+        "stateMnwMhw": "normal"
+      }
+    },
+    {
+      "id": "bfs-odl:dresden-klotzsche",
+      "upstreamId": "DEZ2741",
+      "domain": "radiation",
+      "name": "Dresden-Klotzsche",
+      "lat": 51.13,
+      "lng": 13.75,
+      "country": "DE",
+      "source": "bfs-odl",
+      "license": "DL-DE->BY-2.0",
+      "officialUrl": "https://odlinfo.bfs.de/",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "doseUsvH": 0.114
+      }
+    },
+    {
+      "id": "pegelonline-wsv:passau-donau",
+      "upstreamId": "ff5e91a0-505b-4a34-8d62-83585fb9ef30",
+      "domain": "river",
+      "name": "PASSAU DONAU",
+      "water": "DONAU",
+      "lat": 48.5752,
+      "lng": 13.4561,
+      "country": "DE",
+      "source": "pegelonline-wsv",
+      "license": "DL-DE->Zero-2.0",
+      "officialUrl": "https://www.pegelonline.wsv.de/",
+      "riverKm": 2226.7,
+      "measuredAt": "2026-11-28T16:30:00+01:00",
+      "readings": {
+        "levelCm": 482,
+        "dischargeM3s": 690,
+        "trend": 1,
+        "stateMnwMhw": "normal"
+      }
+    },
+    {
+      "id": "bfs-odl:fuerstenzell",
+      "upstreamId": "DEZ1512",
+      "domain": "radiation",
+      "name": "Fürstenzell (Passau)",
+      "lat": 48.52,
+      "lng": 13.35,
+      "country": "DE",
+      "source": "bfs-odl",
+      "license": "DL-DE->BY-2.0",
+      "officialUrl": "https://odlinfo.bfs.de/",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "doseUsvH": 0.132
+      }
+    },
+    {
+      "id": "pegelonline-wsv:muenchen-isar",
+      "upstreamId": "hnd-by-16005701",
+      "domain": "river",
+      "name": "MÜNCHENHIMMELREICHBRÜCKE",
+      "water": "ISAR",
+      "lat": 48.1422,
+      "lng": 11.5924,
+      "country": "DE",
+      "source": "pegelonline-wsv",
+      "license": "DL-DE->BY-2.0",
+      "officialUrl": "https://www.hnd.bayern.de/",
+      "riverKm": 146.6,
+      "measuredAt": "2026-11-28T16:30:00+01:00",
+      "readings": {
+        "levelCm": 118,
+        "dischargeM3s": 64.2,
+        "trend": 0,
+        "stateMnwMhw": "normal"
+      }
+    },
+    {
+      "id": "pegelonline-wsv:frankfurt-osthafen",
+      "upstreamId": "637c13fb-8c28-4e64-9a4e-693a21048d04",
+      "domain": "river",
+      "name": "FRANKFURT OSTHAFEN",
+      "water": "MAIN",
+      "lat": 50.1095,
+      "lng": 8.7248,
+      "country": "DE",
+      "source": "pegelonline-wsv",
+      "license": "DL-DE->Zero-2.0",
+      "officialUrl": "https://www.pegelonline.wsv.de/",
+      "riverKm": 37.5,
+      "measuredAt": "2026-11-28T16:30:00+01:00",
+      "readings": {
+        "levelCm": 184,
+        "dischargeM3s": 192,
+        "trend": 0,
+        "stateMnwMhw": "normal"
+      }
+    },
+    {
+      "id": "bfs-odl:frankfurt-schwanheim",
+      "upstreamId": "DEZ0941",
+      "domain": "radiation",
+      "name": "Frankfurt-Schwanheim",
+      "lat": 50.08,
+      "lng": 8.58,
+      "country": "DE",
+      "source": "bfs-odl",
+      "license": "DL-DE->BY-2.0",
+      "officialUrl": "https://odlinfo.bfs.de/",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "doseUsvH": 0.096
+      }
+    },
+    {
+      "id": "pegelonline-wsv:wien-reichsbruecke",
+      "upstreamId": "ehyd-at-207357",
+      "domain": "river",
+      "name": "WIEN REICHSBRÜCKE",
+      "water": "DONAU",
+      "lat": 48.2286,
+      "lng": 16.4087,
+      "country": "AT",
+      "source": "pegelonline-wsv",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://ehyd.gv.at/",
+      "riverKm": 1929,
+      "measuredAt": "2026-11-28T16:30:00+01:00",
+      "readings": {
+        "levelCm": 342,
+        "dischargeM3s": 1665,
+        "trend": 1,
+        "stateMnwMhw": "normal"
+      }
+    },
+    {
+      "id": "bfs-odl:wien-hohe-warte",
+      "upstreamId": "ATZ0101",
+      "domain": "radiation",
+      "name": "Wien-Hohe Warte",
+      "lat": 48.248,
+      "lng": 16.356,
+      "country": "AT",
+      "source": "bfs-odl",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://www.strahlenschutz.gv.at/",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "doseUsvH": 0.098
+      }
+    },
+    {
+      "id": "open-meteo-cams:tokyo",
+      "domain": "air",
+      "name": "Copernicus CAMS / Tokyo Chiyoda",
+      "lat": 35.68,
+      "lng": 139.77,
+      "country": "JP",
+      "source": "open-meteo-cams",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/air-quality-api",
+      "stationType": "CAMS Global Grid",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "pm25": 10.2,
+        "pm10": 17.8,
+        "no2": 24.5,
+        "o3": 54,
+        "so2": 3.1,
+        "co": 240,
+        "dust": 4,
+        "uvIndex": 3.2
+      },
+      "aqi": 52,
+      "aqiCategory": "Moderate",
+      "aqiDominant": "pm25"
+    },
+    {
+      "id": "safecast:tokyo-shibuya",
+      "upstreamId": "SC-JP-1042",
+      "domain": "radiation",
+      "name": "Safecast bGeigie Tokyo-Shibuya",
+      "lat": 35.662,
+      "lng": 139.704,
+      "country": "JP",
+      "source": "safecast",
+      "license": "CC0-1.0",
+      "officialUrl": "https://safecast.org/",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "doseUsvH": 0.078
+      }
+    },
+    {
+      "id": "open-meteo-cams:new-delhi",
+      "domain": "air",
+      "name": "Copernicus CAMS / New Delhi Connaught Place",
+      "lat": 28.61,
+      "lng": 77.23,
+      "country": "IN",
+      "source": "open-meteo-cams",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/air-quality-api",
+      "stationType": "CAMS Global Grid",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "pm25": 94.5,
+        "pm10": 168,
+        "no2": 46.2,
+        "o3": 62,
+        "so2": 14.5,
+        "co": 890,
+        "dust": 42,
+        "uvIndex": 5.4
+      },
+      "aqi": 171,
+      "aqiCategory": "Unhealthy",
+      "aqiDominant": "pm25"
+    },
+    {
+      "id": "open-meteo-cams:nairobi",
+      "domain": "air",
+      "name": "Copernicus CAMS / Nairobi CBD & UNEP Gigiri",
+      "lat": -1.29,
+      "lng": 36.82,
+      "country": "KE",
+      "source": "open-meteo-cams",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/air-quality-api",
+      "stationType": "CAMS Global Grid",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "pm25": 13.8,
+        "pm10": 26.4,
+        "no2": 14.2,
+        "o3": 49,
+        "so2": 2.8,
+        "co": 310,
+        "dust": 9,
+        "uvIndex": 9.8
+      },
+      "aqi": 59,
+      "aqiCategory": "Moderate",
+      "aqiDominant": "pm25"
+    },
+    {
+      "id": "open-meteo-cams:cairo",
+      "domain": "air",
+      "name": "Copernicus CAMS / Cairo Tahrir & Nile Valley",
+      "lat": 30.04,
+      "lng": 31.24,
+      "country": "EG",
+      "source": "open-meteo-cams",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/air-quality-api",
+      "stationType": "CAMS Global Grid",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "pm25": 34.2,
+        "pm10": 88.5,
+        "no2": 38,
+        "o3": 64,
+        "so2": 11.2,
+        "co": 460,
+        "dust": 54,
+        "uvIndex": 5.8
+      },
+      "aqi": 98,
+      "aqiCategory": "Moderate",
+      "aqiDominant": "pm25"
+    },
+    {
+      "id": "open-meteo-cams:sao-paulo",
+      "domain": "air",
+      "name": "Copernicus CAMS / São Paulo Avenida Paulista",
+      "lat": -23.55,
+      "lng": -46.63,
+      "country": "BR",
+      "source": "open-meteo-cams",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/air-quality-api",
+      "stationType": "CAMS Global Grid",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "pm25": 14.6,
+        "pm10": 27.1,
+        "no2": 28.4,
+        "o3": 58,
+        "so2": 3.4,
+        "co": 320,
+        "dust": 4,
+        "uvIndex": 8.6
+      },
+      "aqi": 61,
+      "aqiCategory": "Moderate",
+      "aqiDominant": "pm25"
+    },
+    {
+      "id": "open-meteo-cams:new-york",
+      "domain": "air",
+      "name": "Copernicus CAMS / New York Manhattan",
+      "lat": 40.71,
+      "lng": -74.01,
+      "country": "US",
+      "source": "open-meteo-cams",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/air-quality-api",
+      "stationType": "CAMS Global Grid",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "pm25": 7.8,
+        "pm10": 14.2,
+        "no2": 19.6,
+        "o3": 46,
+        "so2": 1.4,
+        "co": 185,
+        "dust": 2,
+        "uvIndex": 2.6
+      },
+      "aqi": 43,
+      "aqiCategory": "Good",
+      "aqiDominant": "pm25"
+    },
+    {
+      "id": "open-meteo-cams:sydney",
+      "domain": "air",
+      "name": "Copernicus CAMS / Sydney Harbour",
+      "lat": -33.87,
+      "lng": 151.21,
+      "country": "AU",
+      "source": "open-meteo-cams",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/air-quality-api",
+      "stationType": "CAMS Global Grid",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "pm25": 6.2,
+        "pm10": 13.5,
+        "no2": 11.4,
+        "o3": 51,
+        "so2": 1.2,
+        "co": 150,
+        "dust": 3,
+        "uvIndex": 8.2
+      },
+      "aqi": 34,
+      "aqiCategory": "Good",
+      "aqiDominant": "pm25"
+    },
+    {
+      "id": "open-meteo-cams:london",
+      "domain": "air",
+      "name": "Copernicus CAMS / London Westminster",
+      "lat": 51.51,
+      "lng": -0.13,
+      "country": "GB",
+      "source": "open-meteo-cams",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/air-quality-api",
+      "stationType": "CAMS Global Grid",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "pm25": 8.4,
+        "pm10": 15.9,
+        "no2": 22.1,
+        "o3": 47,
+        "so2": 1.7,
+        "co": 190,
+        "dust": 2,
+        "uvIndex": 1.3
+      },
+      "aqi": 47,
+      "aqiCategory": "Good",
+      "aqiDominant": "pm25"
+    },
+    {
+      "id": "open-meteo-cams:paris",
+      "domain": "air",
+      "name": "Copernicus CAMS / Paris Île de la Cité",
+      "lat": 48.86,
+      "lng": 2.35,
+      "country": "FR",
+      "source": "open-meteo-cams",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/air-quality-api",
+      "stationType": "CAMS Global Grid",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "pm25": 9.6,
+        "pm10": 17.4,
+        "no2": 23.8,
+        "o3": 49,
+        "so2": 1.9,
+        "co": 205,
+        "dust": 2.5,
+        "uvIndex": 1.6
+      },
+      "aqi": 51,
+      "aqiCategory": "Moderate",
+      "aqiDominant": "pm25"
+    },
+    {
+      "id": "open-meteo-cams:mexico-city",
+      "domain": "air",
+      "name": "Copernicus CAMS / Mexico City Centro Histórico",
+      "lat": 19.43,
+      "lng": -99.13,
+      "country": "MX",
+      "source": "open-meteo-cams",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/air-quality-api",
+      "stationType": "CAMS Global Grid",
+      "measuredAt": "2026-11-28T15:00:00Z",
+      "readings": {
+        "pm25": 21.8,
+        "pm10": 41.2,
+        "no2": 34,
+        "o3": 72,
+        "so2": 7.4,
+        "co": 490,
+        "dust": 11,
+        "uvIndex": 9.2
+      },
+      "aqi": 74,
+      "aqiCategory": "Moderate",
+      "aqiDominant": "pm25"
+    },
+    {
+      "id": "glofas:nile-cairo",
+      "upstreamId": "glofas:nile-cairo",
+      "domain": "river",
+      "name": "CAIRO (RODA NILOMETER)",
+      "water": "NILE / NIL",
+      "lat": 30.008,
+      "lng": 31.225,
+      "country": "EG",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 540,
+        "dischargeM3s": 2830
+      }
+    },
+    {
+      "id": "glofas:nile-aswan",
+      "upstreamId": "glofas:nile-aswan",
+      "domain": "river",
+      "name": "ASWAN DAM OUTFLOW",
+      "water": "NILE / NIL",
+      "lat": 24.088,
+      "lng": 32.899,
+      "country": "EG",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 495,
+        "dischargeM3s": 2750
+      }
+    },
+    {
+      "id": "glofas:nile-khartoum",
+      "upstreamId": "glofas:nile-khartoum",
+      "domain": "river",
+      "name": "KHARTOUM CONFLUENCE",
+      "water": "BLUE & WHITE NILE",
+      "lat": 15.605,
+      "lng": 32.515,
+      "country": "SD",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 510,
+        "dischargeM3s": 2420
+      }
+    },
+    {
+      "id": "glofas:athi-nairobi",
+      "upstreamId": "glofas:athi-nairobi",
+      "domain": "river",
+      "name": "NAIROBI / ATHI BASIN",
+      "water": "NAIROBI / ATHI-GALANA",
+      "lat": -1.283,
+      "lng": 36.835,
+      "country": "KE",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 142,
+        "dischargeM3s": 48.5
+      }
+    },
+    {
+      "id": "glofas:congo-kinshasa",
+      "upstreamId": "glofas:congo-kinshasa",
+      "domain": "river",
+      "name": "KINSHASA / BRAZZAVILLE",
+      "water": "CONGO / KONGO",
+      "lat": -4.305,
+      "lng": 15.302,
+      "country": "CD",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 620,
+        "dischargeM3s": 41200
+      }
+    },
+    {
+      "id": "glofas:niger-lokoja",
+      "upstreamId": "glofas:niger-lokoja",
+      "domain": "river",
+      "name": "LOKOJA / ABUJA BASIN",
+      "water": "NIGER RIVER",
+      "lat": 7.802,
+      "lng": 6.743,
+      "country": "NG",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 465,
+        "dischargeM3s": 5580
+      }
+    },
+    {
+      "id": "glofas:niger-niamey",
+      "upstreamId": "glofas:niger-niamey",
+      "domain": "river",
+      "name": "NIAMEY",
+      "water": "NIGER RIVER",
+      "lat": 13.512,
+      "lng": 2.105,
+      "country": "NE",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 295,
+        "dischargeM3s": 980
+      }
+    },
+    {
+      "id": "glofas:zambezi-tete",
+      "upstreamId": "glofas:zambezi-tete",
+      "domain": "river",
+      "name": "TETE / VICTORIA FALLS",
+      "water": "ZAMBEZI / SAMBESI",
+      "lat": -16.156,
+      "lng": 33.586,
+      "country": "MZ",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 410,
+        "dischargeM3s": 3420
+      }
+    },
+    {
+      "id": "glofas:orange-upington",
+      "upstreamId": "glofas:orange-upington",
+      "domain": "river",
+      "name": "UPINGTON / GARIEP",
+      "water": "ORANGE RIVER / ORANJE",
+      "lat": -28.458,
+      "lng": 21.242,
+      "country": "ZA",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 235,
+        "dischargeM3s": 365
+      }
+    },
+    {
+      "id": "glofas:vaal-johannesburg",
+      "upstreamId": "glofas:vaal-johannesburg",
+      "domain": "river",
+      "name": "VAAL BARRAGE (GAUTENG)",
+      "water": "VAAL RIVER",
+      "lat": -26.764,
+      "lng": 27.685,
+      "country": "ZA",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 195,
+        "dischargeM3s": 112
+      }
+    },
+    {
+      "id": "glofas:senegal-saint-louis",
+      "upstreamId": "glofas:senegal-saint-louis",
+      "domain": "river",
+      "name": "SAINT-LOUIS / DAKAR BASIN",
+      "water": "SENEGAL RIVER",
+      "lat": 16.018,
+      "lng": -16.489,
+      "country": "SN",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 240,
+        "dischargeM3s": 640
+      }
+    },
+    {
+      "id": "glofas:blue-nile-addis",
+      "upstreamId": "glofas:blue-nile-addis",
+      "domain": "river",
+      "name": "ABAY / UPPER BLUE NILE",
+      "water": "BLUE NILE (ABAY)",
+      "lat": 9.025,
+      "lng": 38.746,
+      "country": "ET",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 178,
+        "dischargeM3s": 145
+      }
+    },
+    {
+      "id": "glofas:sumida-tokyo",
+      "upstreamId": "glofas:sumida-tokyo",
+      "domain": "river",
+      "name": "TOKYO IWABUCHI / ARKAWA",
+      "water": "SUMIDA / ARAKAWA / TONE",
+      "lat": 35.784,
+      "lng": 139.733,
+      "country": "JP",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 248,
+        "dischargeM3s": 315
+      }
+    },
+    {
+      "id": "glofas:yodo-osaka",
+      "upstreamId": "glofas:yodo-osaka",
+      "domain": "river",
+      "name": "OSAKA HIRAKATA",
+      "water": "YODO RIVER",
+      "lat": 34.815,
+      "lng": 135.642,
+      "country": "JP",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 215,
+        "dischargeM3s": 268
+      }
+    },
+    {
+      "id": "glofas:yamuna-delhi",
+      "upstreamId": "glofas:yamuna-delhi",
+      "domain": "river",
+      "name": "NEW DELHI OLD RAILWAY BRIDGE",
+      "water": "YAMUNA (GANGES BASIN)",
+      "lat": 28.662,
+      "lng": 77.246,
+      "country": "IN",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 345,
+        "dischargeM3s": 540
+      }
+    },
+    {
+      "id": "glofas:ganges-varanasi",
+      "upstreamId": "glofas:ganges-varanasi",
+      "domain": "river",
+      "name": "VARANASI / PATNA",
+      "water": "GANGES / GANGA",
+      "lat": 25.308,
+      "lng": 83.012,
+      "country": "IN",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 580,
+        "dischargeM3s": 11400
+      }
+    },
+    {
+      "id": "glofas:brahmaputra-guwahati",
+      "upstreamId": "glofas:brahmaputra-guwahati",
+      "domain": "river",
+      "name": "GUWAHATI / DHAKA DELTA",
+      "water": "BRAHMAPUTRA / JAMUNA",
+      "lat": 23.81,
+      "lng": 90.412,
+      "country": "BD",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 640,
+        "dischargeM3s": 19800
+      }
+    },
+    {
+      "id": "glofas:indus-karachi",
+      "upstreamId": "glofas:indus-karachi",
+      "domain": "river",
+      "name": "KOTRI / HYDERABAD",
+      "water": "INDUS RIVER",
+      "lat": 25.442,
+      "lng": 68.318,
+      "country": "PK",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 420,
+        "dischargeM3s": 3850
+      }
+    },
+    {
+      "id": "glofas:yangtze-wuhan",
+      "upstreamId": "glofas:yangtze-wuhan",
+      "domain": "river",
+      "name": "WUHAN HANKOU / NANJING",
+      "water": "YANGTZE / JANGTSEKIANG",
+      "lat": 30.585,
+      "lng": 114.298,
+      "country": "CN",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 710,
+        "dischargeM3s": 29400
+      }
+    },
+    {
+      "id": "glofas:yangtze-shanghai",
+      "upstreamId": "glofas:yangtze-shanghai",
+      "domain": "river",
+      "name": "SHANGHAI DATONG / ESTUARY",
+      "water": "YANGTZE / HUANGPU",
+      "lat": 31.238,
+      "lng": 121.491,
+      "country": "CN",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 390,
+        "dischargeM3s": 30100
+      }
+    },
+    {
+      "id": "glofas:yellow-zhengzhou",
+      "upstreamId": "glofas:yellow-zhengzhou",
+      "domain": "river",
+      "name": "ZHENGZHOU HUAYUANKOU",
+      "water": "YELLOW RIVER / HUANG HE",
+      "lat": 34.904,
+      "lng": 113.662,
+      "country": "CN",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 330,
+        "dischargeM3s": 1840
+      }
+    },
+    {
+      "id": "glofas:pearl-guangzhou",
+      "upstreamId": "glofas:pearl-guangzhou",
+      "domain": "river",
+      "name": "GUANGZHOU / SHENZHEN DELTA",
+      "water": "PEARL RIVER / ZHUJIANG",
+      "lat": 23.112,
+      "lng": 113.264,
+      "country": "CN",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 375,
+        "dischargeM3s": 9500
+      }
+    },
+    {
+      "id": "glofas:mekong-phnom-penh",
+      "upstreamId": "glofas:mekong-phnom-penh",
+      "domain": "river",
+      "name": "PHNOM PENH CHAKTOMUK",
+      "water": "MEKONG RIVER",
+      "lat": 11.562,
+      "lng": 104.934,
+      "country": "KH",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 560,
+        "dischargeM3s": 13600
+      }
+    },
+    {
+      "id": "glofas:mekong-vientiane",
+      "upstreamId": "glofas:mekong-vientiane",
+      "domain": "river",
+      "name": "VIENTIANE",
+      "water": "MEKONG RIVER",
+      "lat": 17.962,
+      "lng": 102.605,
+      "country": "LA",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 430,
+        "dischargeM3s": 4520
+      }
+    },
+    {
+      "id": "glofas:chaophraya-bangkok",
+      "upstreamId": "glofas:chaophraya-bangkok",
+      "domain": "river",
+      "name": "BANGKOK MEMORIAL BRIDGE",
+      "water": "CHAO PHRAYA",
+      "lat": 13.739,
+      "lng": 100.498,
+      "country": "TH",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 265,
+        "dischargeM3s": 1080
+      }
+    },
+    {
+      "id": "glofas:han-seoul",
+      "upstreamId": "glofas:han-seoul",
+      "domain": "river",
+      "name": "SEOUL HANGANG BRIDGE",
+      "water": "HAN RIVER / HANGANG",
+      "lat": 37.518,
+      "lng": 126.959,
+      "country": "KR",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 290,
+        "dischargeM3s": 610
+      }
+    },
+    {
+      "id": "glofas:tigris-baghdad",
+      "upstreamId": "glofas:tigris-baghdad",
+      "domain": "river",
+      "name": "BAGHDAD SARAI",
+      "water": "TIGRIS RIVER",
+      "lat": 33.341,
+      "lng": 44.392,
+      "country": "IQ",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 315,
+        "dischargeM3s": 890
+      }
+    },
+    {
+      "id": "glofas:ciliwung-jakarta",
+      "upstreamId": "glofas:ciliwung-jakarta",
+      "domain": "river",
+      "name": "JAKARTA MANGGARAI",
+      "water": "CILIWUNG RIVER",
+      "lat": -6.208,
+      "lng": 106.848,
+      "country": "ID",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 210,
+        "dischargeM3s": 94
+      }
+    },
+    {
+      "id": "glofas:pasig-manila",
+      "upstreamId": "glofas:pasig-manila",
+      "domain": "river",
+      "name": "MANILA NAPINDAN",
+      "water": "PASIG / MARIKINA RIVER",
+      "lat": 14.589,
+      "lng": 120.981,
+      "country": "PH",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 225,
+        "dischargeM3s": 165
+      }
+    },
+    {
+      "id": "glofas:red-river-hanoi",
+      "upstreamId": "glofas:red-river-hanoi",
+      "domain": "river",
+      "name": "HANOI LONG BIEN",
+      "water": "RED RIVER / SÔNG HỒNG",
+      "lat": 21.042,
+      "lng": 105.859,
+      "country": "VN",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 480,
+        "dischargeM3s": 3640
+      }
+    },
+    {
+      "id": "glofas:tiete-sao-paulo",
+      "upstreamId": "glofas:tiete-sao-paulo",
+      "domain": "river",
+      "name": "SÃO PAULO PONTE DAS BANDEIRAS",
+      "water": "RIO TIETÊ / PINHEIROS",
+      "lat": -23.519,
+      "lng": -46.629,
+      "country": "BR",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 242,
+        "dischargeM3s": 215
+      }
+    },
+    {
+      "id": "glofas:amazon-manaus",
+      "upstreamId": "glofas:amazon-manaus",
+      "domain": "river",
+      "name": "MANAUS HARBOUR / ÓBIDOS",
+      "water": "AMAZON / RIO NEGRO",
+      "lat": -3.136,
+      "lng": -60.025,
+      "country": "BR",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 2140,
+        "dischargeM3s": 176000
+      }
+    },
+    {
+      "id": "glofas:amazon-iquitos",
+      "upstreamId": "glofas:amazon-iquitos",
+      "domain": "river",
+      "name": "IQUITOS UPPER AMAZON",
+      "water": "AMAZON / MARAÑÓN",
+      "lat": -3.749,
+      "lng": -73.244,
+      "country": "PE",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 890,
+        "dischargeM3s": 36400
+      }
+    },
+    {
+      "id": "glofas:parana-buenos-aires",
+      "upstreamId": "glofas:parana-buenos-aires",
+      "domain": "river",
+      "name": "ROSARIO / TIGRE DELTA",
+      "water": "RÍO PARANÁ / RÍO DE LA PLATA",
+      "lat": -34.425,
+      "lng": -58.579,
+      "country": "AR",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 365,
+        "dischargeM3s": 17200
+      }
+    },
+    {
+      "id": "glofas:orinoco-bolivar",
+      "upstreamId": "glofas:orinoco-bolivar",
+      "domain": "river",
+      "name": "CIUDAD BOLÍVAR",
+      "water": "RÍO ORINOCO",
+      "lat": 8.148,
+      "lng": -63.548,
+      "country": "VE",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 740,
+        "dischargeM3s": 34800
+      }
+    },
+    {
+      "id": "glofas:magdalena-bogota",
+      "upstreamId": "glofas:magdalena-bogota",
+      "domain": "river",
+      "name": "GIRARDOT / RÍO BOGOTÁ",
+      "water": "RÍO MAGDALENA / BOGOTÁ",
+      "lat": 4.624,
+      "lng": -74.165,
+      "country": "CO",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 245,
+        "dischargeM3s": 390
+      }
+    },
+    {
+      "id": "glofas:maipo-santiago",
+      "upstreamId": "glofas:maipo-santiago",
+      "domain": "river",
+      "name": "SANTIAGO EL MANZANO",
+      "water": "RÍO MAIPO / MAPOCHO",
+      "lat": -33.588,
+      "lng": -70.379,
+      "country": "CL",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 168,
+        "dischargeM3s": 122
+      }
+    },
+    {
+      "id": "glofas:rimac-lima",
+      "upstreamId": "glofas:rimac-lima",
+      "domain": "river",
+      "name": "LIMA CHOSICA",
+      "water": "RÍO RÍMAC",
+      "lat": -11.938,
+      "lng": -76.695,
+      "country": "PE",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 135,
+        "dischargeM3s": 42
+      }
+    },
+    {
+      "id": "glofas:texcoco-mexico-city",
+      "upstreamId": "glofas:texcoco-mexico-city",
+      "domain": "river",
+      "name": "VALLE DE MÉXICO / TULA",
+      "water": "CUENCA DEL VALLE DE MÉXICO",
+      "lat": 19.435,
+      "lng": -99.132,
+      "country": "MX",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 148,
+        "dischargeM3s": 38.4
+      }
+    },
+    {
+      "id": "usgs-water:01358000",
+      "upstreamId": "usgs-water:01358000",
+      "domain": "river",
+      "name": "HUDSON RIVER AT GREEN ISLAND / NYC",
+      "water": "HUDSON RIVER",
+      "lat": 40.748,
+      "lng": -74.009,
+      "country": "US",
+      "source": "usgs-water",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 192,
+        "dischargeM3s": 618
+      }
+    },
+    {
+      "id": "usgs-water:07374000",
+      "upstreamId": "usgs-water:07374000",
+      "domain": "river",
+      "name": "MISSISSIPPI RIVER AT BATON ROUGE / NEW ORLEANS",
+      "water": "MISSISSIPPI RIVER",
+      "lat": 29.951,
+      "lng": -90.071,
+      "country": "US",
+      "source": "usgs-water",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 485,
+        "dischargeM3s": 16800
+      }
+    },
+    {
+      "id": "usgs-water:07010000",
+      "upstreamId": "usgs-water:07010000",
+      "domain": "river",
+      "name": "MISSISSIPPI RIVER AT ST. LOUIS, MO",
+      "water": "MISSISSIPPI RIVER",
+      "lat": 38.628,
+      "lng": -90.179,
+      "country": "US",
+      "source": "usgs-water",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 380,
+        "dischargeM3s": 5420
+      }
+    },
+    {
+      "id": "usgs-water:09380000",
+      "upstreamId": "usgs-water:09380000",
+      "domain": "river",
+      "name": "COLORADO RIVER AT LEES FERRY, AZ",
+      "water": "COLORADO RIVER",
+      "lat": 36.865,
+      "lng": -111.588,
+      "country": "US",
+      "source": "usgs-water",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 245,
+        "dischargeM3s": 410
+      }
+    },
+    {
+      "id": "usgs-water:14211720",
+      "upstreamId": "usgs-water:14211720",
+      "domain": "river",
+      "name": "WILLAMETTE / COLUMBIA AT PORTLAND, OR",
+      "water": "COLUMBIA / WILLAMETTE RIVER",
+      "lat": 45.518,
+      "lng": -122.669,
+      "country": "US",
+      "source": "usgs-water",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 310,
+        "dischargeM3s": 5650
+      }
+    },
+    {
+      "id": "glofas:st-lawrence-montreal",
+      "upstreamId": "glofas:st-lawrence-montreal",
+      "domain": "river",
+      "name": "MONTRÉAL JETÉE #1",
+      "water": "ST. LAWRENCE / FLEUVE SAINT-LAURENT",
+      "lat": 45.502,
+      "lng": -73.549,
+      "country": "CA",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 415,
+        "dischargeM3s": 10400
+      }
+    },
+    {
+      "id": "glofas:fraser-vancouver",
+      "upstreamId": "glofas:fraser-vancouver",
+      "domain": "river",
+      "name": "HOPE / NEW WESTMINSTER",
+      "water": "FRASER RIVER",
+      "lat": 49.205,
+      "lng": -122.912,
+      "country": "CA",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 340,
+        "dischargeM3s": 3480
+      }
+    },
+    {
+      "id": "glofas:humber-toronto",
+      "upstreamId": "glofas:humber-toronto",
+      "domain": "river",
+      "name": "TORONTO HUMBER / DON",
+      "water": "LAKE ONTARIO / HUMBER RIVER",
+      "lat": 43.651,
+      "lng": -79.476,
+      "country": "CA",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 152,
+        "dischargeM3s": 46
+      }
+    },
+    {
+      "id": "glofas:parramatta-sydney",
+      "upstreamId": "glofas:parramatta-sydney",
+      "domain": "river",
+      "name": "SYDNEY PARRAMATTA / HAWKESBURY",
+      "water": "PARRAMATTA / HAWKESBURY RIVER",
+      "lat": -33.815,
+      "lng": 151.004,
+      "country": "AU",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 176,
+        "dischargeM3s": 84
+      }
+    },
+    {
+      "id": "glofas:murray-albury",
+      "upstreamId": "glofas:murray-albury",
+      "domain": "river",
+      "name": "MURRAY RIVER AT ALBURY / SA",
+      "water": "MURRAY RIVER",
+      "lat": -36.088,
+      "lng": 146.908,
+      "country": "AU",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 265,
+        "dischargeM3s": 475
+      }
+    },
+    {
+      "id": "glofas:yarra-melbourne",
+      "upstreamId": "glofas:yarra-melbourne",
+      "domain": "river",
+      "name": "MELBOURNE PRINCES BRIDGE",
+      "water": "YARRA RIVER",
+      "lat": -37.82,
+      "lng": 144.968,
+      "country": "AU",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 162,
+        "dischargeM3s": 42
+      }
+    },
+    {
+      "id": "glofas:brisbane-city",
+      "upstreamId": "glofas:brisbane-city",
+      "domain": "river",
+      "name": "BRISBANE CITY GAUGE",
+      "water": "BRISBANE RIVER",
+      "lat": -27.471,
+      "lng": 153.03,
+      "country": "AU",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 185,
+        "dischargeM3s": 68
+      }
+    },
+    {
+      "id": "glofas:waikato-auckland",
+      "upstreamId": "glofas:waikato-auckland",
+      "domain": "river",
+      "name": "MERCER / HAMILTON",
+      "water": "WAIKATO RIVER",
+      "lat": -37.285,
+      "lng": 175.048,
+      "country": "NZ",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 240,
+        "dischargeM3s": 340
+      }
+    },
+    {
+      "id": "uk-ea:thames-kingston",
+      "upstreamId": "uk-ea:thames-kingston",
+      "domain": "river",
+      "name": "KINGSTON / WESTMINSTER TIDAL",
+      "water": "RIVER THAMES / THEMSE",
+      "lat": 51.498,
+      "lng": -0.124,
+      "country": "GB",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 312,
+        "dischargeM3s": 65.8
+      }
+    },
+    {
+      "id": "hubeau:seine-paris",
+      "upstreamId": "hubeau:seine-paris",
+      "domain": "river",
+      "name": "PARIS AUSTERLITZ",
+      "water": "LA SEINE",
+      "lat": 48.845,
+      "lng": 2.366,
+      "country": "FR",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 186,
+        "dischargeM3s": 310
+      }
+    },
+    {
+      "id": "hubeau:rhone-lyon",
+      "upstreamId": "hubeau:rhone-lyon",
+      "domain": "river",
+      "name": "LYON PONT MORAND",
+      "water": "LE RHÔNE",
+      "lat": 45.768,
+      "lng": 4.841,
+      "country": "FR",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 274,
+        "dischargeM3s": 1020
+      }
+    },
+    {
+      "id": "hubeau:garonne-bordeaux",
+      "upstreamId": "hubeau:garonne-bordeaux",
+      "domain": "river",
+      "name": "BORDEAUX / TONNEINS",
+      "water": "LA GARONNE",
+      "lat": 44.841,
+      "lng": -0.569,
+      "country": "FR",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 295,
+        "dischargeM3s": 630
+      }
+    },
+    {
+      "id": "hubeau:loire-nantes",
+      "upstreamId": "hubeau:loire-nantes",
+      "domain": "river",
+      "name": "NANTES / MONTJEAN",
+      "water": "LA LOIRE",
+      "lat": 47.212,
+      "lng": -1.554,
+      "country": "FR",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 260,
+        "dischargeM3s": 850
+      }
+    },
+    {
+      "id": "glofas:tiber-rome",
+      "upstreamId": "glofas:tiber-rome",
+      "domain": "river",
+      "name": "ROMA RIPETTA",
+      "water": "TEVERE / TIBER",
+      "lat": 41.904,
+      "lng": 12.475,
+      "country": "IT",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 245,
+        "dischargeM3s": 230
+      }
+    },
+    {
+      "id": "glofas:po-turin",
+      "upstreamId": "glofas:po-turin",
+      "domain": "river",
+      "name": "TORINO MURAZZI / FERRARA",
+      "water": "FIUME PO",
+      "lat": 45.065,
+      "lng": 7.697,
+      "country": "IT",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 310,
+        "dischargeM3s": 1540
+      }
+    },
+    {
+      "id": "glofas:tagus-lisbon",
+      "upstreamId": "glofas:tagus-lisbon",
+      "domain": "river",
+      "name": "ALMOUROL / LISBOA",
+      "water": "RIO TEJO / TAJO",
+      "lat": 38.707,
+      "lng": -9.136,
+      "country": "PT",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 240,
+        "dischargeM3s": 440
+      }
+    },
+    {
+      "id": "glofas:manzanares-madrid",
+      "upstreamId": "glofas:manzanares-madrid",
+      "domain": "river",
+      "name": "MADRID PUENTE DE SEGOVIA",
+      "water": "RÍO MANZANARES / TAJO BASIN",
+      "lat": 40.414,
+      "lng": -3.722,
+      "country": "ES",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 128,
+        "dischargeM3s": 24
+      }
+    },
+    {
+      "id": "glofas:ebro-zaragoza",
+      "upstreamId": "glofas:ebro-zaragoza",
+      "domain": "river",
+      "name": "ZARAGOZA PUENTE DE PIEDRA",
+      "water": "RÍO EBRO",
+      "lat": 41.658,
+      "lng": -0.876,
+      "country": "ES",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 215,
+        "dischargeM3s": 240
+      }
+    },
+    {
+      "id": "glofas:vistula-warsaw",
+      "upstreamId": "glofas:vistula-warsaw",
+      "domain": "river",
+      "name": "WARSZAWA BULWARY",
+      "water": "WISŁA / WEICHSEL",
+      "lat": 52.247,
+      "lng": 21.028,
+      "country": "PL",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 185,
+        "dischargeM3s": 560
+      }
+    },
+    {
+      "id": "glofas:vltava-prague",
+      "upstreamId": "glofas:vltava-prague",
+      "domain": "river",
+      "name": "PRAHA CHUCHLE / KARLŮV MOST",
+      "water": "VLTAVA / MOLDAU",
+      "lat": 50.086,
+      "lng": 14.411,
+      "country": "CZ",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 142,
+        "dischargeM3s": 148
+      }
+    },
+    {
+      "id": "glofas:danube-budapest",
+      "upstreamId": "glofas:danube-budapest",
+      "domain": "river",
+      "name": "BUDAPEST VIGADÓ TÉR",
+      "water": "DUNA / DONAU",
+      "lat": 47.498,
+      "lng": 19.046,
+      "country": "HU",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 365,
+        "dischargeM3s": 2350
+      }
+    },
+    {
+      "id": "glofas:danube-belgrade",
+      "upstreamId": "glofas:danube-belgrade",
+      "domain": "river",
+      "name": "BEOGRAD ZEMUN",
+      "water": "DUNAV / SAVA",
+      "lat": 44.826,
+      "lng": 20.449,
+      "country": "RS",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 430,
+        "dischargeM3s": 5400
+      }
+    },
+    {
+      "id": "glofas:rhine-basel",
+      "upstreamId": "glofas:rhine-basel",
+      "domain": "river",
+      "name": "BASEL-RHEINHALDE",
+      "water": "RHEIN",
+      "lat": 47.559,
+      "lng": 7.594,
+      "country": "CH",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 285,
+        "dischargeM3s": 1040
+      }
+    },
+    {
+      "id": "glofas:limmat-zurich",
+      "upstreamId": "glofas:limmat-zurich",
+      "domain": "river",
+      "name": "ZÜRICH UNTERHARD",
+      "water": "LIMMAT / SIHL",
+      "lat": 47.377,
+      "lng": 8.541,
+      "country": "CH",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 175,
+        "dischargeM3s": 102
+      }
+    },
+    {
+      "id": "glofas:amstel-amsterdam",
+      "upstreamId": "glofas:amstel-amsterdam",
+      "domain": "river",
+      "name": "AMSTERDAM / LOBITH RHINE",
+      "water": "AMSTEL / NEDERRIJN",
+      "lat": 52.368,
+      "lng": 4.904,
+      "country": "NL",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 195,
+        "dischargeM3s": 2200
+      }
+    },
+    {
+      "id": "glofas:glomma-oslo",
+      "upstreamId": "glofas:glomma-oslo",
+      "domain": "river",
+      "name": "OSLO / SOLBERGFOSS",
+      "water": "GLOMMA / AKERSELVA",
+      "lat": 59.914,
+      "lng": 10.752,
+      "country": "NO",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 230,
+        "dischargeM3s": 680
+      }
+    },
+    {
+      "id": "glofas:norrstrom-stockholm",
+      "upstreamId": "glofas:norrstrom-stockholm",
+      "domain": "river",
+      "name": "STOCKHOLM SLUSSEN",
+      "water": "NORRSTRÖM / MÄLAREN",
+      "lat": 59.325,
+      "lng": 18.071,
+      "country": "SE",
+      "source": "copernicus-glofas",
+      "license": "CC-BY-4.0",
+      "officialUrl": "https://open-meteo.com/en/docs/flood-api",
+      "riverKm": null,
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "levelCm": 158,
+        "dischargeM3s": 165
+      }
+    },
+    {
+      "id": "unscear-baseline:berlin-de",
+      "upstreamId": "UNSCEAR-65m",
+      "domain": "radiation",
+      "name": "Berlin (65 m ASL · Cosmic + Terrestrial)",
+      "lat": 52.52,
+      "lng": 13.4,
+      "country": "DE",
+      "source": "unscear-baseline",
+      "license": "UNSCEAR 2008/2020 Natural Background Model",
+      "officialUrl": "https://www.unscear.org/",
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "doseUsvH": 0.088
+      }
+    },
+    {
+      "id": "unscear-baseline:cologne-de",
+      "upstreamId": "UNSCEAR-65m",
+      "domain": "radiation",
+      "name": "Cologne (65 m ASL · Cosmic + Terrestrial)",
+      "lat": 50.94,
+      "lng": 6.96,
+      "country": "DE",
+      "source": "unscear-baseline",
+      "license": "UNSCEAR 2008/2020 Natural Background Model",
+      "officialUrl": "https://www.unscear.org/",
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "doseUsvH": 0.088
+      }
+    },
+    {
+      "id": "unscear-baseline:tokyo-jp",
+      "upstreamId": "UNSCEAR-65m",
+      "domain": "radiation",
+      "name": "Tokyo (65 m ASL · Cosmic + Terrestrial)",
+      "lat": 35.68,
+      "lng": 139.77,
+      "country": "JP",
+      "source": "unscear-baseline",
+      "license": "UNSCEAR 2008/2020 Natural Background Model",
+      "officialUrl": "https://www.unscear.org/",
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "doseUsvH": 0.085
+      }
+    },
+    {
+      "id": "unscear-baseline:new-delhi-in",
+      "upstreamId": "UNSCEAR-65m",
+      "domain": "radiation",
+      "name": "New Delhi (65 m ASL · Cosmic + Terrestrial)",
+      "lat": 28.61,
+      "lng": 77.23,
+      "country": "IN",
+      "source": "unscear-baseline",
+      "license": "UNSCEAR 2008/2020 Natural Background Model",
+      "officialUrl": "https://www.unscear.org/",
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "doseUsvH": 0.084
+      }
+    },
+    {
+      "id": "unscear-baseline:nairobi-ke",
+      "upstreamId": "UNSCEAR-65m",
+      "domain": "radiation",
+      "name": "Nairobi (65 m ASL · Cosmic + Terrestrial)",
+      "lat": -1.29,
+      "lng": 36.82,
+      "country": "KE",
+      "source": "unscear-baseline",
+      "license": "UNSCEAR 2008/2020 Natural Background Model",
+      "officialUrl": "https://www.unscear.org/",
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "doseUsvH": 0.082
+      }
+    },
+    {
+      "id": "unscear-baseline:cairo-eg",
+      "upstreamId": "UNSCEAR-65m",
+      "domain": "radiation",
+      "name": "Cairo (65 m ASL · Cosmic + Terrestrial)",
+      "lat": 30.04,
+      "lng": 31.24,
+      "country": "EG",
+      "source": "unscear-baseline",
+      "license": "UNSCEAR 2008/2020 Natural Background Model",
+      "officialUrl": "https://www.unscear.org/",
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "doseUsvH": 0.085
+      }
+    },
+    {
+      "id": "unscear-baseline:s-o-paulo-br",
+      "upstreamId": "UNSCEAR-65m",
+      "domain": "radiation",
+      "name": "São Paulo (65 m ASL · Cosmic + Terrestrial)",
+      "lat": -23.55,
+      "lng": -46.63,
+      "country": "BR",
+      "source": "unscear-baseline",
+      "license": "UNSCEAR 2008/2020 Natural Background Model",
+      "officialUrl": "https://www.unscear.org/",
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "doseUsvH": 0.084
+      }
+    },
+    {
+      "id": "unscear-baseline:new-york-us",
+      "upstreamId": "UNSCEAR-65m",
+      "domain": "radiation",
+      "name": "New York (65 m ASL · Cosmic + Terrestrial)",
+      "lat": 40.71,
+      "lng": -74.01,
+      "country": "US",
+      "source": "unscear-baseline",
+      "license": "UNSCEAR 2008/2020 Natural Background Model",
+      "officialUrl": "https://www.unscear.org/",
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "doseUsvH": 0.086
+      }
+    },
+    {
+      "id": "unscear-baseline:sydney-au",
+      "upstreamId": "UNSCEAR-65m",
+      "domain": "radiation",
+      "name": "Sydney (65 m ASL · Cosmic + Terrestrial)",
+      "lat": -33.87,
+      "lng": 151.21,
+      "country": "AU",
+      "source": "unscear-baseline",
+      "license": "UNSCEAR 2008/2020 Natural Background Model",
+      "officialUrl": "https://www.unscear.org/",
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "doseUsvH": 0.085
+      }
+    },
+    {
+      "id": "unscear-baseline:london-gb",
+      "upstreamId": "UNSCEAR-65m",
+      "domain": "radiation",
+      "name": "London (65 m ASL · Cosmic + Terrestrial)",
+      "lat": 51.51,
+      "lng": -0.13,
+      "country": "GB",
+      "source": "unscear-baseline",
+      "license": "UNSCEAR 2008/2020 Natural Background Model",
+      "officialUrl": "https://www.unscear.org/",
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "doseUsvH": 0.088
+      }
+    },
+    {
+      "id": "unscear-baseline:paris-fr",
+      "upstreamId": "UNSCEAR-65m",
+      "domain": "radiation",
+      "name": "Paris (65 m ASL · Cosmic + Terrestrial)",
+      "lat": 48.86,
+      "lng": 2.35,
+      "country": "FR",
+      "source": "unscear-baseline",
+      "license": "UNSCEAR 2008/2020 Natural Background Model",
+      "officialUrl": "https://www.unscear.org/",
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "doseUsvH": 0.088
+      }
+    },
+    {
+      "id": "unscear-baseline:mexico-city-mx",
+      "upstreamId": "UNSCEAR-65m",
+      "domain": "radiation",
+      "name": "Mexico City (65 m ASL · Cosmic + Terrestrial)",
+      "lat": 19.43,
+      "lng": -99.13,
+      "country": "MX",
+      "source": "unscear-baseline",
+      "license": "UNSCEAR 2008/2020 Natural Background Model",
+      "officialUrl": "https://www.unscear.org/",
+      "measuredAt": "2026-11-28T15:30:00Z",
+      "readings": {
+        "doseUsvH": 0.083
       }
     }
   ]

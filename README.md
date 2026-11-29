@@ -1,5 +1,7 @@
 # `@shadojus/open-env-sensors`
 
+**Live Tool:** <https://open-env-sensors.shadojus.com> (part of [shadojus.com/open](https://shadojus.com/open)).
+
 Zero-dependency environmental telemetry normalizer, `node:sqlite` spatial engine, OpenAPI 3.1 REST server, CLI, MCP (`2024-11-05` stdio) server, and Python stdlib package normalizing:
 
 - **Air Quality (`air`)** — `PM2.5`, `PM10`, `NO2`, `O3` (`µg/m³`) + composite **US EPA 2024 AQI** (`0–500`), category, and dominant pollutant.
