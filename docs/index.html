@@ -55,8 +55,10 @@
   <main class="dashboard-grid">
     <section class="panel">
       <div class="panel-header">
-        <div class="panel-title">◉ Global Telemetry Radar (Equirectangular 360×180)</div>
+        <div class="panel-title">◉ World Map of Stations</div>
         <div class="panel-controls">
+          <button id="btnZoomOut" type="button" class="btn-mini" aria-label="Zoom out">−</button>
+          <button id="btnZoomIn" type="button" class="btn-mini" aria-label="Zoom in">+</button>
           <button id="btnPresetWorld" type="button" class="btn-mini active" data-preset="world">WORLD</button>
           <button id="btnPresetEurope" type="button" class="btn-mini" data-preset="europe">EUROPE</button>
           <button id="btnPresetUS" type="button" class="btn-mini" data-preset="us">NORTH AMERICA</button>
@@ -64,13 +66,14 @@
       </div>
 
       <div class="map-container">
-        <svg id="mapSvg" class="map-svg" viewBox="0 0 360 180" role="img" aria-label="World map of environmental telemetry stations">
+        <svg id="mapSvg" class="map-svg" viewBox="0 0 360 180" tabindex="0" role="application" aria-label="World map of environmental telemetry stations. Arrow keys move, plus and minus zoom.">
           <g id="graticulesGroup"></g>
-          <path id="continentsPath" fill="#0d1522" stroke="#1e2d45" stroke-width="0.4" />
+          <path id="continentsPath" fill="#0d1522" stroke="#2b405f" stroke-width="0.8" vector-effect="non-scaling-stroke" />
           <g id="mapMarkersGroup"></g>
           <g id="targetPinGroup"></g>
         </svg>
         <div id="crosshairCoords" class="map-crosshair-overlay">52.52°N, 13.41°E</div>
+        <div id="mapHint" class="map-hint" aria-hidden="true"></div>
         <div id="mapTooltip" class="map-tooltip"></div>
       </div>
 
@@ -124,6 +127,7 @@
       <span class="attribution-item"><strong>Sensor.Community:</strong> ODbL / Open Data</span>
       <span class="attribution-item"><strong>WSV Pegelonline:</strong> DL-DE-&gt;Zero-2.0</span>
       <span class="attribution-item"><strong>USGS NWIS:</strong> Public Domain</span>
+      <span class="attribution-item"><strong>Land outlines:</strong> Natural Earth (public domain)</span>
       <span class="attribution-item"><strong>BfS ODL-Info:</strong> DL-DE-&gt;BY-2.0</span>
     </div>
     <div class="footer-bottom">

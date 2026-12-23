@@ -17,6 +17,8 @@ Zero-dependency environmental telemetry normalizer, `node:sqlite` spatial engine
 | `usgs-water` | `river` | `https://waterservices.usgs.gov/nwis/iv/?format=json&bBox={west},{south},{east},{north}&parameterCd=00065,00060&siteStatus=active` | Public Domain |
 | `bfs-odl` | `radiation` | `https://www.imis.bfs.de/ogc/opendata/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=opendata:odlinfo_odl_1h_latest&outputFormat=application/json&maxFeatures=50&BBOX={west},{south},{east},{north}` | DL-DE->BY-2.0 |
 
+The explorer in `docs/` draws its land outlines from [Natural Earth](https://www.naturalearthdata.com/) (public domain).
+
 ## Quickstart
 
 ### Node.js ESM (`>=22.5.0`, zero dependencies)
