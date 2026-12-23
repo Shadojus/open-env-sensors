@@ -392,6 +392,48 @@ body {
   height: 100%;
   display: block;
   user-select: none;
+  touch-action: pan-y;
+}
+
+.map-svg:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: -2px;
+}
+
+.map-hint {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 84%;
+  padding: 8px 14px;
+  border-radius: 6px;
+  background: rgba(7, 9, 14, 0.9);
+  color: #e2e8f0;
+  font-size: 12px;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.map-hint.visible {
+  opacity: 1;
+}
+
+@media (max-width: 640px) {
+  .map-container {
+    aspect-ratio: 1 / 1;
+  }
+  .panel-header {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .panel-controls .btn-mini {
+    min-height: 32px;
+    min-width: 32px;
+  }
 }
 
 .map-crosshair-overlay {
@@ -885,4 +927,20 @@ body {
 .hud-badge-tag {
   color: #38bdf8;
   font-weight: 700;
+}
+
+.hud-footer a {
+  color: #7dd3fc;
+}
+
+.nearest-item:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px), (pointer: coarse) {
+  .coord-inputs .btn-mini,
+  #btnGps {
+    min-height: 40px;
+  }
 }
