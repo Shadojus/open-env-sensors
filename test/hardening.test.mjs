@@ -104,3 +104,24 @@ test('allowlist accepts the default HTTPS port only', () => {
   assert.equal(E.isAllowedUrl('https://data.sensor.community:8443/x'), false);
   assert.equal(E.isAllowedUrl('https://data.sensor.community:443/x'), true);
 });
+
+test('parsers drop coordinates outside the globe', () => {
+  const at = (lat, lng) => [
+    E.parsePegelonline([{ uuid: 'u', shortname: 'X', latitude: lat, longitude: lng, timeseries: [{ shortname: 'W', currentMeasurement: { value: 1 } }] }]),
+    E.parseSensorCommunity([{ location: { latitude: lat, longitude: lng }, sensor: { id: 1 }, sensordatavalues: [{ value_type: 'P2', value: '5' }] }]),
+    E.parseUsgsWater({ value: { timeSeries: [{
+      sourceInfo: { siteName: 'S', siteCode: [{ value: '1' }], geoLocation: { geogLocation: { latitude: lat, longitude: lng } } },
+      variable: { variableCode: [{ value: '00065' }] }, values: [{ value: [{ value: '1' }] }],
+    }] } }),
+    E.parseBfsOdl({ features: [{ geometry: { coordinates: [lng, lat] }, properties: { id: 'a', value: 0.1 } }] }),
+  ].map((l) => l.length);
+  assert.deepEqual(at(50, 7), [1, 1, 1, 1]);
+  assert.deepEqual(at(500, 7), [0, 0, 0, 0]);
+  assert.deepEqual(at(50, -181), [0, 0, 0, 0]);
+});
+
+test('empty coordinates are missing, not zero', () =>
+  withApp({}, async (port) => {
+    for (const q of ['lat=&lng=', 'lat=50&lng=', 'lat=%20&lng=7']) assert.equal((await raw(port, `/v1/air/near?${q}`)).status, 400, q);
+    assert.equal((await raw(port, '/v1/air/near?lat=0&lng=0')).status, 200);
+  }));
