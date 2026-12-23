@@ -29,7 +29,14 @@ test('explorer: every element id used by the script exists in the page', () => {
   }
 });
 
-test('explorer: page loads nothing from outside except Pegelonline', () => {
+test('explorer: page only talks to the three official live sources', () => {
   const csp = read('index.html').match(/Content-Security-Policy" content="([^"]+)"/)[1];
-  assert.deepEqual(csp.match(/https:\/\/[^\s;]+/g), ['https://www.pegelonline.wsv.de']);
+  assert.deepEqual(csp.match(/https:\/\/[^\s;]+/g), ['https://www.pegelonline.wsv.de', 'https://data.sensor.community', 'https://www.imis.bfs.de']);
+});
+
+test('explorer: missing readings are shown as a dash, never as "null"', () => {
+  const js = read('explorer.js');
+  assert.doesNotMatch(js, /!== undefined \? s\.readings/);
+  assert.doesNotMatch(js, /\balert\(/);
+  assert.doesNotMatch(js, /measuredAt \|\| new Date/);
 });
