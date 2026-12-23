@@ -34,12 +34,14 @@ const rhine = store.getSensor('pegelonline-wsv:koeln');
 
 ### CLI
 
+Install from this repository. The package is not published on npm or PyPI.
+
 ```bash
-npx @shadojus/open-env-sensors near 50.94 6.96 --domain air --live
-npx @shadojus/open-env-sensors near 50.94,6.96 --domain river --live
-npx @shadojus/open-env-sensors aqi --pm25 15.2 --pm10 34.0
-npx @shadojus/open-env-sensors serve --port 8787
-npx @shadojus/open-env-sensors --mcp
+npx github:Shadojus/open-env-sensors near 50.94 6.96 --domain air --live
+npx github:Shadojus/open-env-sensors near 50.94,6.96 --domain river --live
+npx github:Shadojus/open-env-sensors aqi --pm25 15.2 --pm10 34.0
+npx github:Shadojus/open-env-sensors serve --port 8787
+npx github:Shadojus/open-env-sensors --mcp
 ```
 
 ### REST API (`src/server.mjs`)
@@ -54,7 +56,7 @@ npx @shadojus/open-env-sensors --mcp
 - `GET /v1/radiation/near?lat=50.94&lng=6.96&radiusKm=50`
 - `GET /v1/sensors/:id`
 
-Includes CORS, SHA-256 ETag (`304 Not Modified`), and IPv6 `/64`-aware rate limiting (`429 Too Many Requests`).
+Includes CORS, SHA-256 ETag (`304 Not Modified`), and IPv6 `/64`-aware rate limiting (`429 Too Many Requests`). Live lookups have a lower limit of their own. The server listens on `127.0.0.1` by default; behind a reverse proxy all clients share one limit, so set limits at the proxy too.
 
 ### MCP Server (`2024-11-05` JSON-RPC 2.0 over stdio)
 
@@ -73,6 +75,10 @@ from shadojus_env_sensors import compute_aqi, sensors_near, EnvSensorsClient
 print(compute_aqi(pm25=14.0, pm10=30.0))
 print(sensors_near(52.52, 13.405, domain="air", radius_km=50))
 ```
+
+## Security
+
+Report vulnerabilities privately, see [SECURITY.md](SECURITY.md).
 
 ## License
 

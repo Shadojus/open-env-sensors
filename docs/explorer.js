@@ -428,7 +428,7 @@
       const sw = isSelected ? 1.2 : 0.4;
       const stroke = isSelected ? '#ffffff' : '#07090e';
 
-      html += `<circle class="map-sensor-marker ${isSelected ? 'selected' : ''}" data-id="${s.id}" cx="${x}" cy="${y}" r="${r}" fill="${color}" stroke="${stroke}" stroke-width="${sw}" cursor="pointer" />`;
+      html += `<circle class="map-sensor-marker ${isSelected ? 'selected' : ''}" data-id="${escapeHTML(s.id)}" cx="${x}" cy="${y}" r="${r}" fill="${color}" stroke="${stroke}" stroke-width="${sw}" cursor="pointer" />`;
     }
 
     el.mapMarkersGroup.innerHTML = html;
@@ -493,7 +493,7 @@
       }
 
       html += `
-        <div class="nearest-item ${isSelected ? 'active' : ''}" data-id="${s.id}">
+        <div class="nearest-item ${isSelected ? 'active' : ''}" data-id="${escapeHTML(s.id)}">
           <div class="nearest-dist">${distStr} km</div>
           <div class="nearest-info">
             <div class="nearest-title">${escapeHTML(s.name)}</div>
@@ -621,7 +621,7 @@
           <span class="meta-tag"><strong>LAT:</strong> ${s.lat.toFixed(4)}</span>
           <span class="meta-tag"><strong>LNG:</strong> ${s.lng.toFixed(4)}</span>
           <span class="meta-tag"><strong>COUNTRY:</strong> ${escapeHTML(s.country || '–')}</span>
-          ${s.measuredAt ? `<span class="meta-tag"><strong>MEASURED:</strong> ${formatTimestamp(s.measuredAt)}</span>` : ''}
+          ${s.measuredAt ? `<span class="meta-tag"><strong>MEASURED:</strong> ${escapeHTML(formatTimestamp(s.measuredAt))}</span>` : ''}
         </div>
       </div>
 
@@ -655,7 +655,7 @@
 
   // Snippets Generator
   const SNIPPETS = {
-    node: `// Node.js ESM - Install: npm install @shadojus/open-env-sensors
+    node: `// Node.js ESM - Install: npm install github:Shadojus/open-env-sensors
 import { createEnvSensors, sensorsNear, computeAqi } from '@shadojus/open-env-sensors';
 
 const nearest = await sensorsNear(52.5200, 13.4050, {
@@ -666,9 +666,9 @@ const nearest = await sensorsNear(52.5200, 13.4050, {
 console.log(nearest, computeAqi(12.4, 28.0, 19.0, 44.0));`,
 
     cli: `# Terminal CLI - zero install with npx
-npx @shadojus/open-env-sensors near 52.52 13.405 --limit 5
-npx @shadojus/open-env-sensors near 50.937 6.963 --domain river --live
-npx @shadojus/open-env-sensors aqi --pm25 14.2 --pm10 28.0`,
+npx github:Shadojus/open-env-sensors near 52.52 13.405 --limit 5
+npx github:Shadojus/open-env-sensors near 50.937 6.963 --domain river --live
+npx github:Shadojus/open-env-sensors aqi --pm25 14.2 --pm10 28.0`,
 
     rest: `# REST API Endpoint (open-env-sensors serve --port 8787)
 curl -s "http://localhost:8787/v1/sensors/near?lat=52.52&lng=13.405&limit=5"
@@ -681,7 +681,7 @@ curl -s "http://localhost:8787/v1/radiation/near?lat=52.52&lng=13.405"`,
   "mcpServers": {
     "open-env-sensors": {
       "command": "npx",
-      "args": ["-y", "@shadojus/open-env-sensors", "--mcp"]
+      "args": ["-y", "github:Shadojus/open-env-sensors", "--mcp"]
     }
   }
 }`,
