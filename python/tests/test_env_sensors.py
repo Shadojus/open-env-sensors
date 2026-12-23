@@ -15,6 +15,7 @@ sys.path.insert(0, str(_PYTHON_DIR))
 from shadojus_env_sensors import (
     ALLOWED_HOSTS,
     EnvSensorsClient,
+    EnvSensorsError,
     cli,
     compute_aqi,
     haversine_km,
@@ -107,6 +108,18 @@ class TestEnvSensors(unittest.TestCase):
         self.assertIn("/v1/radiation/near?", urls[4])
         self.assertTrue(urls[5].endswith("/v1/sensors/pegelonline-wsv%3Akoeln"))
         self.assertTrue(urls[6].endswith("/v1/sources"))
+
+    def test_port_guard_and_bad_responses(self):
+        self.assertTrue(is_allowed_url("https://data.sensor.community:443/x"))
+        self.assertFalse(is_allowed_url("https://data.sensor.community:8443/x"))
+        c = EnvSensorsClient()
+        with mock.patch("urllib.request.urlopen", return_value=FakeResp(b"<html>")):
+            with self.assertRaises(EnvSensorsError):
+                c.sources()
+        with mock.patch("shadojus_env_sensors.client._MAX_BODY_BYTES", 4):
+            with mock.patch("urllib.request.urlopen", return_value=FakeResp(b"[1,2,3]")):
+                with self.assertRaises(EnvSensorsError):
+                    c.sources()
 
     def test_cli(self):
         with mock.patch("sys.stdout", new_callable=io.StringIO) as out:

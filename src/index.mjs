@@ -74,12 +74,16 @@ export function isAllowedUrl(urlStr) {
   try {
     const u = new URL(urlStr);
     if (u.protocol !== 'https:') return false;
-    if (u.username || u.password) return false;
+    if (u.username || u.password || u.port) return false;
     return ALLOWED_HOSTS.includes(u.hostname.toLowerCase());
   } catch {
     return false;
   }
 }
+
+/** Upper bounds for one upstream response, compressed and decompressed. */
+const MAX_BODY_BYTES = 8 * 1024 * 1024;
+const MAX_DECODED_BYTES = 32 * 1024 * 1024;
 
 function httpsGetJsonOnce(urlStr, timeoutMs = 15_000) {
   const u = new URL(urlStr);
@@ -113,14 +117,27 @@ function httpsGetJsonOnce(urlStr, timeoutMs = 15_000) {
           return;
         }
         const chunks = [];
-        res.on('data', (c) => chunks.push(c));
+        let size = 0;
+        const fail = (e) => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          req.destroy();
+          reject(e);
+        };
+        res.on('error', fail);
+        res.on('data', (c) => {
+          size += c.length;
+          if (size > MAX_BODY_BYTES) fail(new Error(`Upstream response too large for ${urlStr}`));
+          else chunks.push(c);
+        });
         res.on('end', () => {
           if (settled) return;
           try {
             let buf = Buffer.concat(chunks);
             const enc = String(res.headers['content-encoding'] ?? '').toLowerCase();
-            if (enc === 'gzip') buf = gunzipSync(buf);
-            else if (enc === 'deflate') buf = inflateSync(buf);
+            if (enc === 'gzip') buf = gunzipSync(buf, { maxOutputLength: MAX_DECODED_BYTES });
+            else if (enc === 'deflate') buf = inflateSync(buf, { maxOutputLength: MAX_DECODED_BYTES });
             const parsed = JSON.parse(buf.toString('utf8'));
             settled = true;
             clearTimeout(timer);
@@ -158,7 +175,7 @@ async function httpsGetJson(urlStr, timeoutMs = 15_000) {
   try {
     return await httpsGetJsonOnce(urlStr, timeoutMs);
   } catch (err) {
-    if (/HTTP 4\d\d/.test(err.message)) throw err;
+    if (/HTTP 4\d\d|too large/.test(err.message) || err.code === 'ERR_BUFFER_TOO_LARGE') throw err;
     return await httpsGetJsonOnce(urlStr, timeoutMs);
   }
 }
@@ -198,6 +215,17 @@ const slugify = (s) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '') || 'unknown';
 
+/** Upstream text as plain, bounded text: no control characters, no bidi overrides. */
+const cleanText = (v, max = 200) =>
+  String(v ?? '')
+    .slice(0, max * 4)
+    .replace(/[\u0000-\u001f\u007f-\u009f\u200e\u200f\u2028-\u202e\u2066-\u2069]+/g, ' ')
+    .trim()
+    .slice(0, max);
+
+/** Upstream timestamp unchanged if it is a parseable date, otherwise null. */
+const cleanTime = (v) => (typeof v === 'string' && v.length <= 40 && Number.isFinite(Date.parse(v)) ? v : null);
+
 const round = (v, d = 1) => (Number.isFinite(v) ? Math.round(v * 10 ** d) / 10 ** d : null);
 
 /** Normalize WSV Pegelonline stations.json payload (`includeTimeseries=true&includeCurrentMeasurement=true`). */
@@ -226,10 +254,10 @@ export function parsePegelonline(payload) {
     const id = `pegelonline-wsv:${slug}`;
     byId.set(id, {
       id,
-      upstreamId: st.uuid || st.number || slug,
+      upstreamId: cleanText(st.uuid || st.number || slug, 80),
       domain: 'river',
-      name: String(name),
-      water: st.water?.longname || st.water?.shortname || null,
+      name: cleanText(name),
+      water: cleanText(st.water?.longname || st.water?.shortname) || null,
       lat,
       lng,
       country: 'DE',
@@ -237,7 +265,7 @@ export function parsePegelonline(payload) {
       license: 'DL-DE->Zero-2.0',
       officialUrl: 'https://www.pegelonline.wsv.de/',
       riverKm: Number.isFinite(Number(st.km)) ? Number(st.km) : null,
-      measuredAt,
+      measuredAt: cleanTime(measuredAt),
       readings: { levelCm, dischargeM3s },
     });
   }
@@ -265,7 +293,7 @@ export function parseSensorCommunity(payload) {
       }
     }
     if (pm25 === null && pm10 === null) continue;
-    const sid = String(row?.sensor?.id ?? loc.id ?? row?.id);
+    const sid = cleanText(row?.sensor?.id ?? loc.id ?? row?.id, 40);
     const id = `sensor-community:${sid}`;
     const prev = byId.get(id);
     const readings = {
@@ -282,12 +310,12 @@ export function parseSensorCommunity(payload) {
       name: `Sensor.Community #${sid}`,
       lat,
       lng,
-      country: loc.country ? String(loc.country).toUpperCase() : 'DE',
+      country: cleanText(loc.country, 8).toUpperCase() || 'DE',
       source: 'sensor-community',
       license: 'ODbL/Open Data',
       officialUrl: 'https://sensor.community/en/',
-      stationType: row?.sensor?.sensor_type?.name || 'low-cost optical PM sensor',
-      measuredAt: ts,
+      stationType: cleanText(row?.sensor?.sensor_type?.name, 80) || 'low-cost optical PM sensor',
+      measuredAt: cleanTime(ts),
       readings,
       aqi: aqiObj?.aqi ?? null,
       aqiCategory: aqiObj?.category ?? null,
@@ -308,7 +336,7 @@ export function parseUsgsWater(payload) {
     const geo = info?.geoLocation?.geogLocation;
     const lat = Number(geo?.latitude);
     const lng = Number(geo?.longitude);
-    if (!siteNo || !Number.isFinite(lat) || !Number.isFinite(lng)) continue;
+    if (!/^[A-Za-z0-9-]{1,40}$/.test(String(siteNo ?? '')) || !Number.isFinite(lat) || !Number.isFinite(lng)) continue;
     const param = ts?.variable?.variableCode?.[0]?.value;
     const pts = ts?.values?.[0]?.value;
     const latest = Array.isArray(pts) && pts.length ? pts[pts.length - 1] : null;
@@ -316,7 +344,7 @@ export function parseUsgsWater(payload) {
     if (!Number.isFinite(rawVal) || rawVal <= -999990) continue;
     let entry = bySite.get(siteNo);
     if (!entry) {
-      const name = info.siteName || `USGS ${siteNo}`;
+      const name = cleanText(info.siteName) || `USGS ${siteNo}`;
       entry = {
         id: `usgs-water:${siteNo}`,
         upstreamId: String(siteNo),
@@ -329,14 +357,14 @@ export function parseUsgsWater(payload) {
         source: 'usgs-water',
         license: 'Public Domain',
         officialUrl: `https://waterdata.usgs.gov/monitoring-location/${siteNo}/`,
-        measuredAt: latest?.dateTime ?? null,
+        measuredAt: cleanTime(latest?.dateTime),
         readings: { levelCm: null, dischargeM3s: null },
       };
       bySite.set(siteNo, entry);
     }
     if (param === '00065') entry.readings.levelCm = round(rawVal * 30.48, 1);
     if (param === '00060') entry.readings.dischargeM3s = round(rawVal * 0.0283168, 2);
-    if (latest?.dateTime) entry.measuredAt = latest.dateTime;
+    entry.measuredAt = cleanTime(latest?.dateTime) ?? entry.measuredAt;
   }
   return [...bySite.values()].filter((e) => e.readings.levelCm !== null || e.readings.dischargeM3s !== null);
 }
@@ -357,16 +385,16 @@ export function parseBfsOdl(payload) {
     const id = `bfs-odl:${slug}`;
     byId.set(id, {
       id,
-      upstreamId: String(p.id || p.ken || slug),
+      upstreamId: cleanText(p.id || p.ken || slug, 80),
       domain: 'radiation',
-      name: String(p.name || p.id || slug),
+      name: cleanText(p.name || p.id || slug),
       lat,
       lng,
       country: 'DE',
       source: 'bfs-odl',
       license: 'DL-DE->BY-2.0',
       officialUrl: 'https://odlinfo.bfs.de/',
-      measuredAt: p.end_measure || p.start_measure || p.timestamp || null,
+      measuredAt: cleanTime(p.end_measure || p.start_measure || p.timestamp),
       readings: { doseUsvH: round(dose, 3) },
     });
   }

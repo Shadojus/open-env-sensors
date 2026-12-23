@@ -14,3 +14,7 @@ __pycache__/
 Thumbs.db
 build/
 python/build/
+.env
+.env.*
+*.pem
+*.key

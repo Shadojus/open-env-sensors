@@ -17,6 +17,7 @@ ALLOWED_HOSTS = (
     "odlinfo.bfs.de",
     "www.imis.bfs.de",
 )
+_MAX_BODY_BYTES = 32 * 1024 * 1024
 _LOCAL_HOSTS = ("localhost", "127.0.0.1", "::1")
 
 _BREAKPOINTS = {
@@ -37,7 +38,7 @@ def is_allowed_url(url: str) -> bool:
         u = urlparse(url)
         if u.scheme != "https":
             return False
-        if u.username or u.password:
+        if u.username or u.password or u.port not in (None, 443):
             return False
         return (u.hostname or "").lower() in ALLOWED_HOSTS
     except Exception:
@@ -175,9 +176,14 @@ class EnvSensorsClient:
         req = urllib.request.Request(url, headers={"Accept": "application/json"})
         try:
             with urllib.request.urlopen(req, timeout=self.timeout) as r:
-                return json.loads(r.read().decode("utf-8"))
+                body = r.read(_MAX_BODY_BYTES + 1)
+            if len(body) > _MAX_BODY_BYTES:
+                raise EnvSensorsError("response too large")
+            return json.loads(body.decode("utf-8"))
         except urllib.error.URLError as ex:
             raise EnvSensorsError(str(ex)) from ex
+        except ValueError as ex:
+            raise EnvSensorsError("invalid JSON response") from ex
 
     def sensors(self, domain: Optional[str] = None, source: Optional[str] = None, limit: Optional[int] = None) -> Any:
         return self._get("/v1/sensors", {"domain": domain, "source": source, "limit": limit})

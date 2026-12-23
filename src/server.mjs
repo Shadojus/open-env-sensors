@@ -5,14 +5,16 @@ import { SOURCES, DOMAINS, seedSensors, querySensors, getSensor, sensorsNear } f
 
 /** Rate limiter keyed by IPv4 address or IPv6 /64 prefix. */
 export class RateLimiter {
-  constructor({ limit = 120, windowMs = 60_000, now = () => Date.now() } = {}) {
+  constructor({ limit = 120, windowMs = 60_000, maxKeys = 10_000, now = () => Date.now() } = {}) {
+    this.maxKeys = maxKeys;
+    this.nextSweep = 0;
     this.limit = limit;
     this.windowMs = windowMs;
     this.now = now;
     this.hits = new Map();
   }
-  static key(ip = '') {
-    ip = ip.replace(/^::ffff:/i, '');
+  static key(ip) {
+    ip = String(ip ?? '').replace(/^::ffff:/i, '');
     if (!isIPv6(ip)) return ip;
     const [head, tail] = ip.split('::');
     const h = head ? head.split(':') : [];
@@ -20,16 +22,25 @@ export class RateLimiter {
     const groups = ip.includes('::') ? [...h, ...Array(8 - h.length - t.length).fill('0'), ...t] : h;
     return groups.slice(0, 4).map((g) => g.toLowerCase().replace(/^0+(?=.)/, '')).join(':') + '::/64';
   }
+  /** Drops expired entries at most once per second, then the oldest one if still full. */
+  makeRoom(t) {
+    if (t >= this.nextSweep) {
+      this.nextSweep = t + 1000;
+      for (const [k, v] of this.hits) if (t >= v.reset) this.hits.delete(k);
+    }
+    if (this.hits.size >= this.maxKeys) this.hits.delete(this.hits.keys().next().value);
+  }
   check(ip) {
     const k = RateLimiter.key(ip);
     const t = this.now();
     let e = this.hits.get(k);
     if (!e || t >= e.reset) {
       e = { count: 0, reset: t + this.windowMs };
+      this.hits.delete(k);
+      if (this.hits.size >= this.maxKeys) this.makeRoom(t);
       this.hits.set(k, e);
     }
     e.count++;
-    if (this.hits.size > 10_000) for (const [kk, v] of this.hits) if (t >= v.reset) this.hits.delete(kk);
     return { allowed: e.count <= this.limit, remaining: Math.max(0, this.limit - e.count), retryAfterSec: Math.ceil((e.reset - t) / 1000) };
   }
 }
@@ -139,8 +150,20 @@ export function openApiSpec(serverUrl = 'http://localhost:8787') {
   };
 }
 
-export function createApp({ sensors = seedSensors(), limiter = new RateLimiter(), fetchImpl } = {}) {
-  return createServer(async (req, res) => {
+/**
+ * `liveLimiter` and `maxLive` bound live lookups, because each one calls the upstream
+ * services from this server's address. `publicUrl` is the server URL in /openapi.json.
+ */
+export function createApp({
+  sensors = seedSensors(),
+  limiter = new RateLimiter(),
+  liveLimiter = new RateLimiter({ limit: 20 }),
+  maxLive = 8,
+  publicUrl = '/',
+  fetchImpl,
+} = {}) {
+  let liveActive = 0;
+  const app = createServer({ maxHeaderSize: 8192, headersTimeout: 10_000, requestTimeout: 15_000 }, async (req, res) => {
     const send = (status, body, extra = {}) => {
       const text = JSON.stringify(body);
       const etag = '"' + createHash('sha256').update(text).digest('hex').slice(0, 32) + '"';
@@ -149,7 +172,8 @@ export function createApp({ sensors = seedSensors(), limiter = new RateLimiter()
         'access-control-allow-origin': '*',
         'access-control-allow-methods': 'GET, HEAD, OPTIONS',
         'x-content-type-options': 'nosniff',
-        'cache-control': 'public, max-age=30',
+        'content-security-policy': "default-src 'none'; frame-ancestors 'none'",
+        'cache-control': status === 200 ? 'public, max-age=30' : 'no-store',
         etag,
         ...extra,
       };
@@ -162,6 +186,8 @@ export function createApp({ sensors = seedSensors(), limiter = new RateLimiter()
     };
 
     try {
+      const rl = limiter.check(req.socket.remoteAddress);
+      if (!rl.allowed) return send(429, { error: 'rate_limited' }, { 'retry-after': String(rl.retryAfterSec) });
       if (req.method === 'OPTIONS') {
         res.writeHead(204, {
           'access-control-allow-origin': '*',
@@ -173,15 +199,15 @@ export function createApp({ sensors = seedSensors(), limiter = new RateLimiter()
       if (req.method !== 'GET' && req.method !== 'HEAD') {
         return send(405, { error: 'method_not_allowed' }, { allow: 'GET, HEAD, OPTIONS' });
       }
-      const rl = limiter.check(req.socket.remoteAddress);
-      if (!rl.allowed) return send(429, { error: 'rate_limited' }, { 'retry-after': String(rl.retryAfterSec) });
-
-      const url = new URL(req.url, 'http://localhost');
-      const p = url.pathname.replace(/\/+$/, '') || '/';
+      if (!req.url.startsWith('/')) return send(400, { error: 'bad_request' });
+      const url = new URL('http://localhost' + req.url);
+      let end = url.pathname.length;
+      while (end > 1 && url.pathname[end - 1] === '/') end--;
+      const p = url.pathname.slice(0, end);
       const sp = Object.fromEntries(url.searchParams);
 
       if (p === '/health') return send(200, { status: 'ok', sensors: sensors.length });
-      if (p === '/openapi.json') return send(200, openApiSpec(`http://${req.headers.host ?? 'localhost:8787'}`));
+      if (p === '/openapi.json') return send(200, openApiSpec(publicUrl));
       if (p === '/v1/sources') return send(200, SOURCES);
       if (p === '/v1/sensors') {
         const list = querySensors(sensors, sp);
@@ -205,6 +231,12 @@ export function createApp({ sensors = seedSensors(), limiter = new RateLimiter()
           return send(400, { error: 'missing_coordinates', message: 'Query parameters lat and lng are required' });
         }
         const live = sp.live === 'true' || sp.live === '1';
+        if (live) {
+          const lrl = liveLimiter.check(req.socket.remoteAddress);
+          if (!lrl.allowed) return send(429, { error: 'live_rate_limited' }, { 'retry-after': String(lrl.retryAfterSec) });
+          if (liveActive >= maxLive) return send(503, { error: 'live_busy' }, { 'retry-after': '5' });
+          liveActive++;
+        }
         let list;
         try {
           list = await sensorsNear(Number(sp.lat), Number(sp.lng), {
@@ -217,7 +249,10 @@ export function createApp({ sensors = seedSensors(), limiter = new RateLimiter()
             pool: live ? undefined : sensors,
           });
         } catch (err) {
+          if (!(err instanceof RangeError)) throw err;
           return send(400, { error: 'invalid_coordinates', message: err.message });
+        } finally {
+          if (live) liveActive--;
         }
         return send(200, {
           count: list.length,
@@ -230,7 +265,13 @@ export function createApp({ sensors = seedSensors(), limiter = new RateLimiter()
 
       const m = p.match(/^\/v1\/sensors\/(.+)$/);
       if (m) {
-        const item = getSensor(decodeURIComponent(m[1]), sensors);
+        let id;
+        try {
+          id = decodeURIComponent(m[1]);
+        } catch {
+          return send(400, { error: 'bad_request' });
+        }
+        const item = getSensor(id, sensors);
         return item ? send(200, item) : send(404, { error: 'not_found' });
       }
       return send(404, { error: 'not_found' });
@@ -238,9 +279,14 @@ export function createApp({ sensors = seedSensors(), limiter = new RateLimiter()
       return send(500, { error: 'internal_error' });
     }
   });
+  app.maxConnections = 1000;
+  return app;
 }
 
 export function serve({ port = 8787, host = '127.0.0.1', ...opts } = {}) {
   const app = createApp(opts);
-  return new Promise((resolve) => app.listen(port, host, () => resolve(app)));
+  return new Promise((resolve, reject) => {
+    app.once('error', reject);
+    app.listen(port, host, () => resolve(app));
+  });
 }

@@ -46,22 +46,29 @@ export const TOOLS = [
   },
 ];
 
-async function callTool(name, a = {}) {
+/** Only the documented arguments reach the engine. */
+function nearArgs(a) {
+  const { domain, source, radiusKm, limit, live } = a;
+  return { domain, source, radiusKm, limit, live };
+}
+
+async function callTool(name, args) {
+  const a = args !== null && typeof args === 'object' ? args : {};
   switch (name) {
     case 'find_env_sensors_near': {
-      const list = await sensorsNear(a.lat, a.lng, a);
+      const list = await sensorsNear(a.lat, a.lng, nearArgs(a));
       return { count: list.length, isLive: Boolean(list.isLive), fallback: Boolean(list.fallback), errors: list.errors ?? [], sensors: list };
     }
     case 'query_air_quality': {
-      const list = await sensorsNear(a.lat, a.lng, { ...a, domain: 'air' });
+      const list = await sensorsNear(a.lat, a.lng, { ...nearArgs(a), domain: 'air' });
       return { count: list.length, isLive: Boolean(list.isLive), fallback: Boolean(list.fallback), errors: list.errors ?? [], sensors: list };
     }
     case 'query_river_levels': {
-      const list = await sensorsNear(a.lat, a.lng, { ...a, domain: 'river' });
+      const list = await sensorsNear(a.lat, a.lng, { ...nearArgs(a), domain: 'river' });
       return { count: list.length, isLive: Boolean(list.isLive), fallback: Boolean(list.fallback), errors: list.errors ?? [], sensors: list };
     }
     case 'query_ambient_radiation': {
-      const list = await sensorsNear(a.lat, a.lng, { ...a, domain: 'radiation' });
+      const list = await sensorsNear(a.lat, a.lng, { ...nearArgs(a), domain: 'radiation' });
       return { count: list.length, isLive: Boolean(list.isLive), fallback: Boolean(list.fallback), errors: list.errors ?? [], sensors: list };
     }
     case 'list_env_sources':
@@ -72,6 +79,9 @@ async function callTool(name, a = {}) {
 }
 
 export async function handleMessage(msg) {
+  if (msg === null || typeof msg !== 'object' || Array.isArray(msg)) {
+    return { jsonrpc: '2.0', id: null, error: { code: -32600, message: 'Invalid Request' } };
+  }
   const { id, method, params } = msg;
   const isNote = id === undefined;
   const ok = (result) => ({ jsonrpc: '2.0', id, result });
