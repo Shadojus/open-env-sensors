@@ -227,7 +227,7 @@ export function createApp({
         '/v1/radiation/near': 'radiation',
       };
       if (p in nearRoutes) {
-        if (sp.lat === undefined || sp.lng === undefined) {
+        if (!sp.lat?.trim() || !sp.lng?.trim()) {
           return send(400, { error: 'missing_coordinates', message: 'Query parameters lat and lng are required' });
         }
         const live = sp.live === 'true' || sp.live === '1';

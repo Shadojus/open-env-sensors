@@ -226,6 +226,8 @@ const cleanText = (v, max = 200) =>
 /** Upstream timestamp unchanged if it is a parseable date, otherwise null. */
 const cleanTime = (v) => (typeof v === 'string' && v.length <= 40 && Number.isFinite(Date.parse(v)) ? v : null);
 
+const inRange = (lat, lng) => lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180;
+
 const round = (v, d = 1) => (Number.isFinite(v) ? Math.round(v * 10 ** d) / 10 ** d : null);
 
 /** Normalize WSV Pegelonline stations.json payload (`includeTimeseries=true&includeCurrentMeasurement=true`). */
@@ -235,7 +237,7 @@ export function parsePegelonline(payload) {
   for (const st of payload) {
     const lat = Number(st?.latitude);
     const lng = Number(st?.longitude);
-    if (!Number.isFinite(lat) || !Number.isFinite(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) continue;
+    if (!inRange(lat, lng)) continue;
     let levelCm = null;
     let dischargeM3s = null;
     let measuredAt = null;
@@ -281,7 +283,7 @@ export function parseSensorCommunity(payload) {
     if (!loc || loc.indoor === 1 || loc.indoor === '1' || loc.indoor === true) continue;
     const lat = Number(loc.latitude);
     const lng = Number(loc.longitude);
-    if (!Number.isFinite(lat) || !Number.isFinite(lng) || (lat === 0 && lng === 0)) continue;
+    if (!inRange(lat, lng) || (lat === 0 && lng === 0)) continue;
     let pm10 = null;
     let pm25 = null;
     if (Array.isArray(row.sensordatavalues)) {
@@ -336,7 +338,7 @@ export function parseUsgsWater(payload) {
     const geo = info?.geoLocation?.geogLocation;
     const lat = Number(geo?.latitude);
     const lng = Number(geo?.longitude);
-    if (!/^[A-Za-z0-9-]{1,40}$/.test(String(siteNo ?? '')) || !Number.isFinite(lat) || !Number.isFinite(lng)) continue;
+    if (!/^[A-Za-z0-9-]{1,40}$/.test(String(siteNo ?? '')) || !inRange(lat, lng)) continue;
     const param = ts?.variable?.variableCode?.[0]?.value;
     const pts = ts?.values?.[0]?.value;
     const latest = Array.isArray(pts) && pts.length ? pts[pts.length - 1] : null;
@@ -380,7 +382,7 @@ export function parseBfsOdl(payload) {
     const lat = Number(coords?.[1]);
     const p = f?.properties ?? {};
     const dose = Number(p.value ?? p.mw ?? p.odl);
-    if (!Number.isFinite(lat) || !Number.isFinite(lng) || !Number.isFinite(dose) || dose <= 0) continue;
+    if (!inRange(lat, lng) || !Number.isFinite(dose) || dose <= 0) continue;
     const slug = slugify(p.name || p.id || p.ken || f.id);
     const id = `bfs-odl:${slug}`;
     byId.set(id, {
