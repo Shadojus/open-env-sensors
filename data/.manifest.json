@@ -2,35 +2,31 @@
   "schema": 1,
   "package": "@shadojus/open-env-sensors",
   "generated": "2026-11-28T15:33:05.488Z",
-  "sensorCount": 216,
+  "sensorCount": 107,
   "sourceCount": 4,
   "byDomain": {
-    "air": 34,
-    "river": 125,
-    "radiation": 57
+    "air": 20,
+    "river": 47,
+    "radiation": 40
   },
   "bySource": {
-    "sensor-community": 24,
-    "pegelonline-wsv": 29,
-    "bfs-odl": 44,
-    "usgs-water": 30,
-    "open-meteo-cams": 10,
-    "safecast": 1,
-    "copernicus-glofas": 66,
-    "unscear-baseline": 12
+    "sensor-community": 20,
+    "pegelonline-wsv": 24,
+    "bfs-odl": 40,
+    "usgs-water": 23
   },
   "files": {
     "data/seed.json": {
-      "bytes": 113689,
-      "sha256": "cdf05c403941d67cde325754b3d1fa4146d1f8985cf0e8a2ac11d666f2c9ba99"
+      "bytes": 54160,
+      "sha256": "046589dbfbe36c0e0fe44c5188fd9fb841635fe082b4434ac9be8d45966d9d68"
     },
     "data/SOURCES.json": {
-      "bytes": 3433,
-      "sha256": "a077873c22a484695efa7f0b33a291c1f75f69862813d2f9603bad6b8e146a2f"
+      "bytes": 3590,
+      "sha256": "3dffbc00fe3ef055037096b58a8248a59b0e18f1a536c332007b4c2fa9f2cfae"
     },
     "data/sensors.sqlite": {
-      "bytes": 167936,
-      "sha256": "e5e5ac4fbb0f061e6cb9ffa54e6d4109cb2308ff90b4153fe1de82e3064913dc"
+      "bytes": 86016,
+      "sha256": "24d97ed4db6a3c7b2b9e36c8d63bbff90b00c57dfc426dfa26a8f7e546b2cd29"
     }
   }
 }

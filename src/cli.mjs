@@ -1,18 +1,22 @@
 #!/usr/bin/env node
 import { realpathSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { SOURCES, seedSensors, querySensors, getSensor, sensorsNear, computeAqi } from './index.mjs';
+import { SOURCES, VERSION, seedSensors, querySensors, getSensor, sensorsNear, computeAqi } from './index.mjs';
 
 const HELP = `open-env-sensors - environmental telemetry normalizer (air, rivers, radiation)
 
 Usage:
-  open-env-sensors near <lat,lng | lat lng> [--domain air|river|radiation] [--radius KM] [--limit N] [--live] [--json]
+  open-env-sensors near <lat,lng | lat lng> [--domain air|river|radiation] [--source S] [--radius KM] [--limit N] [--live] [--json]
   open-env-sensors sensors [--domain D] [--source S] [--country CC] [--limit N] [--json]
   open-env-sensors sensor <id> [--json]
   open-env-sensors aqi [--pm25 V] [--pm10 V] [--no2 V] [--o3 V]
   open-env-sensors sources
   open-env-sensors serve [--port 8787] [--host 127.0.0.1]
   open-env-sensors --mcp          Run MCP server on stdio
+  open-env-sensors --version
+
+Without --live the answers come from the stored snapshot bundled with the package, not from
+current readings. With --live the upstream sources are asked; notes about failed sources go to stderr.
 `;
 
 function parse(argv) {
@@ -22,7 +26,7 @@ function parse(argv) {
     const a = argv[i];
     if (a.startsWith('--')) {
       const k = a.slice(2);
-      if (['json', 'live', 'mcp', 'help'].includes(k)) flags[k] = true;
+      if (['json', 'live', 'mcp', 'help', 'version'].includes(k)) flags[k] = true;
       else flags[k] = argv[++i];
     } else if (a === '-h') {
       flags.help = true;
@@ -44,9 +48,19 @@ function parseLatLng(pos, startIdx = 1) {
 
 function formatLine(s) {
   const dist = s.distanceKm !== undefined ? `${s.distanceKm.toFixed(1).padStart(6)} km  ` : '';
-  if (s.domain === 'air') return `${dist}[AIR] ${s.id.padEnd(36)} AQI ${String(s.aqi ?? '-').padStart(3)} (${s.aqiCategory ?? '-'}) PM2.5=${s.readings.pm25 ?? '-'} ug/m3`;
-  if (s.domain === 'river') return `${dist}[RIV] ${s.id.padEnd(36)} W=${s.readings.levelCm ?? '-'} cm  Q=${s.readings.dischargeM3s ?? '-'} m3/s`;
-  return `${dist}[RAD] ${s.id.padEnd(36)} ${s.readings.doseUsvH ?? '-'} uSv/h`;
+  const r = s.readings ?? {};
+  const when = `  @ ${s.measuredAt ?? 'time unknown'}`;
+  if (s.domain === 'air') return `${dist}[AIR] ${s.id.padEnd(36)} AQI ${String(s.aqi ?? '-').padStart(3)} (${s.aqiCategory ?? '-'}) PM2.5=${r.pm25 ?? '-'} PM10=${r.pm10 ?? '-'} ug/m3${when}`;
+  if (s.domain === 'river') return `${dist}[RIV] ${s.id.padEnd(36)} W=${r.levelCm ?? '-'} cm  Q=${r.dischargeM3s ?? '-'} m3/s${when}`;
+  return `${dist}[RAD] ${s.id.padEnd(36)} ${r.doseUsvH ?? '-'} uSv/h${when}`;
+}
+
+/** Says on stderr where a near result came from, so stdout stays plain data. */
+function explainNear(list, live) {
+  const note = (t) => process.stderr.write(`note: ${t}\n`);
+  for (const e of list.errors ?? []) note(`live source ${e.source} failed: ${e.error}`);
+  if (list.fallback) note('showing the stored snapshot instead of live data, check the measuredAt times');
+  else if (live && !list.isLive) note('no live station in reach');
 }
 
 export async function main(argv = process.argv.slice(2), out = (s) => process.stdout.write(s + '\n')) {
@@ -56,6 +70,10 @@ export async function main(argv = process.argv.slice(2), out = (s) => process.st
     return null;
   }
   const cmd = pos[0];
+  if (flags.version) {
+    out(VERSION);
+    return 0;
+  }
   if (!cmd || flags.help || cmd === 'help') {
     out(HELP);
     return 0;
@@ -69,13 +87,21 @@ export async function main(argv = process.argv.slice(2), out = (s) => process.st
         process.stderr.write('usage: near <lat> <lng> | near <lat>,<lng>\n');
         return 1;
       }
-      const list = await sensorsNear(lat, lng, {
-        domain: flags.domain,
-        source: flags.source,
-        radiusKm: flags.radius !== undefined ? Number(flags.radius) : 100,
-        limit: flags.limit !== undefined ? Number(flags.limit) : 25,
-        live: Boolean(flags.live),
-      });
+      let list;
+      try {
+        list = await sensorsNear(lat, lng, {
+          domain: flags.domain,
+          source: flags.source,
+          radiusKm: flags.radius,
+          limit: flags.limit,
+          live: Boolean(flags.live),
+        });
+      } catch (err) {
+        if (!(err instanceof RangeError)) throw err;
+        process.stderr.write(`${err.message}\n`);
+        return 1;
+      }
+      explainNear(list, Boolean(flags.live));
       print(list, (l) => l.map(formatLine).join('\n') || 'No sensors found.');
       return 0;
     }
@@ -90,6 +116,10 @@ export async function main(argv = process.argv.slice(2), out = (s) => process.st
       return 0;
     }
     case 'sensor': {
+      if (!pos[1]) {
+        process.stderr.write('usage: sensor <id>\n');
+        return 1;
+      }
       const s = getSensor(pos[1]);
       if (!s) {
         process.stderr.write('not found\n');
@@ -114,6 +144,10 @@ export async function main(argv = process.argv.slice(2), out = (s) => process.st
       const { serve } = await import('./server.mjs');
       const port = Number(flags.port ?? 8787);
       const host = flags.host ?? '127.0.0.1';
+      if (!Number.isInteger(port) || port < 0 || port > 65535) {
+        process.stderr.write('usage: serve [--port 0-65535] [--host ADDRESS]\n');
+        return 1;
+      }
       await serve({ port, host });
       out(`open-env-sensors listening on http://${host}:${port}`);
       return null;

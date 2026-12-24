@@ -1,7 +1,7 @@
 import { createServer } from 'node:http';
 import { createHash } from 'node:crypto';
 import { isIPv6 } from 'node:net';
-import { SOURCES, DOMAINS, seedSensors, querySensors, getSensor, sensorsNear } from './index.mjs';
+import { SOURCES, DOMAINS, VERSION, DEFAULT_LIVE_SOURCES, LIVE_RADIUS_KM, seedSensors, querySensors, getSensor, sensorsNear } from './index.mjs';
 
 /** Rate limiter keyed by IPv4 address or IPv6 /64 prefix. */
 export class RateLimiter {
@@ -47,82 +47,88 @@ export class RateLimiter {
 
 export function openApiSpec(serverUrl = 'http://localhost:8787') {
   const q = (name, schema, description, required = false) => ({ name, in: 'query', required, schema, description });
-  const ok = (ref) => ({ 200: { description: 'OK', content: { 'application/json': { schema: ref } } } });
+  const json = (description, ref) => ({ description, content: { 'application/json': { schema: ref } } });
+  const error = (description) => json(description, { $ref: '#/components/schemas/Error' });
+  const limited = { 429: error('Too many requests, see the Retry-After header') };
+  const ok = (ref, more = {}) => ({ 200: json('OK', ref), ...limited, ...more });
+  const liveRadius = Object.entries(LIVE_RADIUS_KM).map(([k, v]) => `${k} ${v} km`).join(', ');
   const nearParams = [
     q('lat', { type: 'number', minimum: -90, maximum: 90 }, 'Latitude in decimal degrees', true),
     q('lng', { type: 'number', minimum: -180, maximum: 180 }, 'Longitude in decimal degrees', true),
-    q('radiusKm', { type: 'number', minimum: 0 }, 'Search radius in kilometers (default 100)'),
-    q('limit', { type: 'integer', minimum: 1, maximum: 500 }, 'Max stations returned (default 25)'),
-    q('live', { type: 'boolean' }, 'Fetch live upstream telemetry instead of bundled seed'),
+    q('radiusKm', { type: 'number', minimum: 0, default: 100 }, `Search radius in kilometers. Live lookups ask each source for at most: ${liveRadius}.`),
+    q('limit', { type: 'integer', minimum: 1, maximum: 500, default: 25 }, 'Max stations returned'),
+    q('source', { enum: DEFAULT_LIVE_SOURCES }, 'Only this upstream source'),
+    q('live', { type: 'boolean', default: false }, 'Ask the upstream sources now instead of searching the stored snapshot'),
   ];
+  const near = (operationId, summary, extra = []) => ({
+    get: {
+      operationId,
+      summary,
+      parameters: [...nearParams, ...extra],
+      responses: ok(
+        { $ref: '#/components/schemas/SensorList' },
+        { 400: error('lat or lng missing or out of range'), 503: error('Too many live lookups at once, try again shortly') },
+      ),
+    },
+  });
   return {
     openapi: '3.1.0',
     info: {
       title: 'open-env-sensors',
-      version: '1.0.0',
-      description: 'Unified environmental telemetry API for Air Quality (PM2.5, PM10, NO2, O3, US EPA AQI), River Water Levels (cm, m3/s), and Ambient Gamma Radiation (uSv/h).',
+      version: VERSION,
+      description:
+        'Air quality (PM2.5, PM10, US EPA AQI), river levels (cm, m3/s) and ambient gamma dose rate (uSv/h) from Sensor.Community, WSV Pegelonline, USGS NWIS and BfS ODL-Info in one format. Without live=true the answers come from a stored snapshot: check measuredAt.',
       license: { name: 'MIT', identifier: 'MIT' },
     },
     servers: [{ url: serverUrl }],
     paths: {
-      '/health': { get: { operationId: 'health', responses: ok({ type: 'object' }) } },
-      '/openapi.json': { get: { operationId: 'openapi', responses: ok({ type: 'object' }) } },
-      '/v1/sources': { get: { operationId: 'listSources', responses: ok({ type: 'object' }) } },
+      '/health': { get: { operationId: 'health', summary: 'Liveness and size of the stored snapshot', responses: ok({ $ref: '#/components/schemas/Health' }) } },
+      '/openapi.json': { get: { operationId: 'openapi', summary: 'This document', responses: ok({ type: 'object' }) } },
+      '/v1/sources': { get: { operationId: 'listSources', summary: 'Upstream sources, licenses and allowed hosts', responses: ok({ type: 'object' }) } },
       '/v1/sensors': {
         get: {
           operationId: 'listSensors',
+          summary: 'Stations of the stored snapshot',
           parameters: [
             q('domain', { enum: DOMAINS }, 'Sensor domain (air, river, radiation)'),
-            q('source', { type: 'string' }, 'Upstream source ID'),
+            q('source', { enum: DEFAULT_LIVE_SOURCES }, 'Upstream source ID'),
             q('country', { type: 'string' }, 'ISO-3166-1 alpha-2 country code'),
-            q('limit', { type: 'integer', minimum: 1, maximum: 500 }, 'Max stations'),
+            q('limit', { type: 'integer', minimum: 1, maximum: 500, default: 100 }, 'Max stations'),
           ],
           responses: ok({ $ref: '#/components/schemas/SensorList' }),
         },
       },
-      '/v1/sensors/near': {
-        get: {
-          operationId: 'sensorsNear',
-          parameters: [...nearParams, q('domain', { enum: DOMAINS }, 'Optional domain filter')],
-          responses: ok({ $ref: '#/components/schemas/SensorList' }),
-        },
-      },
-      '/v1/air/near': {
-        get: {
-          operationId: 'airNear',
-          parameters: nearParams,
-          responses: ok({ $ref: '#/components/schemas/SensorList' }),
-        },
-      },
-      '/v1/rivers/near': {
-        get: {
-          operationId: 'riversNear',
-          parameters: nearParams,
-          responses: ok({ $ref: '#/components/schemas/SensorList' }),
-        },
-      },
-      '/v1/radiation/near': {
-        get: {
-          operationId: 'radiationNear',
-          parameters: nearParams,
-          responses: ok({ $ref: '#/components/schemas/SensorList' }),
-        },
-      },
+      '/v1/sensors/near': near('sensorsNear', 'Stations of all domains near a point', [q('domain', { enum: DOMAINS }, 'Optional domain filter')]),
+      '/v1/air/near': near('airNear', 'Air quality stations near a point'),
+      '/v1/rivers/near': near('riversNear', 'River gauges near a point'),
+      '/v1/radiation/near': near('radiationNear', 'Gamma dose rate probes near a point'),
       '/v1/sensors/{id}': {
         get: {
           operationId: 'getSensor',
+          summary: 'One station of the stored snapshot',
           parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'string' } }],
-          responses: { ...ok({ $ref: '#/components/schemas/EnvSensor' }), 404: { description: 'Not found' } },
+          responses: ok({ $ref: '#/components/schemas/EnvSensor' }, { 400: error('Malformed id'), 404: error('Not found') }),
         },
       },
     },
     components: {
       schemas: {
+        Error: {
+          type: 'object',
+          required: ['error'],
+          properties: { error: { type: 'string' }, message: { type: 'string' } },
+        },
+        Health: {
+          type: 'object',
+          required: ['status', 'sensors'],
+          properties: { status: { const: 'ok' }, version: { type: 'string' }, sensors: { type: 'integer' } },
+        },
         EnvSensor: {
           type: 'object',
           required: ['id', 'domain', 'name', 'lat', 'lng', 'source', 'license', 'readings'],
           properties: {
-            id: { type: 'string' },
+            id: { type: 'string', description: '<source>:<station>' },
+            upstreamId: { type: 'string', description: 'Station id at the source' },
             domain: { enum: DOMAINS },
             name: { type: 'string' },
             lat: { type: 'number' },
@@ -131,17 +137,33 @@ export function openApiSpec(serverUrl = 'http://localhost:8787') {
             source: { type: 'string' },
             license: { type: 'string' },
             officialUrl: { type: 'string', format: 'uri' },
-            measuredAt: { type: ['string', 'null'] },
-            readings: { type: 'object' },
-            aqi: { type: ['integer', 'null'] },
+            measuredAt: { type: ['string', 'null'], description: 'Time of the reading as the source reports it' },
+            readings: {
+              type: 'object',
+              description: 'air: pm25, pm10, no2, o3 in ug/m3. river: levelCm, dischargeM3s. radiation: doseUsvH. A value the source does not deliver is null.',
+              additionalProperties: { type: ['number', 'null'] },
+            },
+            aqi: { type: ['integer', 'null'], description: 'US EPA AQI formula applied to the current reading (air only)' },
             aqiCategory: { type: ['string', 'null'] },
-            distanceKm: { type: 'number' },
+            aqiDominant: { type: ['string', 'null'] },
+            stationType: { type: ['string', 'null'] },
+            water: { type: ['string', 'null'], description: 'Name of the river (river only)' },
+            riverKm: { type: ['number', 'null'] },
+            distanceKm: { type: 'number', description: 'Distance to the requested point (near routes only)' },
           },
         },
         SensorList: {
           type: 'object',
+          required: ['count', 'isLive', 'fallback', 'errors', 'sensors'],
           properties: {
             count: { type: 'integer' },
+            isLive: { type: 'boolean', description: 'The stations were fetched from the sources for this request' },
+            fallback: { type: 'boolean', description: 'A live source failed, the list is the stored snapshot instead' },
+            errors: {
+              type: 'array',
+              description: 'Live sources that failed',
+              items: { type: 'object', properties: { source: { type: 'string' }, error: { type: 'string' } } },
+            },
             sensors: { type: 'array', items: { $ref: '#/components/schemas/EnvSensor' } },
           },
         },
@@ -206,7 +228,7 @@ export function createApp({
       const p = url.pathname.slice(0, end);
       const sp = Object.fromEntries(url.searchParams);
 
-      if (p === '/health') return send(200, { status: 'ok', sensors: sensors.length });
+      if (p === '/health') return send(200, { status: 'ok', version: VERSION, sensors: sensors.length });
       if (p === '/openapi.json') return send(200, openApiSpec(publicUrl));
       if (p === '/v1/sources') return send(200, SOURCES);
       if (p === '/v1/sensors') {
@@ -239,11 +261,11 @@ export function createApp({
         }
         let list;
         try {
-          list = await sensorsNear(Number(sp.lat), Number(sp.lng), {
+          list = await sensorsNear(sp.lat, sp.lng, {
             domain: nearRoutes[p],
             source: sp.source,
-            radiusKm: sp.radiusKm !== undefined ? Number(sp.radiusKm) : 100,
-            limit: sp.limit !== undefined ? Number(sp.limit) : 25,
+            radiusKm: sp.radiusKm,
+            limit: sp.limit,
             live,
             fetchImpl,
             pool: live ? undefined : sensors,

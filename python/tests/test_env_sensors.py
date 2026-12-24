@@ -4,6 +4,7 @@ import os
 import shutil
 import sys
 import unittest
+import urllib.error
 from pathlib import Path
 from unittest import mock
 
@@ -23,6 +24,7 @@ from shadojus_env_sensors import (
     load_seed,
     load_sources,
     sensors_near,
+    sub_index,
 )
 
 
@@ -120,6 +122,44 @@ class TestEnvSensors(unittest.TestCase):
             with mock.patch("urllib.request.urlopen", return_value=FakeResp(b"[1,2,3]")):
                 with self.assertRaises(EnvSensorsError):
                     c.sources()
+
+    def test_same_rules_as_the_node_engine(self):
+        # EPA truncation and bracket edges, rounded half up like the Node engine
+        for value, want in ((9.0, 50), (9.09, 50), (9.1, 51), (12.4, 57), (35.49, 100), (35.5, 101), (225.5, 301), (325.4, 500)):
+            self.assertEqual(sub_index("pm25", value), want, value)
+        self.assertIsNone(sub_index("pm25", True))
+        self.assertEqual(
+            compute_aqi(12.4, 28.0, 19.0, 44.0),
+            {"aqi": 57, "category": "Moderate", "dominant": "pm25", "subIndices": {"pm25": 57, "pm10": 26, "no2": 9, "o3": 20}},
+        )
+        # The snapshot only holds the four declared sources
+        declared = {s["id"] for s in load_sources()["sources"]}
+        self.assertEqual({s["source"] for s in load_seed()}, declared)
+        only = sensors_near(52.52, 13.405, radius_km=60, limit=500, source="bfs-odl")
+        self.assertTrue(only and all(s["source"] == "bfs-odl" for s in only))
+        for bad in (None, "", True, "x"):
+            with self.assertRaises(ValueError):
+                sensors_near(bad, 13.4)
+
+    def test_client_live_and_http_errors(self):
+        c = EnvSensorsClient()
+        with mock.patch("urllib.request.urlopen", side_effect=lambda *a, **k: fake({"ok": 1})) as u:
+            c.rivers_near(50.94, 6.96, radius_km=50, live=True)
+            c.sensors_near(50.94, 6.96, source="pegelonline-wsv", live=False)
+            c.sensors(country="DE")
+            c.health()
+        urls = [call[0][0].full_url for call in u.call_args_list]
+        self.assertIn("live=true", urls[0])
+        self.assertIn("radiusKm=50", urls[0])
+        self.assertIn("source=pegelonline-wsv", urls[1])
+        self.assertIn("live=false", urls[1])
+        self.assertIn("country=DE", urls[2])
+        self.assertTrue(urls[3].endswith("/health"))
+        err = urllib.error.HTTPError("http://localhost:8787/x", 429, "Too Many Requests", {}, None)
+        with mock.patch("urllib.request.urlopen", side_effect=err):
+            with self.assertRaises(EnvSensorsError) as caught:
+                c.sources()
+        self.assertEqual(caught.exception.status, 429)
 
     def test_cli(self):
         with mock.patch("sys.stdout", new_callable=io.StringIO) as out:

@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://www.pegelonline.wsv.de https://data.sensor.community https://www.imis.bfs.de; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Open Environmental Sensors — Dark-Instrument Telemetry Explorer</title>
+  <title>Open Environmental Sensors — air quality, river levels, gamma dose rate</title>
+  <meta name="description" content="Explorer for open-env-sensors: a stored snapshot and, on request, live readings from Sensor.Community, WSV Pegelonline and BfS ODL-Info around a point.">
   <link rel="stylesheet" href="explorer.css">
 </head>
 <body>
@@ -20,7 +21,7 @@
       <div class="hud-actions">
         <div id="statusBadge" class="status-badge seed">
           <span class="status-dot"></span>
-          <span id="statusText">STORED SNAPSHOT (<span id="statTotal">94</span> STATIONS)</span>
+          <span id="statusText">STORED SNAPSHOT (<span id="statTotal">…</span> STATIONS)</span>
         </div>
         <button id="btnSyncLive" type="button" class="btn-hud">⚡ Load live data</button>
         <button id="btnResetSeed" type="button" class="btn-hud" style="display:none">↺ Stored snapshot</button>
@@ -31,19 +32,19 @@
   <section class="control-bar">
     <div class="filter-chips">
       <button type="button" class="chip active" data-domain="all">
-        ALL <span id="chipAllCount">(94)</span>
+        ALL <span id="chipAllCount"></span>
       </button>
       <button type="button" class="chip" data-domain="air">
         <span class="chip-dot" style="background:#10b981"></span>
-        Air Quality <span id="chipAirCount">(32)</span>
+        Air Quality <span id="chipAirCount"></span>
       </button>
       <button type="button" class="chip" data-domain="river">
         <span class="chip-dot" style="background:#38bdf8"></span>
-        River Levels <span id="chipRiverCount">(32)</span>
+        River Levels <span id="chipRiverCount"></span>
       </button>
       <button type="button" class="chip" data-domain="radiation">
         <span class="chip-dot" style="background:#f59e0b"></span>
-        Gamma Radiation <span id="chipRadCount">(30)</span>
+        Gamma Radiation <span id="chipRadCount"></span>
       </button>
     </div>
     <div class="search-box">
@@ -59,8 +60,8 @@
         <div class="panel-controls">
           <button id="btnZoomOut" type="button" class="btn-mini" aria-label="Zoom out">−</button>
           <button id="btnZoomIn" type="button" class="btn-mini" aria-label="Zoom in">+</button>
-          <button id="btnPresetWorld" type="button" class="btn-mini active" data-preset="world">WORLD</button>
-          <button id="btnPresetEurope" type="button" class="btn-mini" data-preset="europe">EUROPE</button>
+          <button id="btnPresetWorld" type="button" class="btn-mini" data-preset="world">WORLD</button>
+          <button id="btnPresetEurope" type="button" class="btn-mini active" data-preset="europe">EUROPE</button>
           <button id="btnPresetUS" type="button" class="btn-mini" data-preset="us">NORTH AMERICA</button>
         </div>
       </div>
@@ -80,7 +81,8 @@
       <div class="map-legend">
         <span class="legend-item"><span class="legend-dot" style="background:#10b981"></span> Air (AQI Good ≤50)</span>
         <span class="legend-item"><span class="legend-dot" style="background:#eab308"></span> Air (Moderate ≤100)</span>
-        <span class="legend-item"><span class="legend-dot" style="background:#ef4444"></span> Air (Unhealthy &gt;100)</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#f97316"></span> Air (Sensitive groups ≤150)</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#ef4444"></span> Air (Unhealthy &gt;150)</span>
         <span class="legend-item"><span class="legend-dot" style="background:#38bdf8"></span> River Gauge (cm, m³/s)</span>
         <span class="legend-item"><span class="legend-dot" style="background:#f59e0b"></span> Gamma ODL (µSv/h)</span>
       </div>
@@ -102,7 +104,7 @@
     <section class="panel">
       <div class="panel-header">
         <div class="panel-title">▣ Station Telemetry Readout</div>
-        <span class="hud-badge-tag">SI + US EPA 2024 AQI</span>
+        <span class="hud-badge-tag">SI UNITS + US EPA AQI FORMULA</span>
       </div>
       <div id="detailContainer" class="detail-container"></div>
     </section>

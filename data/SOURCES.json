@@ -13,7 +13,7 @@
       "license": "ODbL / Open Data (database contents under DbCL)",
       "attribution": "Sensor.Community contributors",
       "units": { "pm25": "ug/m3", "pm10": "ug/m3" },
-      "notes": "Citizen-science optical PM sensors (P1 = PM10, P2 = PM2.5) queried via spatial area filter (5..50 km). Indoor sensors are skipped."
+      "notes": "Citizen-science optical PM sensors (P1 = PM10, P2 = PM2.5) queried via spatial area filter (at most 25 km around the point). Indoor sensors are skipped. Readings are instantaneous and uncalibrated."
     },
     {
       "id": "pegelonline-wsv",
@@ -25,7 +25,7 @@
       "license": "DL-DE->Zero-2.0",
       "attribution": "Wasserstraßen- und Schifffahrtsverwaltung des Bundes (WSV), www.pegelonline.wsv.de",
       "units": { "levelCm": "cm", "dischargeM3s": "m3/s" },
-      "notes": "Timeseries W (water level, cm) and Q (discharge, m3/s) queried via spatial radius filter (10..100 km)."
+      "notes": "Timeseries W (water level, cm) and Q (discharge, m3/s) queried via spatial radius filter (at most 100 km around the point). Germany only."
     },
     {
       "id": "usgs-water",
@@ -37,7 +37,7 @@
       "license": "Public Domain (US Government work)",
       "attribution": "U.S. Geological Survey",
       "units": { "levelCm": "cm (from ft, 00065)", "dischargeM3s": "m3/s (from ft3/s, 00060)" },
-      "notes": "Parameter 00065 gage height (ft) and 00060 discharge (ft3/s) queried dynamically via bounding box (clamped to <= 4 deg span) and converted to SI."
+      "notes": "Parameter 00065 gage height (ft) and 00060 discharge (ft3/s) queried via bounding box (at most about 20 km around the point) and converted to SI. United States only."
     },
     {
       "id": "bfs-odl",
@@ -45,11 +45,11 @@
       "domain": "radiation",
       "host": "www.imis.bfs.de",
       "url": "https://odlinfo.bfs.de",
-      "liveUrl": "https://www.imis.bfs.de/ogc/opendata/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=opendata:odlinfo_odl_1h_latest&outputFormat=application/json&maxFeatures=50&BBOX={west},{south},{east},{north}",
+      "liveUrl": "https://www.imis.bfs.de/ogc/opendata/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=opendata:odlinfo_odl_1h_latest&outputFormat=application/json&maxFeatures=400&BBOX={west},{south},{east},{north}",
       "license": "DL-DE->BY-2.0",
       "attribution": "Bundesamt für Strahlenschutz (BfS), odlinfo.bfs.de",
       "units": { "doseUsvH": "uSv/h" },
-      "notes": "Ambient dose rate (H*(10)), 1-hour values queried via WFS spatial BBOX with maxFeatures=50. Natural background is roughly 0.05-0.20 uSv/h."
+      "notes": "Ambient dose rate (H*(10)), 1-hour values queried via WFS spatial BBOX (at most 100 km around the point). Germany only. Natural background there is roughly 0.05-0.20 uSv/h."
     }
   ],
   "allowedHosts": [

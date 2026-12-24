@@ -32,6 +32,7 @@ export interface EnvSensor {
   aqi?: number | null;
   aqiCategory?: string | null;
   aqiDominant?: string | null;
+  stationType?: string | null;
   water?: string | null;
   riverKm?: number | null;
   distanceKm?: number;
@@ -44,11 +45,15 @@ export interface AqiResult {
   subIndices: Partial<Record<'pm25' | 'pm10' | 'no2' | 'o3', number>>;
 }
 
+export type SourceId = 'sensor-community' | 'pegelonline-wsv' | 'usgs-water' | 'bfs-odl';
+
 export interface NearOptions {
   domain?: SensorDomain;
-  source?: string;
+  source?: SourceId;
+  /** Search radius in km, default 100. Live lookups ask each source for at most LIVE_RADIUS_KM. */
   radiusKm?: number;
   limit?: number;
+  /** Ask the upstream sources now instead of searching the stored snapshot. */
   live?: boolean;
   fetchImpl?: typeof fetch;
   timeoutMs?: number;
@@ -56,7 +61,9 @@ export interface NearOptions {
 }
 
 export type SensorMatchList = EnvSensor[] & {
+  /** The stations were fetched from the sources for this call. */
   isLive: boolean;
+  /** A live source failed and the list is the stored snapshot instead. */
   fallback: boolean;
   errors: Array<{ source: string; error: string }>;
 };
@@ -74,13 +81,21 @@ export declare const SOURCES: {
     liveUrl?: string;
     license: string;
     attribution: string;
+    units: Record<string, string>;
+    notes: string;
   }>;
   allowedHosts: string[];
 };
 
+export declare const VERSION: string;
 export declare const DOMAINS: SensorDomain[];
+export declare const LIVE_RADIUS_KM: Record<SourceId, number>;
+export declare const LIVE_COVERAGE: Partial<Record<SourceId, [south: number, west: number, north: number, east: number]>>;
+export declare const AQI_CATEGORIES: Array<{ max: number; name: string }>;
+export declare const BREAKPOINTS: Record<'pm25' | 'pm10' | 'no2' | 'o3', Array<[concLow: number, concHigh: number, aqiLow: number, aqiHigh: number]>>;
+export declare function selectLiveSources(lat: number, lng: number, opts?: { domain?: SensorDomain; source?: string }): SourceId[];
 export declare const ALLOWED_HOSTS: string[];
-export declare const DEFAULT_LIVE_SOURCES: string[];
+export declare const DEFAULT_LIVE_SOURCES: SourceId[];
 export declare const LIVE_URLS: Record<string, string>;
 
 export declare function computeBbox(
@@ -110,7 +125,7 @@ export declare function fetchAllowed(url: string, opts?: { fetchImpl?: typeof fe
 export declare function seedSensors(): EnvSensor[];
 export declare function getSensor(id: string, pool?: EnvSensor[]): EnvSensor | null;
 export declare function querySensors(pool?: EnvSensor[], opts?: { domain?: SensorDomain; source?: string; country?: string; limit?: number }): EnvSensor[];
-export declare function sensorsNear(lat: number, lng: number, opts?: NearOptions): Promise<SensorMatchList>;
+export declare function sensorsNear(lat: number | string, lng: number | string, opts?: NearOptions): Promise<SensorMatchList>;
 export declare function parsePegelonline(payload: unknown): EnvSensor[];
 export declare function parseSensorCommunity(payload: unknown): EnvSensor[];
 export declare function parseUsgsWater(payload: unknown): EnvSensor[];

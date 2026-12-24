@@ -1,13 +1,13 @@
 {
   "name": "@shadojus/open-env-sensors",
   "version": "1.0.0",
-  "description": "Zero-dependency environmental telemetry normalizer, SQLite engine, REST API, CLI, and MCP server for Air Quality (PM2.5, PM10, NO2, O3, US EPA AQI), River Water Levels (cm, m3/s), and Ambient Gamma Radiation (uSv/h).",
+  "description": "Zero-dependency normalizer, SQLite store, REST API, CLI and MCP server for air quality (PM2.5, PM10, US EPA AQI formula), river levels (cm, m3/s) and ambient gamma dose rate (uSv/h) from Sensor.Community, WSV Pegelonline, USGS and BfS ODL-Info.",
   "license": "MIT",
   "type": "module",
   "author": "Shadojus",
   "repository": {
     "type": "git",
-    "url": "https://github.com/shadojus/open-env-sensors.git"
+    "url": "git+https://github.com/Shadojus/open-env-sensors.git"
   },
   "homepage": "https://shadojus.github.io/open-env-sensors/",
   "engines": {
@@ -36,6 +36,7 @@
   ],
   "scripts": {
     "test": "node --test test/*.test.mjs",
+    "test:python": "python -m unittest discover -s python/tests",
     "start": "node ./src/cli.mjs serve",
     "mcp": "node ./src/cli.mjs --mcp",
     "build:data": "node ./tools/build-data.mjs"

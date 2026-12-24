@@ -1,6 +1,16 @@
-// US EPA AQI (2024 PM2.5 revision). Inputs in ug/m3; NO2 and O3 are converted to ppb
-// at 25 C / 1 atm (NO2: 1 ppb = 1.88 ug/m3, O3: 1 ppb = 1.96 ug/m3).
-// Each bracket: [concLow, concHigh, aqiLow, aqiHigh].
+// US EPA AQI, technical assistance document of May 2024 (PM2.5 breakpoints as revised in 2024).
+// Inputs in ug/m3. NO2 and O3 are converted to ppb at 25 C / 1 atm
+// (NO2: 1 ppb = 1.88 ug/m3, O3: 1 ppb = 1.96 ug/m3).
+//
+// As EPA prescribes, the concentration is truncated first (PM2.5 to 0.1 ug/m3, everything else to
+// whole units) and then interpolated inside its bracket: [concLow, concHigh, aqiLow, aqiHigh].
+//
+// The official index is defined on averages (PM: 24 hours, O3: 8 hours, NO2: 1 hour). This module
+// applies the same formula to whatever value it is given. For a single sensor reading the result
+// is an indication, not an official AQI.
+//
+// O3: the 8-hour table ends at 200 ppb (AQI 300). EPA continues above that with 1-hour values
+// (405-604 ppb for 301-500). With one input value the last bracket bridges 201-604 ppb.
 
 export const AQI_CATEGORIES = [
   { max: 50, name: 'Good' },
@@ -12,13 +22,15 @@ export const AQI_CATEGORIES = [
 ];
 
 export const BREAKPOINTS = {
-  pm25: [[0, 9, 0, 50], [9, 35.4, 50, 100], [35.4, 55.4, 100, 150], [55.4, 125.4, 150, 200], [125.4, 225.4, 200, 300], [225.4, 325.4, 300, 500]],
-  pm10: [[0, 54, 0, 50], [54, 154, 50, 100], [154, 254, 100, 150], [254, 354, 150, 200], [354, 424, 200, 300], [424, 604, 300, 500]],
-  no2: [[0, 53, 0, 50], [53, 100, 50, 100], [100, 360, 100, 150], [360, 649, 150, 200], [649, 1249, 200, 300], [1249, 2049, 300, 500]],
-  o3: [[0, 54, 0, 50], [54, 70, 50, 100], [70, 85, 100, 150], [85, 105, 150, 200], [105, 200, 200, 300], [200, 604, 300, 500]],
+  pm25: [[0, 9, 0, 50], [9.1, 35.4, 51, 100], [35.5, 55.4, 101, 150], [55.5, 125.4, 151, 200], [125.5, 225.4, 201, 300], [225.5, 325.4, 301, 500]],
+  pm10: [[0, 54, 0, 50], [55, 154, 51, 100], [155, 254, 101, 150], [255, 354, 151, 200], [355, 424, 201, 300], [425, 604, 301, 500]],
+  no2: [[0, 53, 0, 50], [54, 100, 51, 100], [101, 360, 101, 150], [361, 649, 151, 200], [650, 1249, 201, 300], [1250, 2049, 301, 500]],
+  o3: [[0, 54, 0, 50], [55, 70, 51, 100], [71, 85, 101, 150], [86, 105, 151, 200], [106, 200, 201, 300], [201, 604, 301, 500]],
 };
 
 const UG_PER_PPB = { no2: 1.88, o3: 1.96 };
+/** Decimal places kept when truncating the concentration. */
+const DECIMALS = { pm25: 1, pm10: 0, no2: 0, o3: 0 };
 
 export function aqiCategory(aqi) {
   for (const c of AQI_CATEGORIES) if (aqi <= c.max) return c.name;
@@ -27,13 +39,14 @@ export function aqiCategory(aqi) {
 
 /** Sub-index for one pollutant (ug/m3 in). Returns null for missing/invalid input. */
 export function subIndex(pollutant, ugm3) {
-  const table = BREAKPOINTS[pollutant];
-  if (!table) throw new RangeError(`unknown pollutant: ${pollutant}`);
-  if (ugm3 === null || ugm3 === undefined || ugm3 === '') return null;
+  if (!Object.hasOwn(BREAKPOINTS, pollutant)) throw new RangeError(`unknown pollutant: ${pollutant}`);
+  if (ugm3 === null || ugm3 === undefined || ugm3 === '' || typeof ugm3 === 'boolean') return null;
   const v = Number(ugm3);
   if (!Number.isFinite(v) || v < 0) return null;
-  const c = pollutant in UG_PER_PPB ? v / UG_PER_PPB[pollutant] : v;
-  for (const [lo, hi, ilo, ihi] of table) {
+  const scale = 10 ** DECIMALS[pollutant];
+  // The small epsilon keeps 35.4 from becoming 35.3 through binary rounding
+  const c = Math.floor((Object.hasOwn(UG_PER_PPB, pollutant) ? v / UG_PER_PPB[pollutant] : v) * scale + 1e-9) / scale;
+  for (const [lo, hi, ilo, ihi] of BREAKPOINTS[pollutant]) {
     if (c <= hi) return Math.round(((ihi - ilo) / (hi - lo)) * (c - lo) + ilo);
   }
   return 500;

@@ -1,3 +1,4 @@
+"""Client, AQI and stored snapshot of open-env-sensors (Python standard library only)."""
 from .client import (
     ALLOWED_HOSTS,
     DOMAINS,
@@ -27,3 +28,5 @@ __all__ = [
     "sensors_near",
     "sub_index",
 ]
+
+__version__ = "1.0.0"
