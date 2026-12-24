@@ -28,44 +28,69 @@
   const MIN_VIEW_W = 1;
   const view = { x: 0, y: 0, w: WORLD_W };
 
-  // US EPA AQI Calculator (for PM2.5 / PM10 / O3 / NO2)
-  const EPA_BREAKPOINTS_PM25 = [
-    { cLow: 0.0,   cHigh: 9.0,   iLow: 0,   iHigh: 50,  cat: 'Good',          color: '#10b981' },
-    { cLow: 9.1,   cHigh: 35.4,  iLow: 51,  iHigh: 100, cat: 'Moderate',      color: '#eab308' },
-    { cLow: 35.5,  cHigh: 55.4,  iLow: 101, iHigh: 150, cat: 'USG',           color: '#f97316' },
-    { cLow: 55.5,  cHigh: 125.4, iLow: 151, iHigh: 200, cat: 'Unhealthy',     color: '#ef4444' },
-    { cLow: 125.5, cHigh: 225.4, iLow: 201, iHigh: 300, cat: 'Very Unhealthy',color: '#a855f7' },
-    { cLow: 225.5, cHigh: 500.4, iLow: 301, iHigh: 500, cat: 'Hazardous',     color: '#7e22ce' }
+  // AQI-BEGIN (same tables and rounding as src/aqi.mjs, checked by test/consistency.test.mjs)
+  // US EPA AQI formula for PM2.5 and PM10. Applied to a single reading it is an indication only.
+  const AQI_TABLES = {
+    pm25: { decimals: 1, steps: [[0, 9, 0, 50], [9.1, 35.4, 51, 100], [35.5, 55.4, 101, 150], [55.5, 125.4, 151, 200], [125.5, 225.4, 201, 300], [225.5, 325.4, 301, 500]] },
+    pm10: { decimals: 0, steps: [[0, 54, 0, 50], [55, 154, 51, 100], [155, 254, 101, 150], [255, 354, 151, 200], [355, 424, 201, 300], [425, 604, 301, 500]] }
+  };
+  const AQI_LEVELS = [
+    { max: 50, name: 'Good', color: '#10b981' },
+    { max: 100, name: 'Moderate', color: '#eab308' },
+    { max: 150, name: 'Unhealthy for Sensitive Groups', color: '#f97316' },
+    { max: 200, name: 'Unhealthy', color: '#ef4444' },
+    { max: 300, name: 'Very Unhealthy', color: '#a855f7' },
+    { max: 500, name: 'Hazardous', color: '#7e22ce' }
   ];
 
-  function computeAQI(readings) {
-    if (!readings) return { aqi: null, category: 'Unknown', color: '#06b6d4' };
-    const pm25 = readings.pm25;
-    if (typeof pm25 === 'number' && !isNaN(pm25)) {
-      for (const bp of EPA_BREAKPOINTS_PM25) {
-        if (pm25 >= bp.cLow && pm25 <= bp.cHigh) {
-          const aqi = Math.round(((bp.iHigh - bp.iLow) / (bp.cHigh - bp.cLow)) * (pm25 - bp.cLow) + bp.iLow);
-          return { aqi, category: bp.cat, color: bp.color };
-        }
-      }
-      if (pm25 > 500.4) {
-        return { aqi: 500, category: 'Hazardous', color: '#7e22ce' };
-      }
+  function aqiSubIndex(pollutant, value) {
+    if (typeof value !== 'number' || !Number.isFinite(value) || value < 0) return null;
+    const { decimals, steps } = AQI_TABLES[pollutant];
+    const scale = 10 ** decimals;
+    const c = Math.floor(value * scale + 1e-9) / scale;
+    for (const [lo, hi, ilo, ihi] of steps) {
+      if (c <= hi) return Math.round(((ihi - ilo) / (hi - lo)) * (c - lo) + ilo);
     }
-    return { aqi: null, category: 'Unrated', color: '#06b6d4' };
+    return 500;
+  }
+
+  function aqiLevel(aqi) {
+    return AQI_LEVELS.find((l) => aqi <= l.max) || AQI_LEVELS[AQI_LEVELS.length - 1];
+  }
+
+  function computeAQI(readings) {
+    let aqi = null;
+    let dominant = null;
+    for (const k of ['pm25', 'pm10']) {
+      const sub = aqiSubIndex(k, readings ? readings[k] : null);
+      if (sub !== null && (aqi === null || sub > aqi)) { aqi = sub; dominant = k; }
+    }
+    if (aqi === null) return { aqi: null, category: 'Unrated', dominant: null, color: '#06b6d4' };
+    const level = aqiLevel(aqi);
+    return { aqi, category: level.name, dominant, color: level.color };
+  }
+  // AQI-END
+
+  // Same station ids as the engine (src/index.mjs)
+  function slugify(text) {
+    return String(text ?? '')
+      .toLowerCase()
+      .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '') || 'unknown';
+  }
+
+  function onGlobe(lat, lng) {
+    return Number.isFinite(lat) && Number.isFinite(lng) && lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180;
+  }
+
+  function roundTo(value, decimals) {
+    return Math.round(value * 10 ** decimals) / 10 ** decimals;
   }
 
   function getAirMarkerColor(sensor) {
-    if (sensor.aqi !== undefined && sensor.aqi !== null) {
-      if (sensor.aqi <= 50) return '#10b981';
-      if (sensor.aqi <= 100) return '#eab308';
-      if (sensor.aqi <= 150) return '#f97316';
-      if (sensor.aqi <= 200) return '#ef4444';
-      if (sensor.aqi <= 300) return '#a855f7';
-      return '#7e22ce';
-    }
-    const computed = computeAQI(sensor.readings);
-    return computed.color || '#06b6d4';
+    if (typeof sensor.aqi === 'number') return aqiLevel(sensor.aqi).color;
+    return computeAQI(sensor.readings).color;
   }
 
   function getSensorColor(sensor) {
@@ -77,7 +102,7 @@
 
   // Haversine distance in km
   function haversineDistanceKm(lat1, lon1, lat2, lon2) {
-    const R = 6371; // km
+    const R = 6371.0088; // km, same mean radius as the engine
     const dLat = (lat2 - lat1) * Math.PI / 180;
     const dLon = (lon2 - lon1) * Math.PI / 180;
     const a =
@@ -109,42 +134,37 @@
 
   // Normalization for WSV Pegelonline REST API stations
   function normalizePegelonlineStation(st) {
-    if (typeof st.latitude !== 'number' || typeof st.longitude !== 'number') return null;
-    const readings = {};
+    const lat = Number(st?.latitude);
+    const lng = Number(st?.longitude);
+    if (!onGlobe(lat, lng)) return null;
+    let levelCm = null;
+    let dischargeM3s = null;
     let measuredAt = null;
-    if (Array.isArray(st.timeseries)) {
-      for (const ts of st.timeseries) {
-        if (ts.shortname === 'W' && ts.currentMeasurement && typeof ts.currentMeasurement.value === 'number') {
-          readings.levelCm = ts.currentMeasurement.value;
-          if (!measuredAt) measuredAt = ts.currentMeasurement.timestamp;
-        } else if (ts.shortname === 'Q' && ts.currentMeasurement && typeof ts.currentMeasurement.value === 'number') {
-          readings.dischargeM3s = ts.currentMeasurement.value;
-          if (!measuredAt) measuredAt = ts.currentMeasurement.timestamp;
-        }
-      }
+    for (const ts of Array.isArray(st.timeseries) ? st.timeseries : []) {
+      const kind = String(ts?.shortname ?? '').toUpperCase();
+      const value = ts?.currentMeasurement?.value;
+      const time = ts?.currentMeasurement?.timestamp || null;
+      if (typeof value !== 'number' || !Number.isFinite(value)) continue;
+      if (kind === 'W') { levelCm = roundTo(value, 1); if (time) measuredAt = time; }
+      if (kind === 'Q') { dischargeM3s = roundTo(value, 2); if (!measuredAt && time) measuredAt = time; }
     }
+    if (levelCm === null && dischargeM3s === null) return null;
 
-    // Keep stations with water level or discharge
-    if (readings.levelCm === undefined && readings.dischargeM3s === undefined) {
-      return null;
-    }
-
-    const slug = (st.shortname || st.uuid || 'station').toLowerCase().replace(/[^a-z0-9]+/g, '-');
     return {
-      id: `pegelonline-wsv:${slug}`,
+      id: `pegelonline-wsv:${slugify(st.shortname || st.longname || st.number || st.uuid)}`,
       upstreamId: st.uuid,
       domain: 'river',
-      name: st.longname || st.shortname,
+      name: String(st.longname || st.shortname || st.number || st.uuid),
       water: st.water?.longname || st.water?.shortname || '',
-      lat: st.latitude,
-      lng: st.longitude,
+      lat,
+      lng,
       country: 'DE',
       source: 'pegelonline-wsv',
       license: 'DL-DE->Zero-2.0',
       officialUrl: 'https://www.pegelonline.wsv.de/',
       riverKm: typeof st.km === 'number' ? st.km : null,
       measuredAt,
-      readings
+      readings: { levelCm, dischargeM3s }
     };
   }
 
@@ -206,8 +226,10 @@
     }
   }
 
-  // Live sources, all queried straight from the visitor's browser and only after a click
+  // Live sources, all queried straight from the visitor's browser and only after a click.
+  // Air sensors are dense, so they are asked for a smaller circle than gauges and probes.
   const LIVE_RADIUS_KM = 50;
+  const LIVE_AIR_RADIUS_KM = 25;
 
   function normalizeAirRows(rows) {
     const byId = new Map();
@@ -215,61 +237,72 @@
       const loc = row?.location;
       const lat = Number(loc?.latitude);
       const lng = Number(loc?.longitude);
-      if (!loc || Number(loc.indoor) === 1 || !Number.isFinite(lat) || !Number.isFinite(lng)) continue;
-      const readings = {};
+      if (!loc || Number(loc.indoor) === 1 || !onGlobe(lat, lng) || (lat === 0 && lng === 0)) continue;
+      const sid = String(row.sensor?.id ?? loc.id ?? '').trim();
+      if (!sid) continue;
+      const id = `sensor-community:${sid}`;
+      const readings = { pm25: byId.get(id)?.readings.pm25 ?? null, pm10: byId.get(id)?.readings.pm10 ?? null, no2: null, o3: null };
+      let found = false;
       for (const v of row.sensordatavalues || []) {
         const n = Number(v?.value);
-        if (!Number.isFinite(n) || n < 0 || n > 1000) continue;
-        if (v.value_type === 'P1') readings.pm10 = n;
-        if (v.value_type === 'P2') readings.pm25 = n;
+        if (!Number.isFinite(n) || n < 0 || n > 2000) continue;
+        if (v.value_type === 'P1') { readings.pm10 = roundTo(n, 1); found = true; }
+        if (v.value_type === 'P2') { readings.pm25 = roundTo(n, 1); found = true; }
       }
-      if (readings.pm25 === undefined && readings.pm10 === undefined) continue;
-      const id = String(row.sensor?.id ?? loc.id);
+      if (!found) continue;
       const time = String(row.timestamp || '').replace(' ', 'T');
+      const aqi = computeAQI(readings);
       byId.set(id, {
-        id: `sensor-community:${id}`, domain: 'air', name: `Sensor.Community #${id}`, lat, lng,
-        country: String(loc.country || ''), source: 'sensor-community', license: 'ODbL/Open Data',
+        id, domain: 'air', name: `Sensor.Community #${sid}`, lat, lng,
+        country: String(loc.country || '').toUpperCase(), source: 'sensor-community', license: 'ODbL/Open Data',
         officialUrl: 'https://sensor.community/en/', stationType: row.sensor?.sensor_type?.name || '',
-        measuredAt: time ? `${time}Z` : null, readings
+        measuredAt: time ? (time.endsWith('Z') ? time : `${time}Z`) : null, readings,
+        aqi: aqi.aqi, aqiCategory: aqi.aqi === null ? null : aqi.category, aqiDominant: aqi.dominant
       });
     }
     return [...byId.values()];
   }
 
   function normalizeOdlFeatures(data) {
-    const out = [];
+    const byId = new Map();
     for (const f of Array.isArray(data?.features) ? data.features : []) {
       const [lng, lat] = (f?.geometry?.coordinates || []).map(Number);
       const p = f?.properties || {};
       const dose = typeof p.value === 'number' ? p.value : NaN;
-      if (!Number.isFinite(lat) || !Number.isFinite(lng) || !(dose > 0)) continue;
-      out.push({
-        id: `bfs-odl:${p.id || p.kenn}`, domain: 'radiation', name: String(p.name || p.id), lat, lng,
+      if (!onGlobe(lat, lng) || !(dose > 0)) continue;
+      // site_status: 1 in operation, 2 defective, 3 test operation
+      if (p.site_status != null && Number(p.site_status) !== 1) continue;
+      const id = `bfs-odl:${slugify(p.name || p.id || p.kenn || f.id)}`;
+      byId.set(id, {
+        id, upstreamId: String(p.id || p.kenn || ''), domain: 'radiation', name: String(p.name || p.id || p.kenn), lat, lng,
         country: 'DE', source: 'bfs-odl', license: 'DL-DE->BY-2.0', officialUrl: 'https://odlinfo.bfs.de/',
-        measuredAt: p.end_measure || null, readings: { doseUsvH: dose }
+        measuredAt: p.end_measure || p.start_measure || null, readings: { doseUsvH: roundTo(dose, 3) }
       });
     }
-    return out;
+    return [...byId.values()];
   }
 
   const LIVE_SOURCES = [
     {
       name: 'air',
-      url: (lat, lng) => `https://data.sensor.community/airrohr/v1/filter/area=${lat},${lng},${LIVE_RADIUS_KM / 2}`,
+      radiusKm: LIVE_AIR_RADIUS_KM,
+      url: (lat, lng) => `https://data.sensor.community/airrohr/v1/filter/area=${lat},${lng},${LIVE_AIR_RADIUS_KM}`,
       parse: normalizeAirRows
     },
     {
       name: 'rivers',
+      radiusKm: LIVE_RADIUS_KM,
       url: (lat, lng) => `https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations.json?latitude=${lat}&longitude=${lng}&radius=${LIVE_RADIUS_KM}&includeTimeseries=true&includeCurrentMeasurement=true`,
       parse: (rows) => (Array.isArray(rows) ? rows : []).map(normalizePegelonlineStation).filter(Boolean)
     },
     {
       name: 'radiation',
+      radiusKm: LIVE_RADIUS_KM,
       url: (lat, lng) => {
         const dLat = LIVE_RADIUS_KM / 111;
         const dLng = dLat / Math.max(0.2, Math.cos(lat * Math.PI / 180));
         const box = [lng - dLng, lat - dLat, lng + dLng, lat + dLat].map((n) => n.toFixed(3)).join(',');
-        return `https://www.imis.bfs.de/ogc/opendata/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=opendata:odlinfo_odl_1h_latest&outputFormat=application/json&maxFeatures=60&BBOX=${box}`;
+        return `https://www.imis.bfs.de/ogc/opendata/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=opendata:odlinfo_odl_1h_latest&outputFormat=application/json&maxFeatures=400&BBOX=${box}`;
       },
       parse: normalizeOdlFeatures
     }
@@ -290,7 +323,9 @@
       try {
         const resp = await fetch(src.url(lat, lng), { signal: controller.signal, referrerPolicy: 'no-referrer', credentials: 'omit' });
         if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-        return { name: src.name, sensors: src.parse(await resp.json()) };
+        // A box or an upstream filter can reach further than the circle: keep what is inside it
+        const inReach = src.parse(await resp.json()).filter((x) => haversineDistanceKm(lat, lng, x.lat, x.lng) <= src.radiusKm);
+        return { name: src.name, sensors: inReach };
       } catch (err) {
         console.warn(`Live source "${src.name}" failed:`, err);
         return { name: src.name, sensors: [], failed: true };
@@ -311,9 +346,10 @@
     }
     state.activeSensors = sensors;
     state.mode = 'live';
+    const reach = `AIR WITHIN ${LIVE_AIR_RADIUS_KM} KM, RIVERS AND RADIATION WITHIN ${LIVE_RADIUS_KM} KM`;
     updateStatusBadge('live', sensors.length
-      ? `LIVE WITHIN ${LIVE_RADIUS_KM} KM: ${sensors.length} STATIONS${problem}`
-      : `NO LIVE STATION WITHIN ${LIVE_RADIUS_KM} KM${problem}`);
+      ? `LIVE: ${sensors.length} STATIONS (${reach})${problem}`
+      : `NO LIVE STATION (${reach})${problem}`);
     if (el.btnResetSeed) el.btnResetSeed.style.display = 'inline-flex';
     state.selectedSensorId = null;
     applyFilters();
@@ -642,11 +678,11 @@
       let metricStr = '';
       if (s.domain === 'air') {
         const aqi = s.aqi ?? computeAQI(s.readings).aqi;
-        metricStr = aqi ? `AQI ${aqi}` : `${s.readings?.pm25 ?? '–'} µg PM2.5`;
+        metricStr = aqi != null ? `AQI ${aqi}` : `${show(s.readings?.pm25)} µg PM2.5`;
       } else if (s.domain === 'river') {
         metricStr = s.readings?.levelCm != null ? `${s.readings.levelCm} cm` : `${show(s.readings?.dischargeM3s)} m³/s`;
       } else if (s.domain === 'radiation') {
-        metricStr = `${s.readings?.doseUsvH ?? '–'} µSv/h`;
+        metricStr = `${show(s.readings?.doseUsvH)} µSv/h`;
       }
 
       html += `
@@ -683,11 +719,11 @@
     let readingsHtml = '';
 
     if (s.domain === 'air') {
-      const aqiInfo = s.aqi != null ? { aqi: s.aqi, category: s.aqiCategory || 'Moderate', color: getAirMarkerColor(s) } : computeAQI(s.readings);
+      const aqiInfo = s.aqi != null ? { aqi: s.aqi, category: s.aqiCategory || aqiLevel(s.aqi).name, color: getAirMarkerColor(s) } : computeAQI(s.readings);
       readingsHtml = `
         <div class="aqi-banner" style="border-left: 4px solid ${aqiInfo.color}">
           <div>
-            <div style="font-size:10px;text-transform:uppercase;color:#94a3b8;font-weight:700;">US EPA Air Quality Index</div>
+            <div style="font-size:10px;text-transform:uppercase;color:#94a3b8;font-weight:700;">US EPA AQI formula, current reading</div>
             <div class="aqi-score-box">
               <div class="aqi-score" style="color:${aqiInfo.color}">${aqiInfo.aqi ?? '–'}</div>
               <div class="aqi-badge" style="background:${aqiInfo.color}22;color:${aqiInfo.color};border:1px solid ${aqiInfo.color}55">${escapeHTML(aqiInfo.category)}</div>
@@ -746,13 +782,13 @@
       `;
     } else if (s.domain === 'radiation') {
       const dose = s.readings?.doseUsvH;
-      const isNormal = dose != null && dose < 0.20;
+      const isTypical = dose != null && dose >= 0.05 && dose <= 0.20;
       readingsHtml = `
         <div class="radiation-status-card">
           <div class="radiation-status-header">
             <span class="radiation-headline">Ambient Gamma Dose Rate (ODL)</span>
-            <span style="font-size:10px;font-weight:700;padding:2px 6px;border-radius:3px;background:${isNormal ? '#065f46' : '#991b1b'};color:#fff">
-              ${isNormal ? 'NORMAL BACKGROUND' : 'ELEVATED / INSPECT'}
+            <span style="font-size:10px;font-weight:700;padding:2px 6px;border-radius:3px;background:${isTypical ? '#065f46' : '#92400e'};color:#fff">
+              ${isTypical ? 'WITHIN TYPICAL RANGE' : 'OUTSIDE TYPICAL RANGE'}
             </span>
           </div>
           <div style="display:flex;align-items:baseline;gap:8px;margin:4px 0;">
@@ -760,7 +796,7 @@
             <span style="font-size:14px;color:#cbd5e1;font-weight:600">µSv/h</span>
           </div>
           <div class="radiation-desc">
-            Natural environmental gamma background in Central Europe typically registers 0.05 – 0.20 µSv/h (microsieverts per hour).
+            Natural background in Germany is typically 0.05 – 0.20 µSv/h, depending on the ground and the altitude. Rain can raise a reading for a few hours. A value outside this range is not an alarm: the official assessment is on odlinfo.bfs.de.
           </div>
         </div>
       `;
@@ -1129,7 +1165,7 @@ for s in sensors_near(52.52, 13.405, domain="air", radius_km=50, limit=5):
     }
     let metricText = '';
     if (sensor.domain === 'air') metricText = `AQI: ${sensor.aqi ?? computeAQI(sensor.readings).aqi ?? '–'}`;
-    else if (sensor.domain === 'river') metricText = sensor.readings?.levelCm != null ? `W: ${sensor.readings.levelCm} cm` : `Q: ${show(sensor.readings?.dischargeM3s)} m³/s`;
+    else if (sensor.domain === 'river') metricText = sensor.readings?.levelCm != null ? `W: ${sensor.readings.levelCm} cm` : `Q: ${sensor.readings?.dischargeM3s ?? '–'} m³/s`;
     else if (sensor.domain === 'radiation') metricText = `${sensor.readings?.doseUsvH ?? '–'} µSv/h`;
 
     const box = mapBox();
@@ -1169,7 +1205,7 @@ for s in sensors_near(52.52, 13.405, domain="air", radius_km=50, limit=5):
   }
 
   function escapeHTML(str) {
-    if (!str) return '';
+    if (str === null || str === undefined) return '';
     return String(str)
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
@@ -1192,9 +1228,8 @@ for s in sensors_near(52.52, 13.405, domain="air", radius_km=50, limit=5):
     initDOMElements();
     buildMapBackground();
     bindEvents();
-    // Narrow screens cannot show the whole world at once: start around Europe and Africa
-    view.x = 80;
-    applyView();
+    // The stored snapshot and two of the three live sources are in Germany: start there
+    setMapPreset('europe', 163, 18, 62);
     updateSnippetCode('node');
     loadSeedData();
   });

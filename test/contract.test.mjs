@@ -40,7 +40,7 @@ test('SOURCES allowlist, spatial URL builders, and HTTPS URL guard', () => {
   assert.match(E.buildLiveUrl('sensor-community', { lat: 50.94, lng: 6.96, radiusKm: 15 }), /filter\/area=50\.94,6\.96,15$/);
   assert.match(E.buildLiveUrl('pegelonline-wsv', { lat: 50.94, lng: 6.96, radiusKm: 50 }), /latitude=50\.94&longitude=6\.96&radius=50/);
   assert.match(E.buildLiveUrl('usgs-water', { lat: 38.9, lng: -77.04, radiusKm: 25 }), /bBox=-77\.\d+,38\.\d+,-76\.\d+,39\.\d+&parameterCd=00065,00060&siteStatus=active/);
-  assert.match(E.buildLiveUrl('bfs-odl', { lat: 50.94, lng: 6.96, radiusKm: 50 }), /maxFeatures=50&BBOX=6\.\d+,50\.\d+,7\.\d+,51\.\d+/);
+  assert.match(E.buildLiveUrl('bfs-odl', { lat: 50.94, lng: 6.96, radiusKm: 50 }), /maxFeatures=400&BBOX=6\.\d+,50\.\d+,7\.\d+,51\.\d+/);
 
   for (const bad of [
     'http://www.pegelonline.wsv.de/webservices/rest-api/v2/stations.json',

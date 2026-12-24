@@ -10,12 +10,17 @@ from .client import compute_aqi, load_sources, sensors_near
 
 
 def main(argv: Optional[List[str]] = None) -> int:
-    parser = argparse.ArgumentParser(prog="open-env-sensors")
+    parser = argparse.ArgumentParser(
+        prog="open-env-sensors",
+        description="AQI and the stored snapshot of open-env-sensors. The snapshot is not current data; "
+        "live readings come from the Node CLI or a server.",
+    )
     sub = parser.add_subparsers(dest="cmd")
 
     p_near = sub.add_parser("near")
     p_near.add_argument("coords", nargs="+", help="<lat> <lng> or <lat>,<lng>")
     p_near.add_argument("--domain", choices=["air", "river", "radiation"], default=None)
+    p_near.add_argument("--source", default=None)
     p_near.add_argument("--radius", type=float, default=100.0)
     p_near.add_argument("--limit", type=int, default=25)
 
@@ -40,8 +45,12 @@ def main(argv: Optional[List[str]] = None) -> int:
         except ValueError as ex:
             sys.stderr.write(f"Invalid coordinates: {ex}\n")
             return 1
-        res = sensors_near(lat, lng, domain=args.domain, radius_km=args.radius, limit=args.limit)
-        print(json.dumps({"count": len(res), "sensors": res}, indent=2))
+        try:
+            res = sensors_near(lat, lng, domain=args.domain, source=args.source, radius_km=args.radius, limit=args.limit)
+        except ValueError as ex:
+            sys.stderr.write(f"Invalid coordinates: {ex}\n")
+            return 1
+        print(json.dumps({"count": len(res), "isLive": False, "fallback": False, "errors": [], "sensors": res}, indent=2))
         return 0
     if args.cmd == "aqi":
         out = compute_aqi(pm25=args.pm25, pm10=args.pm10, no2=args.no2, o3=args.o3)

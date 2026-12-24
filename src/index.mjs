@@ -2,13 +2,15 @@ import dns from 'node:dns';
 import { readFileSync } from 'node:fs';
 try { dns.setDefaultResultOrder('ipv4first'); } catch { /* ignore */ }
 import https from 'node:https';
-import { DatabaseSync } from 'node:sqlite';
 import { gunzipSync, inflateSync } from 'node:zlib';
 import { AQI_CATEGORIES, BREAKPOINTS, aqiCategory, subIndex, computeAqi } from './aqi.mjs';
 
 export { AQI_CATEGORIES, BREAKPOINTS, aqiCategory, subIndex, computeAqi };
 
 const SOURCES_RAW = JSON.parse(readFileSync(new URL('../data/SOURCES.json', import.meta.url), 'utf8'));
+/** Package version, the single place the server, the MCP handshake and the User-Agent read it from. */
+export const VERSION = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
+const USER_AGENT = `open-env-sensors/${VERSION} (+https://github.com/Shadojus/open-env-sensors)`;
 const SEED_RAW = JSON.parse(readFileSync(new URL('../data/seed.json', import.meta.url), 'utf8'));
 
 export const SOURCES = SOURCES_RAW;
@@ -32,6 +34,12 @@ export function computeBbox(lat = 38.9, lng = -77.04, radiusKm = 50, maxHalfSpan
   return { west, south, east, north };
 }
 
+/**
+ * Largest area one live lookup asks a source for, in km around the point. A larger radiusKm is
+ * cut down to this, so the upstream services are never asked for a whole country.
+ */
+export const LIVE_RADIUS_KM = { 'sensor-community': 25, 'pegelonline-wsv': 100, 'usgs-water': 20, 'bfs-odl': 100 };
+
 /** Build spatially bounded live upstream URL for a source around (lat, lng, radiusKm). */
 export function buildLiveUrl(source, { lat = 50.94, lng = 6.96, radiusKm = 50 } = {}) {
   const la = Number.isFinite(Number(lat)) ? Number(lat) : 50.94;
@@ -39,20 +47,20 @@ export function buildLiveUrl(source, { lat = 50.94, lng = 6.96, radiusKm = 50 } 
   const rad = Number.isFinite(Number(radiusKm)) && Number(radiusKm) > 0 ? Number(radiusKm) : 50;
   switch (source) {
     case 'sensor-community': {
-      const r = Math.min(Math.max(rad, 5), 50);
+      const r = Math.min(Math.max(rad, 1), LIVE_RADIUS_KM[source]);
       return `https://data.sensor.community/airrohr/v1/filter/area=${la},${ln},${r}`;
     }
     case 'pegelonline-wsv': {
-      const r = Math.min(Math.max(rad, 10), 100);
+      const r = Math.min(Math.max(rad, 1), LIVE_RADIUS_KM[source]);
       return `https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations.json?latitude=${la}&longitude=${ln}&radius=${r}&includeTimeseries=true&includeCurrentMeasurement=true`;
     }
     case 'usgs-water': {
-      const { west, south, east, north } = computeBbox(la, ln, Math.min(rad, 20), 0.18);
+      const { west, south, east, north } = computeBbox(la, ln, Math.min(rad, LIVE_RADIUS_KM[source]), 0.18);
       return `https://waterservices.usgs.gov/nwis/iv/?format=json&bBox=${west},${south},${east},${north}&parameterCd=00065,00060&siteStatus=active`;
     }
     case 'bfs-odl': {
-      const { west, south, east, north } = computeBbox(la, ln, rad, 1.2);
-      return `https://www.imis.bfs.de/ogc/opendata/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=opendata:odlinfo_odl_1h_latest&outputFormat=application/json&maxFeatures=50&BBOX=${west},${south},${east},${north}`;
+      const { west, south, east, north } = computeBbox(la, ln, Math.min(rad, LIVE_RADIUS_KM[source]), 1.5);
+      return `https://www.imis.bfs.de/ogc/opendata/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=opendata:odlinfo_odl_1h_latest&outputFormat=application/json&maxFeatures=400&BBOX=${west},${south},${east},${north}`;
     }
     default:
       return null;
@@ -102,7 +110,7 @@ function httpsGetJsonOnce(urlStr, timeoutMs = 15_000) {
           Connection: 'close',
           Accept: 'application/json',
           'Accept-Encoding': 'gzip, deflate',
-          'User-Agent': 'open-env-sensors/1.0 (+https://github.com/shadojus/open-env-sensors)',
+          'User-Agent': USER_AGENT,
         },
       },
       (res) => {
@@ -190,7 +198,7 @@ export async function fetchAllowed(url, { fetchImpl = globalThis.fetch, timeoutM
   try {
     const res = await fetchImpl(url, {
       signal: ctrl.signal,
-      headers: { accept: 'application/json', 'user-agent': 'open-env-sensors/1.0 (+https://github.com/shadojus/open-env-sensors)' },
+      headers: { accept: 'application/json', 'user-agent': USER_AGENT },
     });
     if (!res.ok) throw new Error(`Upstream HTTP ${res.status} for ${url}`);
     return await res.json();
@@ -296,6 +304,7 @@ export function parseSensorCommunity(payload) {
     }
     if (pm25 === null && pm10 === null) continue;
     const sid = cleanText(row?.sensor?.id ?? loc.id ?? row?.id, 40);
+    if (!sid) continue;
     const id = `sensor-community:${sid}`;
     const prev = byId.get(id);
     const readings = {
@@ -312,11 +321,11 @@ export function parseSensorCommunity(payload) {
       name: `Sensor.Community #${sid}`,
       lat,
       lng,
-      country: cleanText(loc.country, 8).toUpperCase() || 'DE',
+      country: cleanText(loc.country, 8).toUpperCase() || null,
       source: 'sensor-community',
       license: 'ODbL/Open Data',
       officialUrl: 'https://sensor.community/en/',
-      stationType: cleanText(row?.sensor?.sensor_type?.name, 80) || 'low-cost optical PM sensor',
+      stationType: cleanText(row?.sensor?.sensor_type?.name, 80) || null,
       measuredAt: cleanTime(ts),
       readings,
       aqi: aqiObj?.aqi ?? null,
@@ -381,13 +390,16 @@ export function parseBfsOdl(payload) {
     const lng = Number(coords?.[0]);
     const lat = Number(coords?.[1]);
     const p = f?.properties ?? {};
-    const dose = Number(p.value ?? p.mw ?? p.odl);
+    const raw = p.value ?? p.mw ?? p.odl;
+    const dose = raw === null || raw === undefined || raw === '' ? NaN : Number(raw);
     if (!inRange(lat, lng) || !Number.isFinite(dose) || dose <= 0) continue;
-    const slug = slugify(p.name || p.id || p.ken || f.id);
+    // site_status: 1 in operation, 2 defective, 3 test operation
+    if (p.site_status !== undefined && p.site_status !== null && Number(p.site_status) !== 1) continue;
+    const slug = slugify(p.name || p.id || p.kenn || f.id);
     const id = `bfs-odl:${slug}`;
     byId.set(id, {
       id,
-      upstreamId: cleanText(p.id || p.ken || slug, 80),
+      upstreamId: cleanText(p.id || p.kenn || slug, 80),
       domain: 'radiation',
       name: cleanText(p.name || p.id || slug),
       lat,
@@ -442,7 +454,7 @@ export async function fetchLive(
 }
 
 export function querySensors(pool = seedSensors(), { domain, source, country, limit = 100 } = {}) {
-  const max = Math.max(1, Math.min(500, Number(limit) || 100));
+  const max = Math.max(1, Math.min(500, Math.floor(atLeastZero(limit, 100)) || 100));
   const out = [];
   for (const s of pool) {
     if (domain && s.domain !== domain) continue;
@@ -459,39 +471,60 @@ export function getSensor(id, pool = seedSensors()) {
   return pool.find((s) => s.id === id) ?? null;
 }
 
-function selectLiveSources(la, ln, { domain, source, fetchImpl } = {}) {
-  if (source) return [source];
-  let candidates =
-    domain === 'air'
-      ? ['sensor-community']
-      : domain === 'river'
-        ? ['pegelonline-wsv', 'usgs-water']
-        : domain === 'radiation'
-          ? ['bfs-odl']
-          : [...DEFAULT_LIVE_SOURCES];
-  const isCustomMock = fetchImpl && fetchImpl !== globalThis.fetch;
-  if (!isCustomMock && candidates.length > 1) {
-    if (ln > -30) {
-      candidates = candidates.filter((s) => s !== 'usgs-water');
-    } else {
-      candidates = candidates.filter((s) => s !== 'pegelonline-wsv' && s !== 'bfs-odl');
-    }
-  }
-  return candidates;
+/**
+ * Where a source has stations, as [south, west, north, east], with a margin for the search radius.
+ * Outside its box a source is not asked at all. Sensor.Community is worldwide.
+ */
+export const LIVE_COVERAGE = {
+  'pegelonline-wsv': [46, 4.5, 56, 16.5],
+  'bfs-odl': [46, 4.5, 56, 16.5],
+  'usgs-water': [13, -180, 72.5, -64],
+};
+
+const covers = (source, la, ln) => {
+  const box = LIVE_COVERAGE[source];
+  return !box || (la >= box[0] && la <= box[2] && ln >= box[1] && ln <= box[3]);
+};
+
+/** The live sources that can have stations for this domain near this point. A named source is always asked. */
+export function selectLiveSources(la, ln, { domain, source } = {}) {
+  if (source) return DEFAULT_LIVE_SOURCES.includes(source) ? [source] : [];
+  const byDomain = { air: ['sensor-community'], river: ['pegelonline-wsv', 'usgs-water'], radiation: ['bfs-odl'] };
+  const candidates = domain ? byDomain[domain] ?? [] : DEFAULT_LIVE_SOURCES;
+  return candidates.filter((s) => covers(s, la, ln));
 }
 
+/** A coordinate given as a number or a numeric string. Empty, null and booleans are missing, not zero. */
+function coordinate(v) {
+  if (typeof v === 'number') return v;
+  if (typeof v === 'string' && v.trim() !== '') return Number(v);
+  return NaN;
+}
+
+/** A non-negative number, or the default if the value is missing or not a number. */
+function atLeastZero(v, fallback) {
+  const n = typeof v === 'string' && v.trim() === '' ? NaN : Number(v ?? NaN);
+  return Number.isFinite(n) && n >= 0 ? n : fallback;
+}
+
+/**
+ * Stations around a point, nearest first. Without `live` the stored snapshot is searched.
+ * With `live` the sources that cover the point are asked (each within its LIVE_RADIUS_KM):
+ * `isLive` is true if they returned stations, `fallback` is true if a source failed and the
+ * list is the stored snapshot instead, `errors` names the sources that failed.
+ */
 export async function sensorsNear(
   lat,
   lng,
   { domain, source, radiusKm = 100, limit = 25, live = false, fetchImpl, timeoutMs = 15_000, pool } = {},
 ) {
-  const la = Number(lat);
-  const ln = Number(lng);
+  const la = coordinate(lat);
+  const ln = coordinate(lng);
   if (!Number.isFinite(la) || !Number.isFinite(ln) || la < -90 || la > 90 || ln < -180 || ln > 180) {
     throw new RangeError('lat must be in [-90, 90] and lng in [-180, 180]');
   }
-  const rad = Math.max(0, Number(radiusKm) || 100);
-  const max = Math.max(1, Math.min(500, Number(limit) || 25));
+  const rad = atLeastZero(radiusKm, 100);
+  const max = Math.max(1, Math.min(500, Math.floor(atLeastZero(limit, 25)) || 25));
 
   const filterAndRank = (items) => {
     const matches = [];
@@ -513,16 +546,15 @@ export async function sensorsNear(
   if (pool) {
     matches = filterAndRank(pool);
   } else if (live) {
-    const liveSources = selectLiveSources(la, ln, { domain, source, fetchImpl });
-    const queryRad = Math.min(rad, 15);
-    const res = await fetchLive(liveSources, { lat: la, lng: ln, radiusKm: queryRad, fetchImpl, timeoutMs });
+    const liveSources = selectLiveSources(la, ln, { domain, source });
+    const res = await fetchLive(liveSources, { lat: la, lng: ln, radiusKm: rad, fetchImpl, timeoutMs });
     errors = res.errors;
     matches = filterAndRank(res.sensors);
     if (matches.length > 0) {
       isLive = true;
-      fallback = false;
-    } else {
-      isLive = false;
+    } else if (errors.length > 0) {
+      // A source did not answer: hand out the stored snapshot instead, marked as such.
+      // If every source answered and nothing is in reach, the honest answer is an empty list.
       fallback = true;
       matches = filterAndRank(seedSensors());
     }
@@ -535,6 +567,8 @@ export async function sensorsNear(
 
 /** SQLite-backed environmental sensors store using Node's built-in node:sqlite. */
 export function createEnvSensors({ dbPath = ':memory:', sensors } = {}) {
+  // Loaded on first use: the CLI and the MCP server do not need SQLite and stay free of its startup warning
+  const { DatabaseSync } = process.getBuiltinModule('node:sqlite');
   const db = new DatabaseSync(dbPath);
   db.exec(`CREATE TABLE IF NOT EXISTS sensors (
     id TEXT PRIMARY KEY,

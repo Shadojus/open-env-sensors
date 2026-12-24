@@ -1,7 +1,7 @@
 import { realpathSync } from 'node:fs';
 import { createInterface } from 'node:readline';
 import { pathToFileURL } from 'node:url';
-import { SOURCES, DOMAINS, sensorsNear } from './index.mjs';
+import { SOURCES, DOMAINS, VERSION, DEFAULT_LIVE_SOURCES, sensorsNear } from './index.mjs';
 
 const PROTOCOL = '2024-11-05';
 
@@ -13,7 +13,8 @@ const nearSchema = (extra = {}) => ({
     lng: { type: 'number', description: 'Longitude (-180..180)' },
     radiusKm: { type: 'number', description: 'Radius in kilometers (default 100)' },
     limit: { type: 'integer', description: 'Maximum results (default 25)' },
-    live: { type: 'boolean', description: 'Fetch live upstream telemetry instead of bundled seed' },
+    source: { type: 'string', enum: DEFAULT_LIVE_SOURCES, description: 'Only this upstream source' },
+    live: { type: 'boolean', description: 'Ask the upstream sources now. Without it the answer is the stored snapshot bundled with the package, which is not current: check measuredAt.' },
     ...extra,
   },
 });
@@ -26,17 +27,17 @@ export const TOOLS = [
   },
   {
     name: 'query_air_quality',
-    description: 'Query air quality stations (PM2.5, PM10 and US EPA AQI) near coordinates from Sensor.Community.',
+    description: 'Query air quality stations (PM2.5, PM10 and the US EPA AQI formula applied to the current reading) near coordinates from Sensor.Community.',
     inputSchema: nearSchema(),
   },
   {
     name: 'query_river_levels',
-    description: 'Query river and flood water level gauges (cm and m3/s discharge) near coordinates from WSV Pegelonline and USGS.',
+    description: 'Query river water level gauges (cm and m3/s discharge) near coordinates from WSV Pegelonline (Germany) and USGS (United States).',
     inputSchema: nearSchema(),
   },
   {
     name: 'query_ambient_radiation',
-    description: 'Query ambient gamma radiation dose rate probes (uSv/h) near coordinates from BfS ODL-Info.',
+    description: 'Query ambient gamma radiation dose rate probes (uSv/h) near coordinates from BfS ODL-Info (Germany).',
     inputSchema: nearSchema(),
   },
   {
@@ -92,7 +93,7 @@ export async function handleMessage(msg) {
         return ok({
           protocolVersion: PROTOCOL,
           capabilities: { tools: {} },
-          serverInfo: { name: 'open-env-sensors', version: '1.0.0' },
+          serverInfo: { name: 'open-env-sensors', version: VERSION },
         });
       case 'ping':
         return ok({});
