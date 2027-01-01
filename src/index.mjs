@@ -56,7 +56,7 @@ export function buildLiveUrl(source, { lat = 50.94, lng = 6.96, radiusKm = 50 } 
     }
     case 'usgs-water': {
       const { west, south, east, north } = computeBbox(la, ln, Math.min(rad, LIVE_RADIUS_KM[source]), 0.18);
-      return `https://waterservices.usgs.gov/nwis/iv/?format=json&bBox=${west},${south},${east},${north}&parameterCd=00065,00060&siteStatus=active`;
+      return `https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?f=json&limit=1000&bbox=${west},${south},${east},${north}&time=PT36H&filter-lang=cql-text&filter=parameter_code%20IN%20('00065','00060')`;
     }
     case 'bfs-odl': {
       const { west, south, east, north } = computeBbox(la, ln, Math.min(rad, LIVE_RADIUS_KM[source]), 1.5);
@@ -236,6 +236,12 @@ const cleanTime = (v) => (typeof v === 'string' && v.length <= 40 && Number.isFi
 
 const inRange = (lat, lng) => lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180;
 
+const finiteNum = (v) => {
+  if (typeof v === 'number') return v;
+  if (typeof v === 'string' && v.trim() !== '') return Number(v);
+  return NaN;
+};
+
 const round = (v, d = 1) => (Number.isFinite(v) ? Math.round(v * 10 ** d) / 10 ** d : null);
 
 /** Normalize WSV Pegelonline stations.json payload (`includeTimeseries=true&includeCurrentMeasurement=true`). */
@@ -243,8 +249,8 @@ export function parsePegelonline(payload) {
   if (!Array.isArray(payload)) return [];
   const byId = new Map();
   for (const st of payload) {
-    const lat = Number(st?.latitude);
-    const lng = Number(st?.longitude);
+    const lat = finiteNum(st?.latitude);
+    const lng = finiteNum(st?.longitude);
     if (!inRange(lat, lng)) continue;
     let levelCm = null;
     let dischargeM3s = null;
@@ -252,7 +258,7 @@ export function parsePegelonline(payload) {
     if (Array.isArray(st.timeseries)) {
       for (const ts of st.timeseries) {
         const sn = String(ts?.shortname ?? '').toUpperCase();
-        const val = Number(ts?.currentMeasurement?.value);
+        const val = finiteNum(ts?.currentMeasurement?.value);
         const t = ts?.currentMeasurement?.timestamp ?? null;
         if (sn === 'W' && Number.isFinite(val)) { levelCm = round(val, 1); if (t) measuredAt = t; }
         if (sn === 'Q' && Number.isFinite(val)) { dischargeM3s = round(val, 2); if (!measuredAt && t) measuredAt = t; }
@@ -262,6 +268,7 @@ export function parsePegelonline(payload) {
     const name = st.longname || st.shortname || st.number || st.uuid;
     const slug = slugify(st.shortname || st.longname || st.number || st.uuid);
     const id = `pegelonline-wsv:${slug}`;
+    const km = finiteNum(st.km);
     byId.set(id, {
       id,
       upstreamId: cleanText(st.uuid || st.number || slug, 80),
@@ -274,7 +281,7 @@ export function parsePegelonline(payload) {
       source: 'pegelonline-wsv',
       license: 'DL-DE->Zero-2.0',
       officialUrl: 'https://www.pegelonline.wsv.de/',
-      riverKm: Number.isFinite(Number(st.km)) ? Number(st.km) : null,
+      riverKm: Number.isFinite(km) ? km : null,
       measuredAt: cleanTime(measuredAt),
       readings: { levelCm, dischargeM3s },
     });
@@ -289,14 +296,14 @@ export function parseSensorCommunity(payload) {
   for (const row of payload) {
     const loc = row?.location;
     if (!loc || loc.indoor === 1 || loc.indoor === '1' || loc.indoor === true) continue;
-    const lat = Number(loc.latitude);
-    const lng = Number(loc.longitude);
+    const lat = finiteNum(loc.latitude);
+    const lng = finiteNum(loc.longitude);
     if (!inRange(lat, lng) || (lat === 0 && lng === 0)) continue;
     let pm10 = null;
     let pm25 = null;
     if (Array.isArray(row.sensordatavalues)) {
       for (const v of row.sensordatavalues) {
-        const num = Number(v?.value);
+        const num = finiteNum(v?.value);
         if (!Number.isFinite(num) || num < 0 || num > 2000) continue;
         if (v.value_type === 'P1') pm10 = round(num, 1);
         if (v.value_type === 'P2') pm25 = round(num, 1);
@@ -336,48 +343,86 @@ export function parseSensorCommunity(payload) {
   return [...byId.values()];
 }
 
-/** Normalize USGS NWIS Instantaneous Values JSON (`00065` gage height ft -> cm, `00060` discharge cfs -> m3/s). */
-export function parseUsgsWater(payload) {
-  const series = payload?.value?.timeSeries;
-  if (!Array.isArray(series)) return [];
+/**
+ * Normalize USGS Water Data API `latest-continuous` GeoJSON (`00065` gage height ft -> cm,
+ * `00060` discharge ft3/s -> m3/s). The readings carry no station name: `names` maps the
+ * monitoring location id (`USGS-01646500`) to it, otherwise the station number is the name.
+ */
+export function parseUsgsWater(payload, names = new Map()) {
+  const features = payload?.features;
+  if (!Array.isArray(features)) return [];
   const bySite = new Map();
-  for (const ts of series) {
-    const info = ts?.sourceInfo;
-    const siteNo = info?.siteCode?.[0]?.value;
-    const geo = info?.geoLocation?.geogLocation;
-    const lat = Number(geo?.latitude);
-    const lng = Number(geo?.longitude);
-    if (!/^[A-Za-z0-9-]{1,40}$/.test(String(siteNo ?? '')) || !inRange(lat, lng)) continue;
-    const param = ts?.variable?.variableCode?.[0]?.value;
-    const pts = ts?.values?.[0]?.value;
-    const latest = Array.isArray(pts) && pts.length ? pts[pts.length - 1] : null;
-    const rawVal = latest ? Number(latest.value) : NaN;
-    if (!Number.isFinite(rawVal) || rawVal <= -999990) continue;
-    let entry = bySite.get(siteNo);
-    if (!entry) {
-      const name = cleanText(info.siteName) || `USGS ${siteNo}`;
-      entry = {
-        id: `usgs-water:${siteNo}`,
-        upstreamId: String(siteNo),
-        domain: 'river',
-        name,
-        water: String(name).split(/ at | near /i)[0].toUpperCase(),
-        lat,
-        lng,
-        country: 'US',
-        source: 'usgs-water',
-        license: 'Public Domain',
-        officialUrl: `https://waterdata.usgs.gov/monitoring-location/${siteNo}/`,
-        measuredAt: cleanTime(latest?.dateTime),
-        readings: { levelCm: null, dischargeM3s: null },
-      };
-      bySite.set(siteNo, entry);
+  for (const f of features) {
+    const p = f?.properties ?? {};
+    const siteNo = /^[A-Za-z0-9]{1,10}-([A-Za-z0-9-]{1,40})$/.exec(String(p.monitoring_location_id ?? ''))?.[1];
+    const lng = finiteNum(f?.geometry?.coordinates?.[0]);
+    const lat = finiteNum(f?.geometry?.coordinates?.[1]);
+    if (!siteNo || !inRange(lat, lng)) continue;
+    const field = { '00065': 'levelCm', '00060': 'dischargeM3s' }[p.parameter_code];
+    const raw = finiteNum(p.value);
+    if (!field || !Number.isFinite(raw) || raw <= -999990) continue;
+    const time = cleanTime(p.time);
+    const ms = time ? Date.parse(time) : 0;
+    let site = bySite.get(siteNo);
+    if (!site) {
+      site = { id: String(p.monitoring_location_id), lat, lng, time: null, ms: -1, seen: {}, readings: { levelCm: null, dischargeM3s: null } };
+      bySite.set(siteNo, site);
     }
-    if (param === '00065') entry.readings.levelCm = round(rawVal * 30.48, 1);
-    if (param === '00060') entry.readings.dischargeM3s = round(rawVal * 0.0283168, 2);
-    entry.measuredAt = cleanTime(latest?.dateTime) ?? entry.measuredAt;
+    // A station can have several series of one kind: the newest reading counts
+    if (site.seen[field] === undefined || ms > site.seen[field]) {
+      site.seen[field] = ms;
+      site.readings[field] = field === 'levelCm' ? round(raw * 30.48, 1) : round(raw * 0.0283168, 2);
+    }
+    if (ms > site.ms) { site.ms = ms; site.time = time; }
   }
-  return [...bySite.values()].filter((e) => e.readings.levelCm !== null || e.readings.dischargeM3s !== null);
+  return [...bySite].map(([siteNo, s]) => {
+    const name = cleanText(names.get(s.id)) || `USGS ${siteNo}`;
+    return {
+      id: `usgs-water:${siteNo}`,
+      upstreamId: siteNo,
+      domain: 'river',
+      name,
+      water: name.split(/ at | near /i)[0].toUpperCase(),
+      lat: s.lat,
+      lng: s.lng,
+      country: 'US',
+      source: 'usgs-water',
+      license: 'Public Domain',
+      officialUrl: `https://waterdata.usgs.gov/monitoring-location/${siteNo}/`,
+      measuredAt: s.time,
+      readings: s.readings,
+    };
+  });
+}
+
+/** Station names already known, so that most lookups need one request instead of two. */
+const usgsNames = new Map(
+  SEED_RAW.sensors.filter((s) => s.source === 'usgs-water').map((s) => [`USGS-${s.upstreamId}`, s.name]),
+);
+const USGS_NAMES_MAX = 5000;
+
+/** Look up the names missing for a `latest-continuous` answer. Without them the readings still count. */
+async function loadUsgsNames(payload, opts) {
+  const ids = new Set();
+  for (const f of Array.isArray(payload?.features) ? payload.features : []) {
+    const id = String(f?.properties?.monitoring_location_id ?? '');
+    if (/^[A-Za-z0-9]{1,10}-[A-Za-z0-9-]{1,40}$/.test(id) && !usgsNames.has(id)) ids.add(id);
+  }
+  if (ids.size === 0) return usgsNames;
+  const filter = encodeURIComponent(`id IN (${[...ids].slice(0, 100).map((id) => `'${id}'`).join(',')})`);
+  try {
+    const json = await fetchAllowed(
+      `https://api.waterdata.usgs.gov/ogcapi/v1/collections/monitoring-locations/items?f=json&limit=100&properties=monitoring_location_name&skipGeometry=true&filter-lang=cql-text&filter=${filter}`,
+      opts,
+    );
+    for (const f of Array.isArray(json?.features) ? json.features : []) {
+      const name = cleanText(f?.properties?.monitoring_location_name);
+      if (!ids.has(f?.id) || !name) continue;
+      if (usgsNames.size >= USGS_NAMES_MAX) usgsNames.delete(usgsNames.keys().next().value);
+      usgsNames.set(f.id, name);
+    }
+  } catch { /* the station number stands in for the name */ }
+  return usgsNames;
 }
 
 /** Normalize BfS ODL GeoJSON FeatureCollection (`value` or `mw` in uSv/h). */
@@ -387,8 +432,8 @@ export function parseBfsOdl(payload) {
   const byId = new Map();
   for (const f of features) {
     const coords = f?.geometry?.coordinates;
-    const lng = Number(coords?.[0]);
-    const lat = Number(coords?.[1]);
+    const lng = finiteNum(coords?.[0]);
+    const lat = finiteNum(coords?.[1]);
     const p = f?.properties ?? {};
     const raw = p.value ?? p.mw ?? p.odl;
     const dose = raw === null || raw === undefined || raw === '' ? NaN : Number(raw);
@@ -433,7 +478,8 @@ export async function fetchLive(
       if (!url || !parse) return { sensors: [], error: null };
       try {
         const json = await fetchAllowed(url, { fetchImpl, timeoutMs });
-        return { sensors: parse(json), error: null };
+        const names = src === 'usgs-water' ? await loadUsgsNames(json, { fetchImpl, timeoutMs }) : undefined;
+        return { sensors: parse(json, names), error: null };
       } catch (e) {
         return { sensors: [], error: { source: src, error: e.message } };
       }

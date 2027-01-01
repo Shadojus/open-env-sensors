@@ -29,15 +29,15 @@
     },
     {
       "id": "usgs-water",
-      "name": "USGS National Water Information System (instantaneous values)",
+      "name": "USGS Water Data API (latest continuous values)",
       "domain": "river",
-      "host": "waterservices.usgs.gov",
-      "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&bBox={west},{south},{east},{north}&parameterCd=00065,00060&siteStatus=active",
-      "liveUrl": "https://waterservices.usgs.gov/nwis/iv/?format=json&bBox={west},{south},{east},{north}&parameterCd=00065,00060&siteStatus=active",
+      "host": "api.waterdata.usgs.gov",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?f=json&limit=1000&bbox={west},{south},{east},{north}&time=PT36H&filter-lang=cql-text&filter=parameter_code%20IN%20('00065','00060')",
+      "liveUrl": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?f=json&limit=1000&bbox={west},{south},{east},{north}&time=PT36H&filter-lang=cql-text&filter=parameter_code%20IN%20('00065','00060')",
       "license": "Public Domain (US Government work)",
       "attribution": "U.S. Geological Survey",
       "units": { "levelCm": "cm (from ft, 00065)", "dischargeM3s": "m3/s (from ft3/s, 00060)" },
-      "notes": "Parameter 00065 gage height (ft) and 00060 discharge (ft3/s) queried via bounding box (at most about 20 km around the point) and converted to SI. United States only."
+      "notes": "Parameter 00065 gage height (ft) and 00060 discharge (ft3/s) of the last 36 hours queried via bounding box (at most about 20 km around the point) and converted to SI. Station names come from the monitoring-locations collection of the same API. Without an API key USGS allows 50 requests per hour and IP address. United States only."
     },
     {
       "id": "bfs-odl",
@@ -55,7 +55,7 @@
   "allowedHosts": [
     "data.sensor.community",
     "www.pegelonline.wsv.de",
-    "waterservices.usgs.gov",
+    "api.waterdata.usgs.gov",
     "odlinfo.bfs.de",
     "www.imis.bfs.de"
   ]

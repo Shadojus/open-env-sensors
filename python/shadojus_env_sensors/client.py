@@ -17,7 +17,7 @@ DOMAINS = ("air", "river", "radiation")
 ALLOWED_HOSTS = (
     "data.sensor.community",
     "www.pegelonline.wsv.de",
-    "waterservices.usgs.gov",
+    "api.waterdata.usgs.gov",
     "odlinfo.bfs.de",
     "www.imis.bfs.de",
 )

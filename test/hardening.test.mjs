@@ -91,11 +91,10 @@ test('parsers strip control characters and drop invalid ids and timestamps', () 
   assert.ok(!/[\u0000-\u001f\u202e]/.test(p.name));
   assert.ok(p.name.length <= 200);
   assert.equal(p.measuredAt, null);
-  const usgs = (code) => E.parseUsgsWater({ value: { timeSeries: [{
-    sourceInfo: { siteName: 'S', siteCode: [{ value: code }], geoLocation: { geogLocation: { latitude: 1, longitude: 1 } } },
-    variable: { variableCode: [{ value: '00065' }] },
-    values: [{ value: [{ value: '1', dateTime: '2026-11-28T10:00:00.000-05:00' }] }],
-  }] } });
+  const usgs = (code) => E.parseUsgsWater({ features: [{
+    geometry: { coordinates: [1, 1] },
+    properties: { monitoring_location_id: `USGS-${code}`, parameter_code: '00065', value: '1', time: '2026-11-28T10:00:00.000-05:00' },
+  }] });
   assert.equal(usgs('../../x').length, 0);
   assert.equal(usgs('01646500')[0].measuredAt, '2026-11-28T10:00:00.000-05:00');
 });
@@ -109,10 +108,7 @@ test('parsers drop coordinates outside the globe', () => {
   const at = (lat, lng) => [
     E.parsePegelonline([{ uuid: 'u', shortname: 'X', latitude: lat, longitude: lng, timeseries: [{ shortname: 'W', currentMeasurement: { value: 1 } }] }]),
     E.parseSensorCommunity([{ location: { latitude: lat, longitude: lng }, sensor: { id: 1 }, sensordatavalues: [{ value_type: 'P2', value: '5' }] }]),
-    E.parseUsgsWater({ value: { timeSeries: [{
-      sourceInfo: { siteName: 'S', siteCode: [{ value: '1' }], geoLocation: { geogLocation: { latitude: lat, longitude: lng } } },
-      variable: { variableCode: [{ value: '00065' }] }, values: [{ value: [{ value: '1' }] }],
-    }] } }),
+    E.parseUsgsWater({ features: [{ geometry: { coordinates: [lng, lat] }, properties: { monitoring_location_id: 'USGS-1', parameter_code: '00065', value: '1' } }] }),
     E.parseBfsOdl({ features: [{ geometry: { coordinates: [lng, lat] }, properties: { id: 'a', value: 0.1 } }] }),
   ].map((l) => l.length);
   assert.deepEqual(at(50, 7), [1, 1, 1, 1]);
@@ -125,3 +121,44 @@ test('empty coordinates are missing, not zero', () =>
     for (const q of ['lat=&lng=', 'lat=50&lng=', 'lat=%20&lng=7']) assert.equal((await raw(port, `/v1/air/near?${q}`)).status, 400, q);
     assert.equal((await raw(port, '/v1/air/near?lat=0&lng=0')).status, 200);
   }));
+
+test('parsers drop missing coordinates and readings instead of coercing null or empty strings to zero', () => {
+  assert.deepEqual(
+    E.parsePegelonline([
+      { uuid: 'u1', shortname: 'NULLCOORD', latitude: null, longitude: null, timeseries: [{ shortname: 'W', currentMeasurement: { value: 120 } }] },
+      { uuid: 'u2', shortname: 'EMPTYVAL', latitude: 50.9, longitude: 6.9, timeseries: [{ shortname: 'W', currentMeasurement: { value: '' } }, { shortname: 'Q', currentMeasurement: { value: null } }] },
+    ]),
+    [],
+  );
+  const [pegelWithNullKm] = E.parsePegelonline([
+    { uuid: 'u3', shortname: 'VALID', latitude: 50.9, longitude: 6.9, km: null, timeseries: [{ shortname: 'W', currentMeasurement: { value: 210 } }] },
+  ]);
+  assert.equal(pegelWithNullKm.riverKm, null);
+
+  assert.deepEqual(
+    E.parseSensorCommunity([
+      { location: { latitude: '52.5', longitude: '13.4' }, sensor: { id: 1 }, sensordatavalues: [{ value_type: 'P2', value: '' }, { value_type: 'P1', value: null }] },
+      { location: { latitude: '52.5', longitude: null }, sensor: { id: 2 }, sensordatavalues: [{ value_type: 'P2', value: '5' }] },
+    ]),
+    [],
+  );
+
+  assert.deepEqual(
+    E.parseUsgsWater({
+      features: [
+        { geometry: { coordinates: [-77.0, 38.9] }, properties: { monitoring_location_id: 'USGS-01', parameter_code: '00065', value: '' } },
+        { geometry: { coordinates: [-77.0, 38.9] }, properties: { monitoring_location_id: 'USGS-02', parameter_code: '00065', value: ' ' } },
+        { geometry: { coordinates: [null, null] }, properties: { monitoring_location_id: 'USGS-03', parameter_code: '00065', value: '5.0' } },
+        { geometry: { coordinates: ['', ''] }, properties: { monitoring_location_id: 'USGS-04', parameter_code: '00065', value: '5.0' } },
+      ],
+    }),
+    [],
+  );
+
+  assert.deepEqual(
+    E.parseBfsOdl({
+      features: [{ geometry: { coordinates: [null, null] }, properties: { id: 'a', value: 0.1 } }],
+    }),
+    [],
+  );
+});

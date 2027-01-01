@@ -221,6 +221,38 @@ test('live: asks the requested radius, only the sources that cover the point', a
   }
 });
 
+test('live: USGS station names are looked up once, and readings survive without them', async () => {
+  const row = (id, lng) => ({
+    geometry: { coordinates: [lng, 38.9] },
+    properties: { monitoring_location_id: id, parameter_code: '00065', value: '1', time: '2027-01-01T10:00:00+00:00' },
+  });
+  const ask = async (rows, names) => {
+    const asked = [];
+    const fetchImpl = async (url) => {
+      asked.push(url);
+      const list = url.includes('/monitoring-locations/') ? names : rows;
+      return list ? { ok: true, json: async () => ({ features: list }) } : { ok: false, status: 429 };
+    };
+    const res = await E.sensorsNear(38.9, -77.04, { domain: 'river', radiusKm: 20, live: true, fetchImpl });
+    return { asked, res };
+  };
+  const known = seed.sensors.find((s) => s.source === 'usgs-water');
+  const a = await ask([row(`USGS-${known.upstreamId}`, -77.04)], null);
+  assert.deepEqual([a.asked.length, a.res[0].name], [1, known.name], 'a name from the snapshot needs no request');
+
+  const b = await ask([row('USGS-99999901', -77.04)], null);
+  assert.deepEqual([b.asked.length, b.res.isLive, b.res[0].name], [2, true, 'USGS 99999901']);
+
+  const named = [{ id: 'USGS-99999901', properties: { monitoring_location_name: 'Test Creek at Town' } }];
+  const c = await ask([row('USGS-99999901', -77.04)], named);
+  assert.deepEqual([c.res[0].name, c.res[0].water], ['Test Creek at Town', 'TEST CREEK']);
+  const d = await ask([row('USGS-99999901', -77.04)], null);
+  assert.deepEqual([d.asked.length, d.res[0].name], [1, 'Test Creek at Town'], 'the name is remembered');
+
+  const down = await ask(null, null);
+  assert.deepEqual([down.res.isLive, down.res.fallback, down.res.errors[0].source], [false, true, 'usgs-water']);
+});
+
 test('live: a failed source falls back to the snapshot, an empty answer stays empty', async () => {
   const down = upstream({});
   const fb = await E.sensorsNear(52.52, 13.405, { domain: 'air', radiusKm: 30, live: true, fetchImpl: down.fetchImpl });

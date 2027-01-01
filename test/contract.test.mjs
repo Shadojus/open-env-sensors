@@ -39,7 +39,7 @@ test('SOURCES allowlist, spatial URL builders, and HTTPS URL guard', () => {
 
   assert.match(E.buildLiveUrl('sensor-community', { lat: 50.94, lng: 6.96, radiusKm: 15 }), /filter\/area=50\.94,6\.96,15$/);
   assert.match(E.buildLiveUrl('pegelonline-wsv', { lat: 50.94, lng: 6.96, radiusKm: 50 }), /latitude=50\.94&longitude=6\.96&radius=50/);
-  assert.match(E.buildLiveUrl('usgs-water', { lat: 38.9, lng: -77.04, radiusKm: 25 }), /bBox=-77\.\d+,38\.\d+,-76\.\d+,39\.\d+&parameterCd=00065,00060&siteStatus=active/);
+  assert.match(E.buildLiveUrl('usgs-water', { lat: 38.9, lng: -77.04, radiusKm: 25 }), /latest-continuous\/items\?f=json&limit=1000&bbox=-77\.\d+,38\.\d+,-76\.\d+,39\.\d+&time=PT36H&filter-lang=cql-text&filter=parameter_code%20IN%20\('00065','00060'\)$/);
   assert.match(E.buildLiveUrl('bfs-odl', { lat: 50.94, lng: 6.96, radiusKm: 50 }), /maxFeatures=400&BBOX=6\.\d+,50\.\d+,7\.\d+,51\.\d+/);
 
   for (const bad of [
@@ -120,30 +120,24 @@ test('Upstream parsers: Pegelonline, Sensor.Community, USGS Water, BfS ODL', () 
   assert.equal(sc[0].readings.pm10, 22.4);
   assert.ok(sc[0].aqi > 50);
 
-  const usgs = E.parseUsgsWater({
-    value: {
-      timeSeries: [
-        {
-          sourceInfo: {
-            siteName: 'Potomac River near Wash, DC',
-            siteCode: [{ value: '01646500' }],
-            geoLocation: { geogLocation: { latitude: 38.9498, longitude: -77.1276 } },
-          },
-          variable: { variableCode: [{ value: '00065' }] },
-          values: [{ value: [{ value: '10.0', dateTime: '2026-11-28T10:00:00Z' }] }],
-        },
-        {
-          sourceInfo: {
-            siteName: 'Potomac River near Wash, DC',
-            siteCode: [{ value: '01646500' }],
-            geoLocation: { geogLocation: { latitude: 38.9498, longitude: -77.1276 } },
-          },
-          variable: { variableCode: [{ value: '00060' }] },
-          values: [{ value: [{ value: '1000', dateTime: '2026-11-28T10:00:00Z' }] }],
-        },
-      ],
-    },
+  const reading = (parameter_code, value, time) => ({
+    type: 'Feature',
+    geometry: { type: 'Point', coordinates: [-77.1276, 38.9498] },
+    properties: { monitoring_location_id: 'USGS-01646500', parameter_code, statistic_id: '00011', value, time },
   });
+  const usgs = E.parseUsgsWater({
+    type: 'FeatureCollection',
+    features: [
+      reading('00065', '10.0', '2027-01-01T10:00:00+00:00'),
+      reading('00065', '99.0', '2026-12-31T10:00:00+00:00'),
+      reading('00060', '1000', '2027-01-01T09:45:00+00:00'),
+      reading('00010', '5', '2027-01-01T11:00:00+00:00'),
+      reading('00060', null, '2027-01-01T12:00:00+00:00'),
+    ],
+  }, new Map([['USGS-01646500', 'Potomac River near Wash, DC']]));
+  assert.equal(usgs[0].name, 'Potomac River near Wash, DC');
+  assert.equal(usgs[0].water, 'POTOMAC RIVER');
+  assert.equal(usgs[0].measuredAt, '2027-01-01T10:00:00+00:00');
   assert.equal(usgs.length, 1);
   assert.equal(usgs[0].id, 'usgs-water:01646500');
   assert.equal(usgs[0].readings.levelCm, 304.8);

@@ -80,6 +80,12 @@
       .replace(/^-+|-+$/g, '') || 'unknown';
   }
 
+  function finiteNum(value) {
+    if (typeof value === 'number') return value;
+    if (typeof value === 'string' && value.trim() !== '') return Number(value);
+    return NaN;
+  }
+
   function onGlobe(lat, lng) {
     return Number.isFinite(lat) && Number.isFinite(lng) && lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180;
   }
@@ -134,8 +140,8 @@
 
   // Normalization for WSV Pegelonline REST API stations
   function normalizePegelonlineStation(st) {
-    const lat = Number(st?.latitude);
-    const lng = Number(st?.longitude);
+    const lat = finiteNum(st?.latitude);
+    const lng = finiteNum(st?.longitude);
     if (!onGlobe(lat, lng)) return null;
     let levelCm = null;
     let dischargeM3s = null;
@@ -235,8 +241,8 @@
     const byId = new Map();
     for (const row of Array.isArray(rows) ? rows : []) {
       const loc = row?.location;
-      const lat = Number(loc?.latitude);
-      const lng = Number(loc?.longitude);
+      const lat = finiteNum(loc?.latitude);
+      const lng = finiteNum(loc?.longitude);
       if (!loc || Number(loc.indoor) === 1 || !onGlobe(lat, lng) || (lat === 0 && lng === 0)) continue;
       const sid = String(row.sensor?.id ?? loc.id ?? '').trim();
       if (!sid) continue;
@@ -244,7 +250,7 @@
       const readings = { pm25: byId.get(id)?.readings.pm25 ?? null, pm10: byId.get(id)?.readings.pm10 ?? null, no2: null, o3: null };
       let found = false;
       for (const v of row.sensordatavalues || []) {
-        const n = Number(v?.value);
+        const n = finiteNum(v?.value);
         if (!Number.isFinite(n) || n < 0 || n > 2000) continue;
         if (v.value_type === 'P1') { readings.pm10 = roundTo(n, 1); found = true; }
         if (v.value_type === 'P2') { readings.pm25 = roundTo(n, 1); found = true; }
@@ -266,7 +272,9 @@
   function normalizeOdlFeatures(data) {
     const byId = new Map();
     for (const f of Array.isArray(data?.features) ? data.features : []) {
-      const [lng, lat] = (f?.geometry?.coordinates || []).map(Number);
+      const coords = f?.geometry?.coordinates || [];
+      const lng = finiteNum(coords[0]);
+      const lat = finiteNum(coords[1]);
       const p = f?.properties || {};
       const dose = typeof p.value === 'number' ? p.value : NaN;
       if (!onGlobe(lat, lng) || !(dose > 0)) continue;
