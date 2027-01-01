@@ -77,7 +77,7 @@ export function openApiSpec(serverUrl = 'http://localhost:8787') {
       title: 'open-env-sensors',
       version: VERSION,
       description:
-        'Air quality (PM2.5, PM10, US EPA AQI), river levels (cm, m3/s) and ambient gamma dose rate (uSv/h) from Sensor.Community, WSV Pegelonline, USGS NWIS and BfS ODL-Info in one format. Without live=true the answers come from a stored snapshot: check measuredAt.',
+        'Air quality (PM2.5, PM10, US EPA AQI), river levels (cm, m3/s) and ambient gamma dose rate (uSv/h) from Sensor.Community, WSV Pegelonline, USGS Water Data and BfS ODL-Info in one format. Without live=true the answers come from a stored snapshot: check measuredAt.',
       license: { name: 'MIT', identifier: 'MIT' },
     },
     servers: [{ url: serverUrl }],

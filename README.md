@@ -1,6 +1,6 @@
 # `@shadojus/open-env-sensors`
 
-**Live Tool:** <https://open-env-sensors.shadojus.com> (part of [shadojus.com/open](https://shadojus.com/open)).
+**Live Tool:** <https://open-env-sensors.shadojus.com> (part of [shadojus.com/open](https://shadojus.com/open)). The live tool also shows model values (Copernicus CAMS and GloFAS via Open-Meteo) and Safecast readings, which are not part of this package.
 
 Air quality, river levels and ambient gamma dose rate from four official and community sources, in one format. Zero runtime dependencies: a Node ESM/TypeScript SDK with a `node:sqlite` store, an OpenAPI 3.1 REST server, a CLI, an MCP server (`2024-11-05`, stdio) and a Python stdlib client.
 
@@ -13,6 +13,7 @@ Air quality, river levels and ambient gamma dose rate from four official and com
 - **Stored snapshot.** Without `live`, every surface answers from a snapshot bundled with the package: 107 real readings captured on 2026-11-28 around Berlin, Hamburg, Cologne/Düsseldorf, Munich (radiation only) and Washington, DC. It is there so that the tools work offline and in tests. It is not current data: read `measuredAt`.
 - **Live.** With `live`, the sources that cover the point are asked at that moment. If a source fails and no live station was found, the answer is the snapshot again, marked `fallback: true`, with the failed source in `errors`. If the sources answer and there is no station in reach, the list is empty.
 - **Coverage.** Sensor.Community is worldwide where volunteers run sensors. Pegelonline and ODL-Info cover Germany, USGS the United States. Elsewhere there are no river or radiation readings.
+- **US river levels.** They come from the USGS Water Data API, which replaces the WaterServices API that USGS switches off on 2027-02-22. No key is needed. Without one USGS allows 50 requests per hour and IP address, and a lookup takes one or two. Above that the source is reported in `errors`.
 - **Reach of a live lookup.** Each source is asked for a limited area around the point, whatever `radiusKm` says: air 25 km, Pegelonline 100 km, USGS about 20 km, ODL-Info 100 km.
 - **AQI.** The official index is defined on averages (PM over 24 hours). Here the formula is applied to a single reading of an uncalibrated low-cost sensor, so the value is an indication, not an official AQI. `no2` and `o3` are part of the format and of `computeAqi`, but none of the four sources delivers them: they are `null` in station data.
 - **Radiation.** Natural background in Germany is roughly 0.05–0.20 µSv/h. This package reports the value and does not assess it; the official assessment is on [odlinfo.bfs.de](https://odlinfo.bfs.de/).
@@ -23,7 +24,7 @@ Air quality, river levels and ambient gamma dose rate from four official and com
 | --- | --- | --- | --- | --- | --- |
 | `sensor-community` | `air` | worldwide | `https://data.sensor.community/airrohr/v1/filter/area={lat},{lng},{radiusKm}` | ODbL / Open Data | Sensor.Community contributors |
 | `pegelonline-wsv` | `river` | Germany | `https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations.json?latitude={lat}&longitude={lng}&radius={radiusKm}&includeTimeseries=true&includeCurrentMeasurement=true` | DL-DE->Zero-2.0 | Wasserstraßen- und Schifffahrtsverwaltung des Bundes (WSV) |
-| `usgs-water` | `river` | United States | `https://waterservices.usgs.gov/nwis/iv/?format=json&bBox={west},{south},{east},{north}&parameterCd=00065,00060&siteStatus=active` | Public Domain | U.S. Geological Survey |
+| `usgs-water` | `river` | United States | `https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?f=json&limit=1000&bbox={west},{south},{east},{north}&time=PT36H&filter-lang=cql-text&filter=parameter_code%20IN%20('00065','00060')` | Public Domain | U.S. Geological Survey |
 | `bfs-odl` | `radiation` | Germany | `https://www.imis.bfs.de/ogc/opendata/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=opendata:odlinfo_odl_1h_latest&outputFormat=application/json&maxFeatures=400&BBOX={west},{south},{east},{north}` | DL-DE->BY-2.0 | Bundesamt für Strahlenschutz (BfS) |
 
 The same list, with units and notes, is in [`data/SOURCES.json`](data/SOURCES.json) and behind `GET /v1/sources`. Only these hosts are ever contacted, over HTTPS.

@@ -91,11 +91,10 @@ test('parsers strip control characters and drop invalid ids and timestamps', () 
   assert.ok(!/[\u0000-\u001f\u202e]/.test(p.name));
   assert.ok(p.name.length <= 200);
   assert.equal(p.measuredAt, null);
-  const usgs = (code) => E.parseUsgsWater({ value: { timeSeries: [{
-    sourceInfo: { siteName: 'S', siteCode: [{ value: code }], geoLocation: { geogLocation: { latitude: 1, longitude: 1 } } },
-    variable: { variableCode: [{ value: '00065' }] },
-    values: [{ value: [{ value: '1', dateTime: '2026-11-28T10:00:00.000-05:00' }] }],
-  }] } });
+  const usgs = (code) => E.parseUsgsWater({ features: [{
+    geometry: { coordinates: [1, 1] },
+    properties: { monitoring_location_id: `USGS-${code}`, parameter_code: '00065', value: '1', time: '2026-11-28T10:00:00.000-05:00' },
+  }] });
   assert.equal(usgs('../../x').length, 0);
   assert.equal(usgs('01646500')[0].measuredAt, '2026-11-28T10:00:00.000-05:00');
 });
@@ -109,10 +108,7 @@ test('parsers drop coordinates outside the globe', () => {
   const at = (lat, lng) => [
     E.parsePegelonline([{ uuid: 'u', shortname: 'X', latitude: lat, longitude: lng, timeseries: [{ shortname: 'W', currentMeasurement: { value: 1 } }] }]),
     E.parseSensorCommunity([{ location: { latitude: lat, longitude: lng }, sensor: { id: 1 }, sensordatavalues: [{ value_type: 'P2', value: '5' }] }]),
-    E.parseUsgsWater({ value: { timeSeries: [{
-      sourceInfo: { siteName: 'S', siteCode: [{ value: '1' }], geoLocation: { geogLocation: { latitude: lat, longitude: lng } } },
-      variable: { variableCode: [{ value: '00065' }] }, values: [{ value: [{ value: '1' }] }],
-    }] } }),
+    E.parseUsgsWater({ features: [{ geometry: { coordinates: [lng, lat] }, properties: { monitoring_location_id: 'USGS-1', parameter_code: '00065', value: '1' } }] }),
     E.parseBfsOdl({ features: [{ geometry: { coordinates: [lng, lat] }, properties: { id: 'a', value: 0.1 } }] }),
   ].map((l) => l.length);
   assert.deepEqual(at(50, 7), [1, 1, 1, 1]);
@@ -149,20 +145,12 @@ test('parsers drop missing coordinates and readings instead of coercing null or 
 
   assert.deepEqual(
     E.parseUsgsWater({
-      value: {
-        timeSeries: [
-          {
-            sourceInfo: { siteName: 'Empty', siteCode: [{ value: '01' }], geoLocation: { geogLocation: { latitude: 38.9, longitude: -77.0 } } },
-            variable: { variableCode: [{ value: '00065' }] },
-            values: [{ value: [{ value: '' }] }],
-          },
-          {
-            sourceInfo: { siteName: 'NullCoord', siteCode: [{ value: '02' }], geoLocation: { geogLocation: { latitude: null, longitude: null } } },
-            variable: { variableCode: [{ value: '00065' }] },
-            values: [{ value: [{ value: '5.0' }] }],
-          },
-        ],
-      },
+      features: [
+        { geometry: { coordinates: [-77.0, 38.9] }, properties: { monitoring_location_id: 'USGS-01', parameter_code: '00065', value: '' } },
+        { geometry: { coordinates: [-77.0, 38.9] }, properties: { monitoring_location_id: 'USGS-02', parameter_code: '00065', value: ' ' } },
+        { geometry: { coordinates: [null, null] }, properties: { monitoring_location_id: 'USGS-03', parameter_code: '00065', value: '5.0' } },
+        { geometry: { coordinates: ['', ''] }, properties: { monitoring_location_id: 'USGS-04', parameter_code: '00065', value: '5.0' } },
+      ],
     }),
     [],
   );
