@@ -125,3 +125,52 @@ test('empty coordinates are missing, not zero', () =>
     for (const q of ['lat=&lng=', 'lat=50&lng=', 'lat=%20&lng=7']) assert.equal((await raw(port, `/v1/air/near?${q}`)).status, 400, q);
     assert.equal((await raw(port, '/v1/air/near?lat=0&lng=0')).status, 200);
   }));
+
+test('parsers drop missing coordinates and readings instead of coercing null or empty strings to zero', () => {
+  assert.deepEqual(
+    E.parsePegelonline([
+      { uuid: 'u1', shortname: 'NULLCOORD', latitude: null, longitude: null, timeseries: [{ shortname: 'W', currentMeasurement: { value: 120 } }] },
+      { uuid: 'u2', shortname: 'EMPTYVAL', latitude: 50.9, longitude: 6.9, timeseries: [{ shortname: 'W', currentMeasurement: { value: '' } }, { shortname: 'Q', currentMeasurement: { value: null } }] },
+    ]),
+    [],
+  );
+  const [pegelWithNullKm] = E.parsePegelonline([
+    { uuid: 'u3', shortname: 'VALID', latitude: 50.9, longitude: 6.9, km: null, timeseries: [{ shortname: 'W', currentMeasurement: { value: 210 } }] },
+  ]);
+  assert.equal(pegelWithNullKm.riverKm, null);
+
+  assert.deepEqual(
+    E.parseSensorCommunity([
+      { location: { latitude: '52.5', longitude: '13.4' }, sensor: { id: 1 }, sensordatavalues: [{ value_type: 'P2', value: '' }, { value_type: 'P1', value: null }] },
+      { location: { latitude: '52.5', longitude: null }, sensor: { id: 2 }, sensordatavalues: [{ value_type: 'P2', value: '5' }] },
+    ]),
+    [],
+  );
+
+  assert.deepEqual(
+    E.parseUsgsWater({
+      value: {
+        timeSeries: [
+          {
+            sourceInfo: { siteName: 'Empty', siteCode: [{ value: '01' }], geoLocation: { geogLocation: { latitude: 38.9, longitude: -77.0 } } },
+            variable: { variableCode: [{ value: '00065' }] },
+            values: [{ value: [{ value: '' }] }],
+          },
+          {
+            sourceInfo: { siteName: 'NullCoord', siteCode: [{ value: '02' }], geoLocation: { geogLocation: { latitude: null, longitude: null } } },
+            variable: { variableCode: [{ value: '00065' }] },
+            values: [{ value: [{ value: '5.0' }] }],
+          },
+        ],
+      },
+    }),
+    [],
+  );
+
+  assert.deepEqual(
+    E.parseBfsOdl({
+      features: [{ geometry: { coordinates: [null, null] }, properties: { id: 'a', value: 0.1 } }],
+    }),
+    [],
+  );
+});

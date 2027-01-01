@@ -236,6 +236,12 @@ const cleanTime = (v) => (typeof v === 'string' && v.length <= 40 && Number.isFi
 
 const inRange = (lat, lng) => lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180;
 
+const finiteNum = (v) => {
+  if (typeof v === 'number') return v;
+  if (typeof v === 'string' && v.trim() !== '') return Number(v);
+  return NaN;
+};
+
 const round = (v, d = 1) => (Number.isFinite(v) ? Math.round(v * 10 ** d) / 10 ** d : null);
 
 /** Normalize WSV Pegelonline stations.json payload (`includeTimeseries=true&includeCurrentMeasurement=true`). */
@@ -243,8 +249,8 @@ export function parsePegelonline(payload) {
   if (!Array.isArray(payload)) return [];
   const byId = new Map();
   for (const st of payload) {
-    const lat = Number(st?.latitude);
-    const lng = Number(st?.longitude);
+    const lat = finiteNum(st?.latitude);
+    const lng = finiteNum(st?.longitude);
     if (!inRange(lat, lng)) continue;
     let levelCm = null;
     let dischargeM3s = null;
@@ -252,7 +258,7 @@ export function parsePegelonline(payload) {
     if (Array.isArray(st.timeseries)) {
       for (const ts of st.timeseries) {
         const sn = String(ts?.shortname ?? '').toUpperCase();
-        const val = Number(ts?.currentMeasurement?.value);
+        const val = finiteNum(ts?.currentMeasurement?.value);
         const t = ts?.currentMeasurement?.timestamp ?? null;
         if (sn === 'W' && Number.isFinite(val)) { levelCm = round(val, 1); if (t) measuredAt = t; }
         if (sn === 'Q' && Number.isFinite(val)) { dischargeM3s = round(val, 2); if (!measuredAt && t) measuredAt = t; }
@@ -262,6 +268,7 @@ export function parsePegelonline(payload) {
     const name = st.longname || st.shortname || st.number || st.uuid;
     const slug = slugify(st.shortname || st.longname || st.number || st.uuid);
     const id = `pegelonline-wsv:${slug}`;
+    const km = finiteNum(st.km);
     byId.set(id, {
       id,
       upstreamId: cleanText(st.uuid || st.number || slug, 80),
@@ -274,7 +281,7 @@ export function parsePegelonline(payload) {
       source: 'pegelonline-wsv',
       license: 'DL-DE->Zero-2.0',
       officialUrl: 'https://www.pegelonline.wsv.de/',
-      riverKm: Number.isFinite(Number(st.km)) ? Number(st.km) : null,
+      riverKm: Number.isFinite(km) ? km : null,
       measuredAt: cleanTime(measuredAt),
       readings: { levelCm, dischargeM3s },
     });
@@ -289,14 +296,14 @@ export function parseSensorCommunity(payload) {
   for (const row of payload) {
     const loc = row?.location;
     if (!loc || loc.indoor === 1 || loc.indoor === '1' || loc.indoor === true) continue;
-    const lat = Number(loc.latitude);
-    const lng = Number(loc.longitude);
+    const lat = finiteNum(loc.latitude);
+    const lng = finiteNum(loc.longitude);
     if (!inRange(lat, lng) || (lat === 0 && lng === 0)) continue;
     let pm10 = null;
     let pm25 = null;
     if (Array.isArray(row.sensordatavalues)) {
       for (const v of row.sensordatavalues) {
-        const num = Number(v?.value);
+        const num = finiteNum(v?.value);
         if (!Number.isFinite(num) || num < 0 || num > 2000) continue;
         if (v.value_type === 'P1') pm10 = round(num, 1);
         if (v.value_type === 'P2') pm25 = round(num, 1);
@@ -345,13 +352,13 @@ export function parseUsgsWater(payload) {
     const info = ts?.sourceInfo;
     const siteNo = info?.siteCode?.[0]?.value;
     const geo = info?.geoLocation?.geogLocation;
-    const lat = Number(geo?.latitude);
-    const lng = Number(geo?.longitude);
+    const lat = finiteNum(geo?.latitude);
+    const lng = finiteNum(geo?.longitude);
     if (!/^[A-Za-z0-9-]{1,40}$/.test(String(siteNo ?? '')) || !inRange(lat, lng)) continue;
     const param = ts?.variable?.variableCode?.[0]?.value;
     const pts = ts?.values?.[0]?.value;
     const latest = Array.isArray(pts) && pts.length ? pts[pts.length - 1] : null;
-    const rawVal = latest ? Number(latest.value) : NaN;
+    const rawVal = latest ? finiteNum(latest.value) : NaN;
     if (!Number.isFinite(rawVal) || rawVal <= -999990) continue;
     let entry = bySite.get(siteNo);
     if (!entry) {
@@ -387,8 +394,8 @@ export function parseBfsOdl(payload) {
   const byId = new Map();
   for (const f of features) {
     const coords = f?.geometry?.coordinates;
-    const lng = Number(coords?.[0]);
-    const lat = Number(coords?.[1]);
+    const lng = finiteNum(coords?.[0]);
+    const lat = finiteNum(coords?.[1]);
     const p = f?.properties ?? {};
     const raw = p.value ?? p.mw ?? p.odl;
     const dose = raw === null || raw === undefined || raw === '' ? NaN : Number(raw);
