@@ -128,7 +128,7 @@ export declare function querySensors(pool?: EnvSensor[], opts?: { domain?: Senso
 export declare function sensorsNear(lat: number | string, lng: number | string, opts?: NearOptions): Promise<SensorMatchList>;
 export declare function parsePegelonline(payload: unknown): EnvSensor[];
 export declare function parseSensorCommunity(payload: unknown): EnvSensor[];
-export declare function parseUsgsWater(payload: unknown): EnvSensor[];
+export declare function parseUsgsWater(payload: unknown, names?: Map<string, string>): EnvSensor[];
 export declare function parseBfsOdl(payload: unknown): EnvSensor[];
 export declare function fetchLive(
   sources?: string[],
